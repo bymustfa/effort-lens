@@ -1,0 +1,34 @@
+{
+  "title": "İşler",
+  "subtitle": "İş kuyruğu: puanlama, değerlendirme ve uyarı işleri. 30 saniyede bir yenilenir.",
+  "status": {
+    "pending": "Bekliyor",
+    "running": "Çalışıyor",
+    "done": "Bitti",
+    "failed": "Başarısız",
+    "cancelled": "İptal edildi"
+  },
+  "oldestPending": "En eski bekleyen iş: {{age}}",
+  "filters": {
+    "status": "Durum",
+    "kind": "Tür",
+    "all": "Tümü"
+  },
+  "cols": {
+    "id": "İş",
+    "kind": "Tür",
+    "ticket": "Talep",
+    "status": "Durum",
+    "attempts": "Deneme",
+    "created": "Oluşturulma",
+    "error": "Son hata",
+    "actions": "İşlemler"
+  },
+  "retry": "Yeniden dene",
+  "retryFailed": "Başarısızların hepsini yeniden dene",
+  "cancel": "İptal et",
+  "cancelTitle": "Bu iş iptal edilsin mi?",
+  "cancelBody": "{{id}} numaralı iş (talep {{ticket}}) çalışmayacak. Bu geri alınamaz.",
+  "empty": "Eşleşen iş yok.",
+  "more": "Daha fazla yükle"
+}

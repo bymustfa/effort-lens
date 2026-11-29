@@ -1,0 +1,49 @@
+{
+  "title": "Entegrasyonlar",
+  "subtitle": "Talep kaynağı, Slack ve modelin durumu. Gizli değerler yalnızca tanımlı olup olmadığını gösterir.",
+  "checkNow": "Şimdi kontrol et",
+  "checking": "Kontrol ediliyor…",
+  "checkOk": "Bağlantı çalışıyor.",
+  "checkFailed": "Kontrol başarısız oldu.",
+  "yes": "Evet",
+  "no": "Hayır",
+  "ok": "Çalışıyor",
+  "down": "Kapalı",
+  "never": "Hiç",
+  "zendesk": {
+    "title": "Zendesk",
+    "configured": "Yapılandırıldı",
+    "source": "Talep kaynağı",
+    "lastWebhook": "Son webhook"
+  },
+  "slack": {
+    "title": "Slack",
+    "configured": "Bot anahtarı tanımlı",
+    "notifier": "Bildirici",
+    "channels": "Kanallar"
+  },
+  "llm": {
+    "title": "Model",
+    "provider": "Sağlayıcı / model",
+    "window": "Son {{hours}} saat",
+    "calls_one": "{{count}} çağrı",
+    "calls_other": "{{count}} çağrı",
+    "errorRate": "Hata oranı",
+    "latency": "Ortalama gecikme",
+    "cost": "Çağrı başına ortalama maliyet",
+    "lastSuccess": "Son başarı"
+  },
+  "worker": {
+    "title": "İşçi ve veritabanı",
+    "database": "Veritabanı",
+    "pending": "Bekleyen işler",
+    "oldestPending": "En eski bekleyen",
+    "lastProcessed": "Son biten iş"
+  },
+  "secrets": {
+    "title": "Gizli değerler",
+    "help": "Değerler hiçbir zaman gösterilmez.",
+    "set": "Tanımlı",
+    "missing": "Eksik"
+  }
+}

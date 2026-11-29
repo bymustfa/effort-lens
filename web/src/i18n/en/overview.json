@@ -1,0 +1,72 @@
+{
+  "title": "Overview",
+  "subtitle": "How customer effort looks right now.",
+  "window": {
+    "label": "Time window",
+    "days": "Last {{count}} days"
+  },
+  "stats": {
+    "scored": "Scored",
+    "highEffort": "High effort",
+    "highEffortHint": "At or above the alert threshold of {{threshold}}",
+    "uncertain": "Uncertain",
+    "unscored": "Not scored",
+    "alerts": "Alerts sent",
+    "cost": "LLM cost",
+    "latency": "Average latency",
+    "latencyValue": "{{ms}} ms",
+    "correctedShare": "Alerts corrected",
+    "correctionDelta": "Average correction",
+    "correctionDeltaHint": "Positive: the system scores too low. Negative: too high.",
+    "noAlerts": "No alerts yet"
+  },
+  "trend": {
+    "title": "Daily trend",
+    "scored": "Scored",
+    "highEffort": "High effort"
+  },
+  "top": {
+    "title": "High-effort tickets",
+    "subtitle": "Highest score first, newest decision of each ticket.",
+    "empty": "No ticket reached the threshold in this window.",
+    "ticket": "Ticket",
+    "score": "Score",
+    "category": "Category",
+    "impact": "Impact",
+    "when": "Scored"
+  },
+  "distribution": {
+    "title": "Score distribution",
+    "empty": "No scored tickets in this window.",
+    "tickets": "Tickets",
+    "threshold": "Threshold {{threshold}}"
+  },
+  "matrix": {
+    "title": "Category by business impact",
+    "category": "Category"
+  },
+  "slider": {
+    "title": "Threshold explorer",
+    "label": "Alert threshold",
+    "wouldAlert_one": "{{count}} ticket would alert",
+    "wouldAlert_other": "{{count}} tickets would alert",
+    "perDay": "About {{value}} per day over the last {{days}} days",
+    "current": "Current threshold: {{threshold}}",
+    "change": "{{delta}} compared with the current threshold",
+    "avoided_one": "1 alert that people corrected below the current threshold would be gone",
+    "avoided_other": "{{count}} alerts that people corrected below the current threshold would be gone",
+    "note": "This only counts scores against the threshold. Saving the threshold happens in Settings."
+  },
+  "category": {
+    "billing": "Billing",
+    "hardware": "Hardware",
+    "onboarding": "Onboarding",
+    "software": "Software",
+    "other": "Other"
+  },
+  "impact": {
+    "none": "None",
+    "degraded": "Degraded",
+    "blocked": "Blocked"
+  }
+}

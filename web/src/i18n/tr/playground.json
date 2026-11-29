@@ -1,0 +1,42 @@
+{
+  "title": "Deneme alanı",
+  "subtitle": "Ayarları denemek için bir talebi puanlayın. Hiçbir şey kaydedilmez, talebe yazılmaz ya da gönderilmez. Her çalıştırma bir model çağrısıdır.",
+  "form": {
+    "source": "Talep kaynağı",
+    "mode": {
+      "id": "Talep numarası",
+      "paste": "Talep yapıştır"
+    },
+    "ticketId": "Talep numarası",
+    "ticketJson": "Talep (JSON)",
+    "note": "Kişisel veriler model görmeden önce maskelenir. Sınır: dakikada 5 çalıştırma.",
+    "needId": "Bir talep numarası girin.",
+    "badJson": "Metin geçerli bir JSON talebi değil.",
+    "run": "Puanla",
+    "running": "Puanlanıyor…"
+  },
+  "rateLimited": "Çok fazla çalıştırma. Biraz bekleyip tekrar deneyin.",
+  "result": {
+    "title": "Sonuç",
+    "score": "Puan",
+    "threshold": "Uyarı eşiği {{value}}",
+    "uncertain": "Belirsiz",
+    "escalates": "{{channel}} kanalına uyarı giderdi.",
+    "noEscalation": "Uyarı gitmezdi ({{reason}}).",
+    "labels": "Model etiketleri",
+    "category": "Kategori",
+    "impact": "İş etkisi",
+    "frustration": "Hayal kırıklığı",
+    "confidence": "Güven",
+    "reason": "Gerekçe",
+    "cost": "Maliyet ve hız",
+    "model": "Model",
+    "costUsd": "Maliyet",
+    "tokens": "Giriş / çıkış token",
+    "latency": "Model gecikmesi",
+    "total": "toplam {{ms}} ms",
+    "masked": "Kişisel veriler maskelendi",
+    "yes": "Evet",
+    "no": "Hayır"
+  }
+}

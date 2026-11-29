@@ -1,0 +1,173 @@
+{
+  "title": "Ayarlar",
+  "subtitle": "Mod, puan ağırlıkları ve yükseltme kuralları. Değişiklikler birkaç saniye içinde worker'a ulaşır.",
+  "remove": "Kaldır",
+  "reset": "Değişiklikleri at",
+  "reload": "Yenile",
+  "saved": "Ayarlar kaydedildi.",
+  "conflict": "Sen sayfayı açtıktan sonra başka biri ayarları kaydetti. Onun sürümünü görmek için yenile, sonra değişikliğini yeniden yap.",
+  "impact": {
+    "none": "Etki yok",
+    "degraded": "Aksıyor",
+    "blocked": "Engelli"
+  },
+  "mode": {
+    "title": "Mod",
+    "help": "Bir puanın ne kadar ileri gidebileceği. Canlıya geçmek bildirim göndermeye başlar."
+  },
+  "live": {
+    "title": "Canlı moda geçilsin mi?",
+    "body": "Canlı modda puanlar bilete yazılır ve uyarılar Slack'e gönderilir. Mevcut kurallarla son 7 günün gölge kararlarının neleri göndereceği aşağıda.",
+    "loading": "Uyarılar sayılıyor…",
+    "previewFailed": "Önizleme yüklenemedi.",
+    "summary": "Son {{days}} günün {{decisions}} gölge kararından {{alerts}} tanesi uyarı gönderirdi.",
+    "noShadow": "Bu dönemde gölge karar yok, karşılaştıracak bir şey yok.",
+    "confirm": "Canlıya geç"
+  },
+  "weights": {
+    "title": "Puan ağırlıkları",
+    "help": "1,0 olan taban puana eklenen puanlar. Puan en fazla 7,0 olur.",
+    "impact": "İş etkisi puanları",
+    "fields": {
+      "customer_messages_min": {
+        "label": "Müşteri mesajları: alt sınır",
+        "help": "Aşağıdaki puanın eklenmesi için gereken müşteri mesajı sayısı."
+      },
+      "customer_messages": {
+        "label": "Müşteri mesajları: puan",
+        "help": "Alt sınıra ulaşılınca eklenir."
+      },
+      "transfer_each": {
+        "label": "Transfer: tane başına puan",
+        "help": "Ekipler arası her transfer için eklenir."
+      },
+      "transfer_max": {
+        "label": "Transferler: üst sınır",
+        "help": "Transferlerin ekleyebileceği en yüksek puan."
+      },
+      "repeat_topic_30d": {
+        "label": "Tekrarlanan konu (30 gün)",
+        "help": "Aynı müşteri, 30 gün içinde aynı konu."
+      },
+      "reopen": {
+        "label": "Yeniden açıldı",
+        "help": "Bilet çözüldükten sonra tekrar açıldı."
+      },
+      "channel_switch": {
+        "label": "Kanal değiştirme",
+        "help": "Müşteri başka bir kanala geçti."
+      },
+      "wait_hours_min": {
+        "label": "Bekleme: saat",
+        "help": "Bir müşteri mesajı bundan uzun süre bekledi."
+      },
+      "wait": {
+        "label": "Bekleme: puan",
+        "help": "Bekleme yukarıdaki saatten uzunsa eklenir."
+      },
+      "frustration_each": {
+        "label": "Hayal kırıklığı: seviye başına puan",
+        "help": "Modelin hayal kırıklığı seviyesiyle (0-3) çarpılır."
+      },
+      "repeating_info": {
+        "label": "Bilgiyi tekrar etme",
+        "help": "Müşteri daha önce söylediğini tekrar etmek zorunda kaldı."
+      }
+    }
+  },
+  "escalation": {
+    "title": "Yükseltme",
+    "help": "Puanlanan bir biletin ne zaman ve nereye destek liderine uyarı göndereceği.",
+    "fields": {
+      "threshold": {
+        "label": "Uyarı eşiği",
+        "help": "Bu değer ve üstündeki puanlar uyarı gönderir."
+      },
+      "cooldown_hours": {
+        "label": "Bekleme süresi (saat)",
+        "help": "Aynı bilet için bu süre içinde ikinci uyarı gönderilmez."
+      },
+      "rescore_delta": {
+        "label": "Tekrar uyarı artışı",
+        "help": "Bekleme süresi içinde puan bu kadar artarsa yine uyarılır."
+      },
+      "min_confidence": {
+        "label": "En düşük güven",
+        "help": "Bunun altındaki bilet belirsiz sayılır ve hiç uyarı göndermez."
+      },
+      "default_channel": {
+        "label": "Varsayılan kanal",
+        "help": "Kategoriye uyan rota yoksa kullanılır."
+      }
+    }
+  },
+  "routes": {
+    "title": "Rotalar",
+    "help": "Bir kategorinin uyarılarını kendi kanalına gönder.",
+    "category": "Kategori",
+    "channel": "Kanal",
+    "add": "Rota ekle"
+  },
+  "always": {
+    "title": "Her zaman bildir",
+    "help": "Bu iş etkisine sahip her bilet için, puanı ne olursa olsun uyar.",
+    "impact": "İş etkisi",
+    "add": "Kural ekle"
+  },
+  "simulation": {
+    "title": "Simülasyon",
+    "run": "Simüle et",
+    "running": "Simüle ediliyor…",
+    "hint": "Bu değişikliklerin ne yapacağını görmek için önce simüle et.",
+    "windowLabel": "Tekrar oynatma aralığı",
+    "windowOption": "Son {{days}} gün",
+    "summaryLine": "Son {{days}} günün puanlanmış {{count}} kararı yeni kurallarla yeniden oynatıldı.",
+    "alerts": "Uyarılar: şimdi {{before}}, yeni kurallarla {{after}}.",
+    "skipped": "{{unscored}} puanlanmamış ve kayıtlı sonucu olmayan {{noResult}} karar atlandı.",
+    "truncated": "Bu aralıkta çok fazla karar var; en eskiler dışarıda bırakıldı.",
+    "none": "Bu değişiklikler hiçbir puanı ya da uyarıyı değiştirmez.",
+    "more": "Değişen {{total}} karardan {{shown}} tanesi gösteriliyor.",
+    "noAlert": "uyarı yok",
+    "stats": {
+      "scoreChanged": "Puanı değişen",
+      "newlyAlerting": "Yeni uyaran",
+      "noLongerAlerting": "Artık uyarmayan",
+      "channelsChanged": "Kanalı değişen"
+    },
+    "columns": {
+      "ticket": "Bilet",
+      "when": "Zaman",
+      "score": "Puan",
+      "alert": "Uyarı"
+    }
+  },
+  "history": {
+    "title": "Geçmiş",
+    "empty": "Henüz kayıtlı değişiklik yok.",
+    "undo": "Geri al",
+    "undoTitle": "Bu değişiklik geri alınsın mı?",
+    "undoBody": "Ayarlar bu değişiklikten önceki hâline döner. Yeni bir sürüm olarak kaydedilir.",
+    "undoLive": "Bu işlem modu tekrar canlıya alır.",
+    "actions": {
+      "update": "Ayarlar değişti",
+      "mode": "Mod değişti",
+      "undo": "Değişiklik geri alındı"
+    },
+    "keys": {
+      "mode": "mod",
+      "weights": "ağırlıklar",
+      "escalation": "yükseltme"
+    }
+  },
+  "readonly": {
+    "title": "Sabit ayarlar",
+    "help": "Bunlar config.yaml'dan gelir; değiştirmek için yeniden başlatma gerekir.",
+    "llm": "Dil modeli",
+    "source": "Bilet kaynağı",
+    "notifier": "Bildirici",
+    "maskPii": "Kişisel verileri maskele",
+    "baseUrl": "Herkese açık adres",
+    "on": "Açık",
+    "off": "Kapalı"
+  }
+}

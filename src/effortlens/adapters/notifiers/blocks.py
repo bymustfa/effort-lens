@@ -47,7 +47,7 @@ def _link(url: str, text: str) -> str:
     return f"<{safe_url}|{text}>"
 
 
-def _breakdown_label(key: str, result: ScoreResult) -> str:
+def breakdown_label(key: str, result: ScoreResult) -> str:
     signals = result.signals
     labels = result.labels
     match key:
@@ -79,7 +79,7 @@ def breakdown_lines(result: ScoreResult) -> list[str]:
     for key, points in result.breakdown.items():
         if key == "base" or points == 0:
             continue
-        lines.append(f"{_breakdown_label(key, result)} {points:+.1f}")
+        lines.append(f"{breakdown_label(key, result)} {points:+.1f}")
     return lines
 
 
@@ -87,7 +87,13 @@ def reason_text(reason: str) -> str:
     return _REASONS.get(reason, reason.replace("_", " "))
 
 
-def build_alert_blocks(alert: Alert) -> list[dict[str, Any]]:
+def details_url(base_url: str, decision_id: int) -> str:
+    """Permanent web UI address of one decision."""
+    return f"{base_url.rstrip('/')}/decisions/{decision_id}"
+
+
+def build_alert_blocks(alert: Alert, base_url: str | None = None) -> list[dict[str, Any]]:
+    """`base_url` is `config.ui.base_url`; with it the alert links to its decision page."""
     result = alert.result
     labels = result.labels
     subject = escape_mrkdwn(_truncate(alert.subject, MAX_SUBJECT_CHARS)) or "(no subject)"
@@ -111,6 +117,8 @@ def build_alert_blocks(alert: Alert) -> list[dict[str, Any]]:
 
     lines = breakdown_lines(result)
     why = f"Sent because the {escape_mrkdwn(reason_text(alert.reason))}"
+    if base_url:
+        why += "  ·  " + _link(details_url(base_url, alert.decision_id), "Details")
     context_text = ("\n".join(f"• {line}" for line in lines) + "\n" + why) if lines else why
     blocks.append({"type": "context", "elements": [{"type": "mrkdwn", "text": context_text}]})
 

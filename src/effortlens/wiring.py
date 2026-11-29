@@ -85,7 +85,8 @@ def build_notifier(config: AppConfig, secrets: Secrets) -> Notifier:
             from effortlens.adapters.notifiers.slack import SlackNotifier
 
             return SlackNotifier(
-                _require(secrets.slack_bot_token, "SLACK_BOT_TOKEN", "notifier.type")
+                _require(secrets.slack_bot_token, "SLACK_BOT_TOKEN", "notifier.type"),
+                base_url=config.ui.base_url,
             )
         case "console":
             from effortlens.adapters.notifiers.console import ConsoleNotifier

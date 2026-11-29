@@ -1,0 +1,71 @@
+{
+  "subtitle": "Every human correction, from Slack and from this site, and the audit log.",
+  "leadOnly": "Corrections need the lead role or higher.",
+  "summary": {
+    "total": "Corrections",
+    "raised": "Raised",
+    "lowered": "Lowered",
+    "confirmed": "Confirmed",
+    "byCategory": "Most corrected categories",
+    "byUser": "Most active people"
+  },
+  "filters": {
+    "ticket": "Ticket",
+    "origin": "Origin",
+    "all": "All",
+    "slack": "Slack",
+    "web": "Web"
+  },
+  "cols": {
+    "when": "When",
+    "ticket": "Ticket",
+    "change": "Old → new",
+    "by": "By",
+    "origin": "Origin",
+    "note": "Note"
+  },
+  "empty": "No corrections yet.",
+  "more": "Load more",
+  "audit": {
+    "title": "Audit log",
+    "subtitle": "Setting and role changes. Admin only.",
+    "action": "Action",
+    "cols": {
+      "when": "When",
+      "actor": "Who",
+      "action": "Action",
+      "target": "Target",
+      "change": "Before → after"
+    },
+    "empty": "No audit entries."
+  },
+  "form": {
+    "title": "Correct this score",
+    "score": "New score (1–7)",
+    "category": "Category",
+    "impact": "Business impact",
+    "keep": "Unchanged",
+    "note": "Note (optional)",
+    "save": "Save correction",
+    "confirmScore": "Score is right",
+    "rescore": "Rescore",
+    "confirmTitle": "Save this correction?",
+    "confirmBody": "The new score {{score}} is written back to ticket {{ticket}}. This cannot be undone from here.",
+    "saved": "Correction saved.",
+    "confirmed": "Marked as right.",
+    "rescoreQueued": "Rescore queued.",
+    "rescoreFailed": "Could not queue the rescore."
+  },
+  "category": {
+    "billing": "Billing",
+    "hardware": "Hardware",
+    "onboarding": "Onboarding",
+    "software": "Software",
+    "other": "Other"
+  },
+  "impact": {
+    "none": "None",
+    "degraded": "Degraded",
+    "blocked": "Blocked"
+  }
+}

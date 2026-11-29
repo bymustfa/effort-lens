@@ -1,0 +1,24 @@
+{
+  "title": "Bildirimler",
+  "subtitle": "Gönderilen her uyarı, en yeni üstte.",
+  "filters": {
+    "channel": "Kanal",
+    "ticket": "Talep",
+    "from": "Başlangıç",
+    "to": "Bitiş"
+  },
+  "cols": {
+    "when": "Zaman",
+    "ticket": "Talep",
+    "channel": "Kanal",
+    "score": "Puan",
+    "reason": "Neden"
+  },
+  "reason": {
+    "threshold": "Eşiğin üstünde",
+    "rescore": "Puan yükseldi",
+    "always_notify": "Her zaman bildir"
+  },
+  "empty": "Eşleşen bildirim yok.",
+  "more": "Daha fazla yükle"
+}

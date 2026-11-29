@@ -1,0 +1,42 @@
+{
+  "title": "Playground",
+  "subtitle": "Score a ticket to try the settings. Nothing is saved, written to the ticket or sent. Each run is one model call.",
+  "form": {
+    "source": "Ticket source",
+    "mode": {
+      "id": "Ticket id",
+      "paste": "Paste a ticket"
+    },
+    "ticketId": "Ticket id",
+    "ticketJson": "Ticket as JSON",
+    "note": "Personal data is masked before the model sees it. Limit: 5 runs per minute.",
+    "needId": "Enter a ticket id.",
+    "badJson": "The text is not a JSON ticket.",
+    "run": "Score",
+    "running": "Scoring…"
+  },
+  "rateLimited": "Too many runs. Wait a moment and try again.",
+  "result": {
+    "title": "Result",
+    "score": "Score",
+    "threshold": "Alert threshold {{value}}",
+    "uncertain": "Uncertain",
+    "escalates": "Would alert {{channel}}.",
+    "noEscalation": "Would not alert ({{reason}}).",
+    "labels": "Model labels",
+    "category": "Category",
+    "impact": "Business impact",
+    "frustration": "Frustration",
+    "confidence": "Confidence",
+    "reason": "Reason",
+    "cost": "Cost and speed",
+    "model": "Model",
+    "costUsd": "Cost",
+    "tokens": "Tokens in / out",
+    "latency": "Model latency",
+    "total": "{{ms}} ms in total",
+    "masked": "Personal data masked",
+    "yes": "Yes",
+    "no": "No"
+  }
+}

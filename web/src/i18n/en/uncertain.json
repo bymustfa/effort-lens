@@ -1,0 +1,24 @@
+{
+  "subtitle": "Tickets the model was not sure about. A person decides; the decision is saved as a correction.",
+  "count": "In queue",
+  "avgWait": "Average wait",
+  "hours": "{{value}} h",
+  "empty": "No uncertain tickets are waiting.",
+  "confidence": "Confidence {{value}}",
+  "score": "Score",
+  "waiting": "Waiting {{when}}",
+  "actions": {
+    "high": "High effort, send alert",
+    "normal": "Normal",
+    "set": "Set score",
+    "scoreLabel": "Score (1–7)",
+    "more": "Load more"
+  },
+  "confirmHigh": {
+    "title": "Mark as high effort?",
+    "body": "Ticket {{ticket}} is saved as a high-effort correction and an alert job is queued. Alerts are sent only in live mode, and the cooldown rules still apply.",
+    "confirm": "Save and alert"
+  },
+  "saved": "Saved.",
+  "alertQueued": "Saved. The alert is queued."
+}

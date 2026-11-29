@@ -1,0 +1,24 @@
+{
+  "title": "Notifications",
+  "subtitle": "Every alert that was sent, newest first.",
+  "filters": {
+    "channel": "Channel",
+    "ticket": "Ticket",
+    "from": "From",
+    "to": "To"
+  },
+  "cols": {
+    "when": "When",
+    "ticket": "Ticket",
+    "channel": "Channel",
+    "score": "Score",
+    "reason": "Reason"
+  },
+  "reason": {
+    "threshold": "Above threshold",
+    "rescore": "Score rose",
+    "always_notify": "Always notify"
+  },
+  "empty": "No notifications match.",
+  "more": "Load more"
+}

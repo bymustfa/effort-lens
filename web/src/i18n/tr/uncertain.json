@@ -1,0 +1,24 @@
+{
+  "subtitle": "Modelin emin olmadığı ticket'lar. Kararı bir kişi verir; karar düzeltme olarak kaydedilir.",
+  "count": "Kuyrukta",
+  "avgWait": "Ortalama bekleme",
+  "hours": "{{value}} sa",
+  "empty": "Bekleyen belirsiz ticket yok.",
+  "confidence": "Güven {{value}}",
+  "score": "Puan",
+  "waiting": "{{when}} beri bekliyor",
+  "actions": {
+    "high": "Yüksek efor, uyarı gönder",
+    "normal": "Normal",
+    "set": "Puanı kaydet",
+    "scoreLabel": "Puan (1–7)",
+    "more": "Daha fazla yükle"
+  },
+  "confirmHigh": {
+    "title": "Yüksek efor olarak işaretlensin mi?",
+    "body": "{{ticket}} numaralı ticket yüksek efor düzeltmesi olarak kaydedilir ve bir uyarı işi kuyruğa eklenir. Uyarı yalnızca canlı modda gönderilir, bekleme kuralları yine geçerlidir.",
+    "confirm": "Kaydet ve uyar"
+  },
+  "saved": "Kaydedildi.",
+  "alertQueued": "Kaydedildi. Uyarı kuyruğa eklendi."
+}

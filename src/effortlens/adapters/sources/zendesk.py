@@ -189,6 +189,36 @@ class ZendeskSource:
         body["additional_tags" if high else "remove_tags"] = [TAG_HIGH]
         self._request("PUT", f"{self._base}/tickets/{tid}.json", json={"ticket": body})
 
+    def check(self) -> JSON:
+        """Probe the connection: who the token is, and whether our custom fields exist.
+
+        Never raises. Returns {"ok", "error", "account", "user", "fields"}; the
+        error text names settings and endpoints only, never the token.
+        """
+        out: JSON = {
+            "ok": False,
+            "error": None,
+            "account": self._subdomain,
+            "user": None,
+            "fields": dict.fromkeys(FIELD_TITLES, False),
+        }
+        try:
+            me = self._request("GET", f"{self._base}/users/me.json").get("user")
+            if isinstance(me, dict):
+                out["user"] = str(me.get("name") or "") or None
+            for field in self._paginate(f"{self._base}/ticket_fields.json", "ticket_fields"):
+                if field.get("title") in FIELD_TITLES:
+                    out["fields"][field["title"]] = True
+        except EffortLensError as exc:
+            out["error"] = str(exc)
+            return out
+        missing = [title for title, found in out["fields"].items() if not found]
+        if missing:
+            out["error"] = "Ticket field(s) not found: " + ", ".join(missing)
+            return out
+        out["ok"] = True
+        return out
+
     # -- Zendesk calls --------------------------------------------------------
 
     def _get_ticket(self, tid: str) -> JSON:

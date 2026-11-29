@@ -8,7 +8,7 @@ import { safeNext } from "@/lib/safeNext";
 it("shows each role only the pages it can use", () => {
   const keys = (role?: string) => navFor(role).map((page) => page.key);
   expect(keys(undefined)).toEqual([]);
-  expect(keys("viewer")).toEqual(["overview", "decisions", "corrections", "notifications"]);
+  expect(keys("viewer")).toEqual(["overview", "decisions", "notifications"]);
   expect(keys("lead")).toContain("uncertain");
   expect(keys("lead")).not.toContain("settings");
   expect(keys("developer")).toHaveLength(12);

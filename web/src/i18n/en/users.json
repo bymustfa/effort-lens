@@ -1,0 +1,14 @@
+{
+  "subtitle": "People who signed in with Slack. Change a role to change what they can do.",
+  "cols": {
+    "name": "Name",
+    "slack": "Slack ID",
+    "role": "Role",
+    "lastLogin": "Last sign-in"
+  },
+  "never": "Never",
+  "you": "you",
+  "empty": "No users yet.",
+  "saved": "Role updated.",
+  "roleFor": "Role for {{name}}"
+}

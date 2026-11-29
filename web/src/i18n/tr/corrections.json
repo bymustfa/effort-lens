@@ -1,0 +1,71 @@
+{
+  "subtitle": "Slack'ten ve bu siteden gelen tüm insan düzeltmeleri ve denetim kaydı.",
+  "leadOnly": "Düzeltmeler için lead rolü ya da üstü gerekir.",
+  "summary": {
+    "total": "Düzeltme",
+    "raised": "Yükseltilen",
+    "lowered": "Düşürülen",
+    "confirmed": "Onaylanan",
+    "byCategory": "En çok düzeltilen kategoriler",
+    "byUser": "En çok düzelten kişiler"
+  },
+  "filters": {
+    "ticket": "Ticket",
+    "origin": "Kaynak",
+    "all": "Tümü",
+    "slack": "Slack",
+    "web": "Web"
+  },
+  "cols": {
+    "when": "Ne zaman",
+    "ticket": "Ticket",
+    "change": "Eski → yeni",
+    "by": "Kim",
+    "origin": "Kaynak",
+    "note": "Not"
+  },
+  "empty": "Henüz düzeltme yok.",
+  "more": "Daha fazla yükle",
+  "audit": {
+    "title": "Denetim kaydı",
+    "subtitle": "Ayar ve rol değişiklikleri. Yalnızca admin.",
+    "action": "İşlem",
+    "cols": {
+      "when": "Ne zaman",
+      "actor": "Kim",
+      "action": "İşlem",
+      "target": "Hedef",
+      "change": "Önce → sonra"
+    },
+    "empty": "Denetim kaydı yok."
+  },
+  "form": {
+    "title": "Bu puanı düzelt",
+    "score": "Yeni puan (1–7)",
+    "category": "Kategori",
+    "impact": "İş etkisi",
+    "keep": "Değişmesin",
+    "note": "Not (isteğe bağlı)",
+    "save": "Düzeltmeyi kaydet",
+    "confirmScore": "Puan doğru",
+    "rescore": "Yeniden puanla",
+    "confirmTitle": "Düzeltme kaydedilsin mi?",
+    "confirmBody": "Yeni puan {{score}}, {{ticket}} numaralı ticket'a geri yazılır. Buradan geri alınamaz.",
+    "saved": "Düzeltme kaydedildi.",
+    "confirmed": "Doğru olarak işaretlendi.",
+    "rescoreQueued": "Yeniden puanlama kuyruğa eklendi.",
+    "rescoreFailed": "Yeniden puanlama kuyruğa eklenemedi."
+  },
+  "category": {
+    "billing": "Fatura",
+    "hardware": "Donanım",
+    "onboarding": "Kurulum",
+    "software": "Yazılım",
+    "other": "Diğer"
+  },
+  "impact": {
+    "none": "Yok",
+    "degraded": "Aksıyor",
+    "blocked": "Engelli"
+  }
+}

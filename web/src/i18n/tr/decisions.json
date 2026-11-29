@@ -1,0 +1,147 @@
+{
+  "title": "Kararlar",
+  "subtitle": "Sistemin ürettiği her puan.",
+  "detailTitle": "Karar #{{id}}",
+  "back": "Tüm kararlar",
+  "list": {
+    "empty": "Bu filtrelere uyan karar yok.",
+    "loadMore": "Daha fazla yükle",
+    "exportCsv": "CSV indir",
+    "clear": "Filtreleri temizle",
+    "columns": {
+      "ticket": "Ticket",
+      "score": "Puan",
+      "category": "Kategori",
+      "impact": "Etki",
+      "confidence": "Güven",
+      "status": "Durum",
+      "reason": "Uyarı nedeni",
+      "when": "Puanlandı"
+    }
+  },
+  "filters": {
+    "ticket": "Ticket numarası",
+    "since": "Başlangıç",
+    "until": "Bitiş",
+    "minCes": "En düşük puan",
+    "maxCes": "En yüksek puan",
+    "category": "Kategori",
+    "impact": "İş etkisi",
+    "mode": "Mod",
+    "uncertain": "Belirsiz",
+    "alerted": "Uyarı gitti",
+    "corrected": "Düzeltildi",
+    "any": "Hepsi",
+    "yes": "Evet",
+    "no": "Hayır",
+    "allDecisions": "Yalnızca ticket başına sonuncuyu değil, tüm kararları göster"
+  },
+  "status": {
+    "scored": "Puanlandı",
+    "unscored": "Puanlanamadı"
+  },
+  "badge": {
+    "uncertain": "Belirsiz"
+  },
+  "category": {
+    "billing": "Faturalama",
+    "hardware": "Donanım",
+    "onboarding": "Kurulum",
+    "software": "Yazılım",
+    "other": "Diğer"
+  },
+  "impact": {
+    "none": "Yok",
+    "degraded": "Aksıyor",
+    "blocked": "Engelli"
+  },
+  "routing": {
+    "threshold": "Puan eşiğe ulaştı",
+    "always_notify": "Her zaman bildir kuralına uydu",
+    "rescore": "Puan son uyarıdan beri yükseldi",
+    "cooldown": "Önceki uyarıdan sonraki bekleme süresinde",
+    "uncertain": "Güven düşük, bu yüzden uyarı yok",
+    "below_threshold": "Eşiğin altında"
+  },
+  "detail": {
+    "ticket": "Ticket {{id}}",
+    "openInSource": "Ticket sisteminde aç",
+    "mode": "Mod: {{mode}}",
+    "scoredAt": "Puanlanma: {{when}}",
+    "sections": {
+      "breakdown": "Bu puan neden",
+      "signals": "Yapısal sinyaller",
+      "labels": "Model etiketleri",
+      "routing": "Uyarı sonucu",
+      "history": "Ticket geçmişi",
+      "others": "Bu ticket'ın önceki ve sonraki kararları",
+      "corrections": "Düzeltmeler",
+      "actions": "İnceleme"
+    },
+    "unscored": "Model geçerli etiket döndürmedi, bu yüzden ticket'ın puanı yok.",
+    "error": "Hata: {{message}}"
+  },
+  "breakdown": {
+    "base": "Başlangıç puanı",
+    "total": "Toplam",
+    "capped": "7 ile sınırlandı",
+    "final": "Son puan",
+    "zero": "Etkisi yok"
+  },
+  "signals": {
+    "customerMessages": "Müşteri mesajları",
+    "transfers": "Aktarımlar",
+    "repeatTopic": "30 günde tekrar başvuru",
+    "reopened": "Yeniden açıldı",
+    "channelSwitch": "Kanal değiştirdi",
+    "maxWait": "En uzun bekleme",
+    "hours": "{{value}} sa",
+    "yes": "Evet",
+    "no": "Hayır"
+  },
+  "labels": {
+    "category": "Kategori",
+    "impact": "İş etkisi",
+    "frustration": "Hayal kırıklığı (0 ile 3)",
+    "repeating": "Müşteri bilgiyi tekrar ediyor",
+    "confidence": "Güven",
+    "reason": "Gerekçe",
+    "model": "Model",
+    "prompt": "Prompt sürümü",
+    "latency": "Gecikme",
+    "cost": "Maliyet"
+  },
+  "routing_result": {
+    "writtenToSource": "Puan ticket'a yazıldı",
+    "notWrittenToSource": "Puan ticket'a yazılmadı",
+    "noAlerts": "Bu karar için uyarı gönderilmedi.",
+    "sentTo": "{{channel}} kanalına gönderildi",
+    "currentMode": "Şu anki mod: {{mode}}"
+  },
+  "history": {
+    "loading": "Ticket geçmişi yükleniyor…",
+    "unavailable": "Ticket geçmişi yüklenemedi.",
+    "masked": "Kişisel veriler maskelendi.",
+    "unmasked": "Maskesiz metin gösteriliyor. Bu görüntüleme kaydedilir.",
+    "showUnmasked": "Maskesiz göster",
+    "hideUnmasked": "Tekrar maskele",
+    "confirmTitle": "Ticket metni maskesiz gösterilsin mi?",
+    "confirmBody": "Özgün metin kişisel veri içerebilir. Adınız ve bu ticket denetim kaydına yazılır.",
+    "confirmLabel": "Maskesiz göster",
+    "customer": "Müşteri",
+    "agent": "Temsilci",
+    "system": "Sistem",
+    "private": "Dahili not",
+    "transfers": "{{count}} kez aktarıldı",
+    "reopens": "{{count}} kez yeniden açıldı",
+    "empty": "Bu ticket'ta mesaj yok."
+  },
+  "others": {
+    "empty": "Bu ticket'ın tek kararı bu.",
+    "current": "bu karar"
+  },
+  "corrections": {
+    "empty": "Bu puanı kimse düzeltmedi.",
+    "line": "{{from}} puanından {{to}} puanına, {{who}} ({{origin}})"
+  }
+}

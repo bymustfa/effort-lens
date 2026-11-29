@@ -107,3 +107,14 @@ def test_helpers() -> None:
     assert escape_mrkdwn("a<b>&c") == "a&lt;b&gt;&amp;c"
     assert format_score(3.0) == "3"
     assert format_score(5.75) == "5.8"
+
+
+def test_details_link_points_at_the_decision_page(make_alert) -> None:  # type: ignore[no-untyped-def]
+    blocks = build_alert_blocks(make_alert(decision_id=77), "https://lens.example.com/")
+    text = "\n".join(_texts(blocks))
+    assert "<https://lens.example.com/decisions/77|Details>" in text
+    assert blocks[-1]["type"] == "actions"
+
+
+def test_no_details_link_without_a_base_url(make_alert) -> None:  # type: ignore[no-untyped-def]
+    assert "Details" not in "\n".join(_texts(build_alert_blocks(make_alert())))

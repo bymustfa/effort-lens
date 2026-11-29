@@ -1,0 +1,34 @@
+{
+  "title": "Jobs",
+  "subtitle": "The work queue: scoring, evaluation and alert jobs. Refreshes every 30 seconds.",
+  "status": {
+    "pending": "Pending",
+    "running": "Running",
+    "done": "Done",
+    "failed": "Failed",
+    "cancelled": "Cancelled"
+  },
+  "oldestPending": "Oldest pending job: {{age}}",
+  "filters": {
+    "status": "Status",
+    "kind": "Kind",
+    "all": "All"
+  },
+  "cols": {
+    "id": "Job",
+    "kind": "Kind",
+    "ticket": "Ticket",
+    "status": "Status",
+    "attempts": "Attempts",
+    "created": "Created",
+    "error": "Last error",
+    "actions": "Actions"
+  },
+  "retry": "Retry",
+  "retryFailed": "Retry all failed",
+  "cancel": "Cancel",
+  "cancelTitle": "Cancel this job?",
+  "cancelBody": "Job {{id}} (ticket {{ticket}}) will not run. This cannot be undone.",
+  "empty": "No jobs match.",
+  "more": "Load more"
+}

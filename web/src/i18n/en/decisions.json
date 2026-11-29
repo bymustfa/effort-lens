@@ -1,0 +1,147 @@
+{
+  "title": "Decisions",
+  "subtitle": "Every score the system produced.",
+  "detailTitle": "Decision #{{id}}",
+  "back": "All decisions",
+  "list": {
+    "empty": "No decision matches these filters.",
+    "loadMore": "Load more",
+    "exportCsv": "Export CSV",
+    "clear": "Clear filters",
+    "columns": {
+      "ticket": "Ticket",
+      "score": "Score",
+      "category": "Category",
+      "impact": "Impact",
+      "confidence": "Confidence",
+      "status": "Status",
+      "reason": "Alert reason",
+      "when": "Scored"
+    }
+  },
+  "filters": {
+    "ticket": "Ticket number",
+    "since": "From",
+    "until": "To",
+    "minCes": "Min score",
+    "maxCes": "Max score",
+    "category": "Category",
+    "impact": "Business impact",
+    "mode": "Mode",
+    "uncertain": "Uncertain",
+    "alerted": "Alert sent",
+    "corrected": "Corrected",
+    "any": "Any",
+    "yes": "Yes",
+    "no": "No",
+    "allDecisions": "Show all decisions, not only the newest per ticket"
+  },
+  "status": {
+    "scored": "Scored",
+    "unscored": "Not scored"
+  },
+  "badge": {
+    "uncertain": "Uncertain"
+  },
+  "category": {
+    "billing": "Billing",
+    "hardware": "Hardware",
+    "onboarding": "Onboarding",
+    "software": "Software",
+    "other": "Other"
+  },
+  "impact": {
+    "none": "None",
+    "degraded": "Degraded",
+    "blocked": "Blocked"
+  },
+  "routing": {
+    "threshold": "Score reached the threshold",
+    "always_notify": "Matched an always-notify rule",
+    "rescore": "Score rose since the last alert",
+    "cooldown": "Inside the cooldown after an earlier alert",
+    "uncertain": "Low confidence, so no alert",
+    "below_threshold": "Below the threshold"
+  },
+  "detail": {
+    "ticket": "Ticket {{id}}",
+    "openInSource": "Open in the ticket system",
+    "mode": "Mode: {{mode}}",
+    "scoredAt": "Scored {{when}}",
+    "sections": {
+      "breakdown": "Why this score",
+      "signals": "Structural signals",
+      "labels": "Model labels",
+      "routing": "Alert result",
+      "history": "Ticket history",
+      "others": "Earlier and later decisions of this ticket",
+      "corrections": "Corrections",
+      "actions": "Review"
+    },
+    "unscored": "The model did not return valid labels, so this ticket has no score.",
+    "error": "Error: {{message}}"
+  },
+  "breakdown": {
+    "base": "Starting score",
+    "total": "Total",
+    "capped": "Capped at 7",
+    "final": "Final score",
+    "zero": "No effect"
+  },
+  "signals": {
+    "customerMessages": "Customer messages",
+    "transfers": "Transfers",
+    "repeatTopic": "Repeat contact in 30 days",
+    "reopened": "Reopened",
+    "channelSwitch": "Switched channels",
+    "maxWait": "Longest wait",
+    "hours": "{{value}} h",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "labels": {
+    "category": "Category",
+    "impact": "Business impact",
+    "frustration": "Frustration (0 to 3)",
+    "repeating": "Customer repeating information",
+    "confidence": "Confidence",
+    "reason": "Reason",
+    "model": "Model",
+    "prompt": "Prompt version",
+    "latency": "Latency",
+    "cost": "Cost"
+  },
+  "routing_result": {
+    "writtenToSource": "Score written to the ticket",
+    "notWrittenToSource": "Score not written to the ticket",
+    "noAlerts": "No alert was sent for this decision.",
+    "sentTo": "Sent to {{channel}}",
+    "currentMode": "Mode now: {{mode}}"
+  },
+  "history": {
+    "loading": "Loading the ticket history…",
+    "unavailable": "The ticket history could not be loaded.",
+    "masked": "Personal data is masked.",
+    "unmasked": "Showing unmasked text. This view is logged.",
+    "showUnmasked": "Show unmasked",
+    "hideUnmasked": "Mask again",
+    "confirmTitle": "Show unmasked ticket text?",
+    "confirmBody": "The original text can contain personal data. Your name and this ticket are recorded in the audit log.",
+    "confirmLabel": "Show unmasked",
+    "customer": "Customer",
+    "agent": "Agent",
+    "system": "System",
+    "private": "Internal note",
+    "transfers": "Transferred {{count}} times",
+    "reopens": "Reopened {{count}} times",
+    "empty": "This ticket has no messages."
+  },
+  "others": {
+    "empty": "This is the only decision for the ticket.",
+    "current": "this one"
+  },
+  "corrections": {
+    "empty": "Nobody corrected this score.",
+    "line": "{{from}} to {{to}} by {{who}} ({{origin}})"
+  }
+}

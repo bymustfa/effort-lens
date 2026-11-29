@@ -1,0 +1,68 @@
+{
+  "title": "Etiketleme",
+  "subtitle": "Bir ticket'ın ne kadar çaba gerektirdiğini etiketleyin. Etiketler, değerlendirme çalıştırmalarının ölçüldüğü altın seti oluşturur.",
+  "sample": {
+    "label": "Hangi ticket'lar",
+    "auto": "Önce belirsizler",
+    "uncertain": "Yalnızca belirsizler",
+    "borderline": "Uyarı eşiğine yakın olanlar",
+    "corrected": "Düzeltilmiş olanlar",
+    "random": "Rastgele"
+  },
+  "progress": {
+    "title": "İlerleme",
+    "mine": "Sizin etiketledikleriniz",
+    "total": "Etiketlenen ticket",
+    "target": "{{target}} içinde {{done}}",
+    "labelerAgreement": "Etiketleyenler arası uyum",
+    "labelerAgreementHelp": "İki veya daha fazla kişinin etiketlediği {{count}} ticket",
+    "modelAgreement": "Modelle uyum",
+    "modelAgreementHelp": "Karşılaştırılan {{count}} etiket",
+    "none": "Henüz yeterli etiket yok"
+  },
+  "ticket": {
+    "title": "Ticket",
+    "masked": "Kişisel veriler maskelenmiştir.",
+    "remaining": "Etiketlenecek {{count}} ticket kaldı",
+    "customer": "Müşteri",
+    "agent": "Temsilci",
+    "system": "Sistem",
+    "private": "İç not"
+  },
+  "form": {
+    "effort": "Çaba",
+    "low": "Düşük",
+    "medium": "Orta",
+    "high": "Yüksek",
+    "score": "Puan (1 ile 7 arası, isteğe bağlı)",
+    "category": "Kategori",
+    "impact": "İş etkisi",
+    "unset": "Belirtilmedi",
+    "save": "Kaydet ve sonraki",
+    "skip": "Atla",
+    "saved": "Kaydedildi.",
+    "noEffort": "Önce bir çaba seviyesi seçin."
+  },
+  "categories": {
+    "billing": "Faturalama",
+    "hardware": "Donanım",
+    "onboarding": "Kurulum",
+    "software": "Yazılım",
+    "other": "Diğer"
+  },
+  "impacts": {
+    "none": "Yok",
+    "degraded": "Azalmış",
+    "blocked": "Engellenmiş"
+  },
+  "shortcuts": {
+    "title": "Klavye",
+    "effort": "1 düşük, 2 orta, 3 yüksek",
+    "skip": "S atla",
+    "save": "Enter kaydet"
+  },
+  "done": "Bu seçim için etiketlenecek ticket kalmadı.",
+  "doneSkipped": "Kalanları atladınız.",
+  "showSkipped": "Atlanan ticket'ları yeniden göster",
+  "noSource": "Ticket kaynağı yapılandırılmadığı için ticket'lar gösterilemiyor."
+}

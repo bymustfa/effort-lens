@@ -1,0 +1,49 @@
+{
+  "title": "Integrations",
+  "subtitle": "Health of the ticket source, Slack and the model. Secrets show only whether they are set.",
+  "checkNow": "Check now",
+  "checking": "Checking…",
+  "checkOk": "Connection works.",
+  "checkFailed": "The check failed.",
+  "yes": "Yes",
+  "no": "No",
+  "ok": "OK",
+  "down": "Down",
+  "never": "Never",
+  "zendesk": {
+    "title": "Zendesk",
+    "configured": "Configured",
+    "source": "Ticket source",
+    "lastWebhook": "Last webhook"
+  },
+  "slack": {
+    "title": "Slack",
+    "configured": "Bot token set",
+    "notifier": "Notifier",
+    "channels": "Channels"
+  },
+  "llm": {
+    "title": "Model",
+    "provider": "Provider / model",
+    "window": "Last {{hours}} hours",
+    "calls_one": "{{count}} call",
+    "calls_other": "{{count}} calls",
+    "errorRate": "Error rate",
+    "latency": "Average latency",
+    "cost": "Average cost per call",
+    "lastSuccess": "Last success"
+  },
+  "worker": {
+    "title": "Worker and database",
+    "database": "Database",
+    "pending": "Pending jobs",
+    "oldestPending": "Oldest pending",
+    "lastProcessed": "Last job finished"
+  },
+  "secrets": {
+    "title": "Secrets",
+    "help": "Values are never shown.",
+    "set": "Set",
+    "missing": "Missing"
+  }
+}

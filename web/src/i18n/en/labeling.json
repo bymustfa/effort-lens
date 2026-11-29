@@ -1,0 +1,68 @@
+{
+  "title": "Labeling",
+  "subtitle": "Label how much effort a ticket took. Labels become the gold set that evaluation runs measure against.",
+  "sample": {
+    "label": "Which tickets",
+    "auto": "Uncertain first",
+    "uncertain": "Uncertain only",
+    "borderline": "Near the alert threshold",
+    "corrected": "Already corrected",
+    "random": "Random"
+  },
+  "progress": {
+    "title": "Progress",
+    "mine": "Labelled by you",
+    "total": "Tickets labelled",
+    "target": "{{done}} of {{target}}",
+    "labelerAgreement": "Agreement between labelers",
+    "labelerAgreementHelp": "{{count}} tickets labelled by two or more people",
+    "modelAgreement": "Agreement with the model",
+    "modelAgreementHelp": "{{count}} labels compared",
+    "none": "Not enough labels yet"
+  },
+  "ticket": {
+    "title": "Ticket",
+    "masked": "Personal data is masked.",
+    "remaining": "{{count}} left to label",
+    "customer": "Customer",
+    "agent": "Agent",
+    "system": "System",
+    "private": "Internal note"
+  },
+  "form": {
+    "effort": "Effort",
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High",
+    "score": "Score (1 to 7, optional)",
+    "category": "Category",
+    "impact": "Business impact",
+    "unset": "Not set",
+    "save": "Save and next",
+    "skip": "Skip",
+    "saved": "Saved.",
+    "noEffort": "Pick an effort first."
+  },
+  "categories": {
+    "billing": "Billing",
+    "hardware": "Hardware",
+    "onboarding": "Onboarding",
+    "software": "Software",
+    "other": "Other"
+  },
+  "impacts": {
+    "none": "None",
+    "degraded": "Degraded",
+    "blocked": "Blocked"
+  },
+  "shortcuts": {
+    "title": "Keyboard",
+    "effort": "1 low, 2 medium, 3 high",
+    "skip": "S skip",
+    "save": "Enter save"
+  },
+  "done": "Nothing left to label for this selection.",
+  "doneSkipped": "You have skipped the rest.",
+  "showSkipped": "Show skipped tickets again",
+  "noSource": "No ticket source is configured, so tickets cannot be shown."
+}

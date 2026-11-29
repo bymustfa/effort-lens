@@ -1,0 +1,72 @@
+{
+  "title": "Genel bakış",
+  "subtitle": "Müşteri eforu şu anda nasıl görünüyor.",
+  "window": {
+    "label": "Zaman aralığı",
+    "days": "Son {{count}} gün"
+  },
+  "stats": {
+    "scored": "Puanlanan",
+    "highEffort": "Yüksek eforlu",
+    "highEffortHint": "Uyarı eşiği olan {{threshold}} ve üzeri",
+    "uncertain": "Belirsiz",
+    "unscored": "Puanlanamayan",
+    "alerts": "Gönderilen uyarı",
+    "cost": "LLM maliyeti",
+    "latency": "Ortalama gecikme",
+    "latencyValue": "{{ms}} ms",
+    "correctedShare": "Düzeltilen uyarılar",
+    "correctionDelta": "Ortalama düzeltme",
+    "correctionDeltaHint": "Artı: sistem fazla düşük puanlıyor. Eksi: fazla yüksek.",
+    "noAlerts": "Henüz uyarı yok"
+  },
+  "trend": {
+    "title": "Günlük seyir",
+    "scored": "Puanlanan",
+    "highEffort": "Yüksek eforlu"
+  },
+  "top": {
+    "title": "Yüksek eforlu ticket'lar",
+    "subtitle": "En yüksek puan üstte, her ticket'ın son kararı.",
+    "empty": "Bu aralıkta eşiğe ulaşan ticket yok.",
+    "ticket": "Ticket",
+    "score": "Puan",
+    "category": "Kategori",
+    "impact": "Etki",
+    "when": "Puanlandı"
+  },
+  "distribution": {
+    "title": "Puan dağılımı",
+    "empty": "Bu aralıkta puanlanmış ticket yok.",
+    "tickets": "Ticket",
+    "threshold": "Eşik {{threshold}}"
+  },
+  "matrix": {
+    "title": "Kategori ve iş etkisi",
+    "category": "Kategori"
+  },
+  "slider": {
+    "title": "Eşik kaşifi",
+    "label": "Uyarı eşiği",
+    "wouldAlert_one": "{{count}} ticket için uyarı giderdi",
+    "wouldAlert_other": "{{count}} ticket için uyarı giderdi",
+    "perDay": "Son {{days}} günde günde yaklaşık {{value}}",
+    "current": "Geçerli eşik: {{threshold}}",
+    "change": "Geçerli eşiğe göre {{delta}}",
+    "avoided_one": "İnsanların geçerli eşiğin altına düzelttiği {{count}} uyarı kalkardı",
+    "avoided_other": "İnsanların geçerli eşiğin altına düzelttiği {{count}} uyarı kalkardı",
+    "note": "Bu yalnızca puanları eşikle karşılaştırır. Eşiği kaydetmek Ayarlar sayfasındadır."
+  },
+  "category": {
+    "billing": "Faturalama",
+    "hardware": "Donanım",
+    "onboarding": "Kurulum",
+    "software": "Yazılım",
+    "other": "Diğer"
+  },
+  "impact": {
+    "none": "Yok",
+    "degraded": "Aksıyor",
+    "blocked": "Engelli"
+  }
+}
