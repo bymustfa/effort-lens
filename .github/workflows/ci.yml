@@ -37,3 +37,34 @@ jobs:
       - run: uv run pytest -q
       - name: Mini eval (fake LLM, 30 tickets)
         run: uv run effortlens backtest --llm fake --limit 30 --out "$GITHUB_STEP_SUMMARY"
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --frozen
+      # The API types (web/src/api/schema.d.ts) are generated, not committed. Type
+      # checking against freshly generated types is the schema drift check: a page
+      # that no longer matches the API fails `npm run typecheck`.
+      - name: Generate API types
+        run: uv run effortlens openapi > web/openapi.json
+      - run: npm ci
+        working-directory: web
+      - run: npx openapi-typescript openapi.json -o src/api/schema.d.ts
+        working-directory: web
+      - run: npm run typecheck
+        working-directory: web
+      - run: npm run lint
+        working-directory: web
+      - run: npm test
+        working-directory: web
+      - run: npm run build
+        working-directory: web

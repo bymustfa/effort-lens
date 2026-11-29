@@ -11,3 +11,11 @@ docs
 .mypy_cache
 .pytest_cache
 .ruff_cache
+web/node_modules
+web/dist
+web/openapi.json
+web/src/api/schema.d.ts
+web/test-results
+web/playwright-report
+reports
+effort-lens birfing.md

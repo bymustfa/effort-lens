@@ -13,6 +13,8 @@ a correction. The message is then updated with a line such as
 `Corrected 5.8 → 3 by @ana` or `Confirmed 5.8 by @ana`. If saving fails, only
 the person who clicked sees an error message, and nothing is changed.
 
+To sign in to the web UI with Slack, see [web-ui.md](web-ui.md).
+
 ## 1. Create the app from a manifest
 
 Go to <https://api.slack.com/apps>, choose **Create New App → From an app

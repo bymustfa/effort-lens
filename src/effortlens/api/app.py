@@ -40,7 +40,7 @@ def create_app(
     `web_dist` is the built web UI; when it has no index.html, only the API
     is served.
     """
-    app = FastAPI(title="EffortLens", version="0.1.0")
+    app = FastAPI(title="EffortLens", version="0.2.0")
     app.state.config = config
     app.state.secrets = secrets
     app.state.session_factory = session_factory

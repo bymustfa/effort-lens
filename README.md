@@ -12,7 +12,7 @@ high ones are also tagged and posted to Slack, where a lead can confirm or
 correct them with one click.
 Every confirmation and correction is stored, so the alerts can be measured.
 
-> **Status: v0.1.0, early.** Slack is tested against a real workspace.
+> **Status: v0.2.0, early.** Slack is tested against a real workspace.
 > Zendesk is verified against mocked HTTP only, not a live account. All
 > measured numbers below come from a synthetic dataset.
 
@@ -82,6 +82,12 @@ Zendesk webhook ──► API (HMAC check) ──► Postgres queue ──► wo
   masked before the model sees the text. Logs carry ids and error class names,
   never ticket content.
 
+## Web UI
+
+A web UI shows decisions, the uncertain queue, corrections, labeling, eval
+runs and settings, and lets admins change scoring rules with a simulator and
+undo. Users sign in with Slack. See [docs/web-ui.md](docs/web-ui.md).
+
 ## Commands
 
 | Command | What it does |
@@ -138,12 +144,12 @@ how.
 - **Accent folding** makes "odeme" match "ödeme" in subject comparison, and
   can also merge words that differ only by accent.
 - **OpenAI cost** is not computed (`cost_usd` is empty); Anthropic cost is.
-- **No web UI yet.** Decisions, corrections and the queue are in Postgres.
+- **The web UI is new.** Sign-in works through Slack only (plus a dev login for local use), and there is no password login.
 
 ## Documentation
 
 - [Scoring formula and signals](docs/scoring.md)
-- [Slack setup](docs/slack.md) · [Zendesk setup](docs/zendesk.md)
+- [Web UI](docs/web-ui.md) · [Slack setup](docs/slack.md) · [Zendesk setup](docs/zendesk.md)
 - [Evaluation](docs/evaluation.md) · [v0.1.0 results](docs/eval-report.md)
 - [Prompts](docs/prompts.md) · [Laya adapter](docs/laya.md)
 - [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)

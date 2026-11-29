@@ -63,6 +63,13 @@ it("reads filters from the URL", () => {
   expect(query).toEqual({ category: "billing", min_ces: 5, uncertain: true, all: true });
 });
 
+it("sends a date range that includes the whole last day", () => {
+  const query = filtersFromParams(new URLSearchParams("since=2026-11-01&until=2026-11-02"));
+  expect(query.since).toBe(new Date("2026-11-01T00:00:00").toISOString());
+  expect(query.until).toBe(new Date("2026-11-02T23:59:59.999").toISOString());
+  expect(filtersFromParams(new URLSearchParams("until=2026-11-02T10:00:00Z")).until).toBe("2026-11-02T10:00:00Z");
+});
+
 it("sends the URL filters, pages by cursor and opens a row", async () => {
   renderPage("/decisions?category=billing");
   expect(await screen.findByText("1001")).toBeInTheDocument();

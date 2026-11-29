@@ -309,3 +309,16 @@ def test_audit_log_filters(client: TestClient, session_factory: SessionFactory) 
     ] == ["users.role"]
     future = (datetime.now(UTC) + timedelta(days=1)).isoformat()
     assert client.get(f"{BASE}/audit", params={"from": future}).json()["items"] == []
+
+
+def test_audit_date_range_includes_both_ends(
+    client: TestClient, session_factory: SessionFactory
+) -> None:
+    at = datetime(2026, 11, 2, 12, 0, tzinfo=UTC)
+    with session_scope(session_factory) as session:
+        session.add(AuditLog(actor="UA", action="settings", target="settings", created_at=at))
+    sign_in(client, "admin", "UADM")
+    params = {"action": "settings", "from": at.isoformat(), "to": at.isoformat()}
+    assert [i["actor"] for i in client.get(f"{BASE}/audit", params=params).json()["items"]] == [
+        "UA"
+    ]

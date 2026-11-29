@@ -44,6 +44,9 @@ router = APIRouter(prefix="/playground", tags=["playground"])
 
 RATE_LIMIT = 5
 RATE_WINDOW_SECONDS = 60.0
+# A pasted ticket goes to the model whole: cap it so one call stays cheap.
+MAX_COMMENTS = 500
+MAX_TEXT_CHARS = 200_000
 # Added to the configured model timeout: the adapter's own timeout should fire first.
 TIMEOUT_GRACE_SECONDS = 2.0
 
@@ -62,6 +65,12 @@ class PlaygroundRequest(BaseModel):
     def exactly_one(self) -> Self:
         if (self.ticket_id is None) == (self.ticket is None):
             raise ValueError("Give either ticket_id or ticket, not both and not neither")
+        if self.ticket is not None:
+            if len(self.ticket.comments) > MAX_COMMENTS:
+                raise ValueError(f"A pasted ticket may have at most {MAX_COMMENTS} comments")
+            chars = len(self.ticket.subject) + sum(len(c.body) for c in self.ticket.comments)
+            if chars > MAX_TEXT_CHARS:
+                raise ValueError(f"A pasted ticket may have at most {MAX_TEXT_CHARS} characters")
         return self
 
 

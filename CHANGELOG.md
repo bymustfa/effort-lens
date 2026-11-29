@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.0 - 2026-11-29
+
+Web UI. The Docker image now builds and serves it (see docs/web-ui.md).
+
+- Pages: overview, decisions (list, detail, CSV export), uncertain queue, corrections, labeling, eval, settings, jobs, notifications, integrations, playground and users. English and Turkish.
+- Sign in with Slack (OpenID Connect) and a loopback-only dev login. Roles viewer, lead, admin and developer, enforced by the API.
+- Settings (mode, weights, escalation) are stored in the database and override `config.yaml`. Changes have a simulator over past decisions, a confirmation step for live mode, an audited history and undo.
+- Labeling with keyboard shortcuts and agreement; eval runs with cost estimate and run comparison.
+- Jobs (retry, cancel), notifications log, integration checks and a rate-limited playground that scores a pasted conversation and saves nothing.
+- Ticket history is masked; unmasked history is admin-only and audited.
+- Slack alerts link to the decision in the UI (`ui.base_url`).
+- CLI: `effortlens openapi`, `effortlens users grant`, `effortlens eval import`.
+- Migration `rev_0002`: users, settings, audit log, gold labels and eval runs; job kinds (score, eval, notify) and a cancelled status.
+
 ## 0.1.0 - 2026-11-29
 
 First public release.

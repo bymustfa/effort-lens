@@ -159,10 +159,11 @@ def _uncertain_stmt() -> Select[Any]:
 
 
 def _between(stmt: Any, column: Any, start: datetime | None, end: datetime | None) -> Any:
+    """Both ends included, like every date range in the API."""
     if start is not None:
         stmt = stmt.where(column >= start)
     if end is not None:
-        stmt = stmt.where(column < end)
+        stmt = stmt.where(column <= end)
     return stmt
 
 

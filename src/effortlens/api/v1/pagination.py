@@ -16,6 +16,8 @@ from sqlalchemy.orm import InstrumentedAttribute
 
 DEFAULT_LIMIT = 50
 MAX_LIMIT = 200
+# Row ids are 32-bit integers; a larger one in a forged cursor would be a database error.
+MAX_ROW_ID = 2**31 - 1
 
 
 def encode_cursor(created_at: datetime, row_id: int) -> str:
@@ -27,7 +29,10 @@ def decode_cursor(cursor: str) -> tuple[datetime, int]:
     try:
         padded = cursor + "=" * (-len(cursor) % 4)
         created, row_id = json.loads(base64.urlsafe_b64decode(padded))
-        return datetime.fromisoformat(created), int(row_id)
+        row = int(row_id)
+        if not 0 <= row <= MAX_ROW_ID:
+            raise ValueError("row id out of range")
+        return datetime.fromisoformat(created), row
     except (ValueError, TypeError) as exc:
         raise HTTPException(400, "Invalid cursor") from exc
 

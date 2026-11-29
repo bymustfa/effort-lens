@@ -8,15 +8,10 @@ import { api, unwrap, type Schemas } from "@/api/client";
 import { DataTable } from "@/components/DataTable";
 import { PageHeader } from "@/components/PageHeader";
 import { ErrorState, Loading } from "@/components/States";
+import { dayBound } from "@/lib/dates";
 import { formatDateTime, formatNumber } from "@/lib/format";
 
 type Notification = Schemas["NotificationOut"];
-
-/** A date input value (YYYY-MM-DD) as the start or end of that local day, in ISO. */
-function dayBound(value: string, end: boolean): string | undefined {
-  if (!value) return undefined;
-  return new Date(`${value}T${end ? "23:59:59.999" : "00:00:00"}`).toISOString();
-}
 
 export default function Page() {
   const { t } = useTranslation("notifications");

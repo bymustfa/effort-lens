@@ -1,6 +1,6 @@
 [project]
 name = "effortlens"
-version = "0.1.0"
+version = "0.2.0"
 description = "Estimate customer effort on support tickets and surface the hard ones before the customer complains."
 readme = "README.md"
 license = "MIT"
