@@ -1,0 +1,13 @@
+.git
+.venv
+.venv-*
+.claude
+briefs
+*.md
+!README.md
+tests
+docs
+.env
+.mypy_cache
+.pytest_cache
+.ruff_cache
