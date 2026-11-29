@@ -1,0 +1,53 @@
+# Copy to config.yaml and adjust. Secrets do not belong here: see .env.example.
+
+# dry-run: score and store only
+# shadow:  also write the score to the ticket, never notify
+# live:    write the score and notify
+mode: dry-run
+
+mask_pii: true
+
+source:
+  type: file # file | zendesk
+  path: data/demo/tickets.jsonl
+
+notifier:
+  type: console # console | slack
+
+llm:
+  provider: anthropic # anthropic | openai | ollama | laya | fake
+  model: claude-sonnet-5-5
+  prompt_version: v1
+  timeout_seconds: 30
+
+# CES = min(7, 1 + structural points + impact + frustration + repeating)
+weights:
+  customer_messages_min: 3 # this many customer messages or more ...
+  customer_messages: 1.5 # ... adds this
+  transfer_each: 0.75
+  transfer_max: 2.0
+  repeat_topic_30d: 1.0
+  reopen: 1.0
+  channel_switch: 0.5
+  wait_hours_min: 24
+  wait: 0.5
+  impact:
+    none: 0
+    degraded: 1
+    blocked: 2
+  frustration_each: 0.5 # frustration is 0-3
+  repeating_info: 0.5
+
+escalation:
+  threshold: 5.0
+  cooldown_hours: 12
+  rescore_delta: 1.0
+  min_confidence: 0.6
+  routes:
+    billing: "#support-billing"
+    hardware: "#support-hardware"
+    onboarding: "#support-onboarding"
+  default_channel: "#support-leads"
+  always_notify:
+    - business_impact: blocked
+      channel: "#support-urgent"

@@ -1,0 +1,22 @@
+# private planning material: never publish
+effort-lens birfing.md
+briefs/
+.claude/
+
+.env
+.env.*
+!.env.example
+config.yaml
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+reports/
+.DS_Store
