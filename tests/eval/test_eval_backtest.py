@@ -65,6 +65,8 @@ def test_unavailable_is_retried_then_counted_as_error() -> None:
     assert llm.calls == 6
     assert report.high.tp == 0 and report.spearman is None
     assert report.outcomes[0].error == "try again"
+    # No call succeeded: the report must not claim the default model ran.
+    assert report.model == "anthropic/claude-sonnet-5-5 (no successful calls)"
 
 
 def test_runs_feed_consistency_and_limit() -> None:

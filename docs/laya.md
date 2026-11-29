@@ -8,8 +8,10 @@ conformal prediction set, an abstain flag and a route (`auto` / `review`).
 Nothing leaves the machine and every call costs `$0`.
 
 It is **experimental**. It implements the same `LLMClient` protocol, so the
-scoring formula, the confidence floor and escalation work unchanged, but its
-labels have not been compared against the Claude labeler on a gold set.
+scoring formula, the confidence floor and escalation work unchanged. On the
+303-ticket demo set, without `fit`, it got 42.6% category accuracy and marked
+98.7% of tickets uncertain; see the
+[model comparison](eval-report.md#model-comparison-sonnet-55-haiku-55-laya).
 
 ## What it is not
 

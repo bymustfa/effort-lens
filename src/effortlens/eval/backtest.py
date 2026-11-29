@@ -278,7 +278,11 @@ def _report(
     hard_scenarios = sorted({o.scenario for o in outcomes if o.hard_case})
     return BacktestReport(
         generated_at=datetime.now(UTC),
-        model=results[0].model if results else config.llm.model,
+        # With no successful call the real model id is unknown; name the provider
+        # so a run that failed entirely is not reported as the default model.
+        model=results[0].model
+        if results
+        else f"{config.llm.provider}/{config.llm.model} (no successful calls)",
         prompt_version=results[0].prompt_version if results else config.llm.prompt_version,
         threshold=threshold,
         min_confidence=config.escalation.min_confidence,

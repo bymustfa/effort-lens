@@ -58,5 +58,42 @@ yourself rather than trusting a copy here: it costs about two dollars.
   fit the generator.
 - Prompt v2: tell the model that "can only take cash" with a dead card reader
   is blocking for a POS merchant, and tighten the onboarding/software split.
-- Compare Claude Haiku 5.5 (`--model claude-haiku-5-5`) and the Laya adapter
-  on the same set.
+
+## Model comparison: Sonnet 5.5, Haiku 5.5, Laya
+
+Same 303 tickets, prompt v1 for Claude, `laya-q1` questions for Laya.
+Claude models ran 3 times per ticket; Laya ran once on CPU (Apple Silicon,
+cold engine, no `fit`), so its consistency is not measured.
+
+| Metric | Target | Sonnet 5.5 | Haiku 5.5 | Laya 0.5.7 |
+|---|---:|---:|---:|---:|
+| Recall (high effort) | >= 85% | 75.0% | 76.7% | 81.7% * |
+| Precision (high effort) | >= 70% | 100.0% | 88.5% | 72.1% * |
+| Category accuracy | >= 90% | 82.8% | 82.5% | 42.6% |
+| Spearman (CES vs gold) | >= 0.60 | 0.83 | 0.87 | 0.64 |
+| Consistency (mean CES range) | <= 0.50 | 0.01 | 0.04 | n/a |
+| Uncertainty rate | <= 15% | 5.0% | 6.3% | **98.7%** |
+| Cost per ticket | | $0.0021 | $0.00013 | $0 |
+| Mean latency | | 1.6 s | 1.6 s | 8.0 s |
+
+\* Recall and precision count `CES >= 5` and ignore the uncertain flag. In
+the pipeline an uncertain ticket never alerts on its own, and Laya marked
+299 of 303 tickets uncertain, so in practice the cold Laya engine raises
+almost no alerts. Its recall is not comparable to Claude's.
+
+- **Haiku 5.5** matches Sonnet on category accuracy and ranking at about a
+  sixteenth of the cost. It catches one more high-effort ticket, but raises
+  six false alerts where Sonnet raised none. For a pilot that pays for every
+  model call, Haiku is a reasonable default; Sonnet is the safer choice when
+  a wrong alert costs more than a missed one.
+- **Laya** never predicted `hardware` (66 tickets, mostly labelled `other` or
+  `software`), and its business-impact probabilities stay near uniform, which
+  is why almost every answer routes to `review`. It is not usable without a
+  `fit` on reviewed tickets; see [laya.md](laya.md).
+
+Reproduce:
+
+```bash
+uv run effortlens backtest --llm anthropic --model claude-haiku-5-5 --runs 3
+.venv-laya/bin/effortlens backtest --llm laya --runs 1 --workers 1
+```
