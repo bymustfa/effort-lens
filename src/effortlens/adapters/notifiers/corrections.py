@@ -18,6 +18,11 @@ MIN_SCORE = 1.0
 MAX_SCORE = 7.0
 
 
+def corrected_by_label(name: str | None, slack_user_id: str) -> str:
+    """The corrected_by value everywhere: "name (Uxxx)", or the bare id without a name."""
+    return f"{name} ({slack_user_id})" if name else slack_user_id
+
+
 def _current_score(session: Session, decision_id: int) -> tuple[Decision, float]:
     """The decision and its score as it stands now, after earlier corrections."""
     decision = session.get(Decision, decision_id)

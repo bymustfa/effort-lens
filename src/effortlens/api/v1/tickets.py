@@ -7,20 +7,26 @@ import time
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from effortlens.api.auth import require_role
 from effortlens.api.deps import get_session, get_source
+from effortlens.api.v1.ratelimit import RateLimiter
 from effortlens.core.errors import SourceUnavailable, TicketNotFound
 from effortlens.core.models import TicketHistory
 from effortlens.core.pii import mask_history
 from effortlens.core.ports import TicketSource
-from effortlens.db.models import AuditLog, Role, User
+from effortlens.db.models import AuditLog, Decision, Role, User
 
 router = APIRouter(prefix="/tickets", tags=["tickets"])
 
 CACHE_SECONDS = 60.0
 CACHE_MAX_ENTRIES = 256
+RATE_LIMIT = 60
+RATE_WINDOW_SECONDS = 60.0
+
+_limiter = RateLimiter(RATE_LIMIT, RATE_WINDOW_SECONDS, "ticket history requests")
 
 # Masked copies only, in this process's memory: never in the database, never unmasked.
 _cache: dict[str, tuple[float, TicketHistory]] = {}
@@ -62,6 +68,11 @@ def ticket_history(
         raise HTTPException(403, f"Needs role {Role.ADMIN}")
     # Ticket text must never be stored by a browser or proxy either.
     response.headers["Cache-Control"] = "no-store"
+
+    # Only tickets EffortLens has scored: ids cannot be enumerated against the source.
+    if session.scalar(select(Decision.id).where(Decision.ticket_id == ticket_id).limit(1)) is None:
+        raise HTTPException(404, "Ticket not found")
+    _limiter.check(user.id)
 
     if not unmasked and (hit := _cached(ticket_id)) is not None:
         return hit

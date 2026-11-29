@@ -84,6 +84,10 @@ uv run effortlens slack
 
 Button clicks arrive over the socket.
 
+Only people with the `lead` role (or higher) in EffortLens can use the
+buttons. Grant it with `effortlens users grant <slack member id> lead`. Anyone
+else gets a private message and nothing is saved.
+
 ## 5. Production: HTTP mode
 
 1. In the app settings, turn **Socket Mode** off.

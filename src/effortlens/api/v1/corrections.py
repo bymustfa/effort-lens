@@ -16,6 +16,7 @@ from effortlens.adapters.notifiers.corrections import (
     MIN_SCORE,
     apply_correction,
     confirm_score,
+    corrected_by_label,
 )
 from effortlens.api.auth import require_role
 from effortlens.api.deps import get_config, get_session, get_source
@@ -272,7 +273,7 @@ def resolve_uncertain(
             session,
             confirm_score,
             decision_id=decision_id,
-            corrected_by=user.slack_user_id,
+            corrected_by=corrected_by_label(user.name, user.slack_user_id),
             origin="web",
             note=body.note,
         )
@@ -283,7 +284,7 @@ def resolve_uncertain(
             source=source,
             decision_id=decision_id,
             new_score=target,
-            corrected_by=user.slack_user_id,
+            corrected_by=corrected_by_label(user.name, user.slack_user_id),
             origin="web",
             note=body.note,
         )
@@ -318,7 +319,7 @@ def correct_decision(
             session,
             confirm_score,
             decision_id=decision_id,
-            corrected_by=user.slack_user_id,
+            corrected_by=corrected_by_label(user.name, user.slack_user_id),
             origin="web",
             note=body.note,
         )
@@ -330,7 +331,7 @@ def correct_decision(
             source=source,
             decision_id=decision_id,
             new_score=body.score,
-            corrected_by=user.slack_user_id,
+            corrected_by=corrected_by_label(user.name, user.slack_user_id),
             origin="web",
             note=body.note,
         )
@@ -361,7 +362,13 @@ def _correction_filters(
     if origin:
         stmt = stmt.where(Correction.origin == origin)
     if corrected_by:
-        stmt = stmt.where(Correction.corrected_by == corrected_by)
+        # A Slack id also finds its "name (Uxxx)" rows (see corrected_by_label).
+        stmt = stmt.where(
+            or_(
+                Correction.corrected_by == corrected_by,
+                Correction.corrected_by.endswith(f" ({corrected_by})", autoescape=True),
+            )
+        )
     return _between(stmt, Correction.created_at, start, end)
 
 

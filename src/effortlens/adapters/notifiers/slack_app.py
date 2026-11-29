@@ -14,15 +14,22 @@ from typing import Any
 from slack_bolt import Ack, App
 from slack_bolt.adapter.socket_mode import SocketModeHandler
 from slack_sdk import WebClient
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
 from effortlens.adapters.notifiers.blocks import (
     CONFIRM_ACTION_ID,
     CORRECT_ACTION_ID,
     format_score,
 )
-from effortlens.adapters.notifiers.corrections import apply_correction, confirm_score
+from effortlens.adapters.notifiers.corrections import (
+    apply_correction,
+    confirm_score,
+    corrected_by_label,
+)
 from effortlens.core.errors import EffortLensError
 from effortlens.core.ports import TicketSource
+from effortlens.db.models import Role, User
 from effortlens.db.session import SessionFactory, session_scope
 
 log = logging.getLogger(__name__)
@@ -33,12 +40,22 @@ def _user(body: dict[str, Any]) -> tuple[str, str]:
     user = body.get("user") or {}
     user_id = str(user.get("id", "unknown"))
     name = user.get("username") or user.get("name")
-    return user_id, f"{name} ({user_id})" if name else user_id
+    return user_id, corrected_by_label(name, user_id)
+
+
+def _may_correct(session: Session, slack_user_id: str) -> bool:
+    """Only people with the lead role in EffortLens may confirm or correct a score."""
+    user = session.scalars(select(User).where(User.slack_user_id == slack_user_id)).first()
+    return user is not None and Role.rank(user.role) >= Role.rank(Role.LEAD)
 
 
 def _action(body: dict[str, Any]) -> dict[str, Any]:
     actions = body.get("actions") or [{}]
     return dict(actions[0])
+
+
+class _NotLead(Exception):
+    """The clicking Slack user lacks the lead role in EffortLens."""
 
 
 def _parse_decision_id(raw: str) -> int:
@@ -111,6 +128,8 @@ def build_bolt_app(
             if confirm:
                 decision_id = _parse_decision_id(str(action.get("value", "")))
                 with session_scope(session_factory) as session:
+                    if not _may_correct(session, user_id):
+                        raise _NotLead
                     row = confirm_score(session, decision_id=decision_id, corrected_by=corrected_by)
                     line = f"Confirmed {format_score(row.new_score)} by <@{user_id}>"
             else:
@@ -122,6 +141,8 @@ def build_bolt_app(
                 except ValueError:
                     raise EffortLensError(f"Invalid score {score_raw[:32]!r}") from None
                 with session_scope(session_factory) as session:
+                    if not _may_correct(session, user_id):
+                        raise _NotLead
                     row = apply_correction(
                         session,
                         source,
@@ -133,6 +154,15 @@ def build_bolt_app(
                         f"Corrected {format_score(row.old_score)} → "
                         f"{format_score(row.new_score)} by <@{user_id}>"
                     )
+        except _NotLead:
+            log.warning("Slack correction refused: %s has no lead role", user_id)
+            _tell_user(
+                slack,
+                body,
+                "You need the lead role in EffortLens to do that. An admin can grant it with "
+                f"`effortlens users grant {user_id} lead`.",
+            )
+            return
         except EffortLensError as e:
             log.warning("Slack correction failed: %s", e)
             _tell_user(slack, body, f"EffortLens could not save that: {e}")

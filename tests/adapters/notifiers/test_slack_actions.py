@@ -20,7 +20,7 @@ from effortlens.adapters.notifiers.blocks import build_alert_blocks
 from effortlens.adapters.notifiers.slack_app import build_bolt_app
 from effortlens.api.slack import router
 from effortlens.core.errors import SourceUnavailable
-from effortlens.db.models import Correction, Decision
+from effortlens.db.models import Correction, Decision, Role, User
 
 SECRET = "test-signing-secret"
 
@@ -78,9 +78,11 @@ def _dispatch(app, body: dict[str, Any]) -> int:  # type: ignore[no-untyped-def]
     return int(response.status)
 
 
-def _mock_factory(decision: Decision | None) -> MagicMock:
-    """A session factory for tests without Postgres."""
+def _mock_factory(decision: Decision | None, role: str | None = Role.LEAD) -> MagicMock:
+    """A session factory for tests without Postgres. The clicking user has `role`."""
     session = MagicMock()
+    user = User(slack_user_id="U1", name="ana", role=role) if role else None
+    session.scalars.return_value.first.return_value = user
     session.get.return_value = decision
     session.scalar.return_value = None
     return MagicMock(return_value=session)
@@ -215,6 +217,7 @@ def test_socket_mode_app_rejects_http_requests(make_alert, fake_client) -> None:
 @pytest.fixture
 def decision_id(session_factory) -> int:  # type: ignore[no-untyped-def]
     with session_factory() as s:
+        s.add(User(slack_user_id="U1", name="ana", role=Role.LEAD))
         decision = Decision(ticket_id="1001", mode="live", ces=5.8)
         s.add(decision)
         s.commit()
@@ -287,3 +290,54 @@ def test_source_failure_rolls_back_and_tells_user(  # type: ignore[no-untyped-de
     assert fake_client.calls_to("chat.update") == []
     with session_factory() as s:
         assert s.scalars(select(Correction)).all() == []
+
+
+@pytest.mark.db
+@pytest.mark.parametrize("role", [None, Role.VIEWER])
+@pytest.mark.parametrize("confirm", [True, False])
+def test_user_below_lead_is_refused_and_nothing_is_written(  # type: ignore[no-untyped-def]
+    make_alert, fake_client, fake_source, session_factory, decision_id, role, confirm
+) -> None:
+    with session_factory() as s:
+        user = s.scalars(select(User)).one()
+        if role is None:
+            s.delete(user)
+        else:
+            user.role = role
+        s.commit()
+    app = build_bolt_app(
+        bot_token="x",
+        signing_secret=None,
+        session_factory=session_factory,
+        source=fake_source,
+        client=fake_client,
+    )
+    action = _confirm(decision_id) if confirm else _correct(decision_id, 2)
+    _dispatch(app, _payload(make_alert(decision_id=decision_id), action))
+
+    (ephemeral,) = fake_client.wait_for("chat.postEphemeral")
+    assert (ephemeral["channel"], ephemeral["user"]) == ("C123", "U1")
+    assert "lead role" in ephemeral["text"]
+    assert "effortlens users grant U1 lead" in ephemeral["text"]
+    _settle()
+    assert fake_client.calls_to("chat.update") == []
+    assert fake_source.corrections == []
+    with session_factory() as s:
+        assert s.scalars(select(Correction)).all() == []
+
+
+def test_user_below_lead_is_refused_without_db(make_alert, fake_client, fake_source) -> None:  # type: ignore[no-untyped-def]
+    factory = _mock_factory(Decision(id=42, ticket_id="1001", ces=5.8), role=Role.VIEWER)
+    app = build_bolt_app(
+        bot_token="x",
+        signing_secret=None,
+        session_factory=factory,
+        source=fake_source,
+        client=fake_client,
+    )
+    _dispatch(app, _payload(make_alert(), _correct(42, 3)))
+    (ephemeral,) = fake_client.wait_for("chat.postEphemeral")
+    assert "lead role" in ephemeral["text"]
+    _settle()
+    assert fake_source.corrections == []
+    factory.return_value.add.assert_not_called()

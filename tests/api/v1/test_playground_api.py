@@ -65,9 +65,9 @@ class FakeSource:
 
 @pytest.fixture(autouse=True)
 def _reset_rate_limit() -> Iterator[None]:
-    playground._hits.clear()
+    playground._limiter.clear()
     yield
-    playground._hits.clear()
+    playground._limiter.clear()
 
 
 @pytest.fixture
@@ -98,7 +98,7 @@ def test_requires_lead(make_client: Callable[..., TestClient]) -> None:
         .status_code
         == 200
     )
-    playground._hits.clear()
+    playground._limiter.clear()
     assert (
         make_client(role="viewer")
         .post("/api/v1/playground/score", json={"ticket": _ticket()}, headers=CSRF)
@@ -179,7 +179,7 @@ def test_rate_limit_window_expires(
     client = make_client()
     for _ in range(5):
         client.post("/api/v1/playground/score", json={"ticket": _ticket()}, headers=CSRF)
-    monkeypatch.setattr(playground, "RATE_WINDOW_SECONDS", 0.0)
+    monkeypatch.setattr(playground._limiter, "window_seconds", 0.0)
     assert (
         client.post(
             "/api/v1/playground/score", json={"ticket": _ticket()}, headers=CSRF

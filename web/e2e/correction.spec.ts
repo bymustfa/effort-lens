@@ -27,7 +27,7 @@ test.describe("correcting a score", () => {
 
     await expect(page.getByRole("status")).toHaveText("Correction saved.");
     await expect(page.getByText(NOTE)).toBeVisible();
-    await expect(page.getByText(/to 6\.5 by E2E-lead \(web\)/)).toBeVisible();
+    await expect(page.getByText(/to 6\.5 by E2E lead \(E2E-lead\) \(web\)/)).toBeVisible();
 
     const res = await context.request.get(`/api/v1/decisions/${id}`);
     expect(res.ok()).toBe(true);
@@ -39,7 +39,7 @@ test.describe("correcting a score", () => {
       new_score: NEW_SCORE,
       note: NOTE,
       origin: "web",
-      corrected_by: "E2E-lead",
+      corrected_by: "E2E lead (E2E-lead)",
     });
   });
 

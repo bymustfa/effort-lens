@@ -8,9 +8,7 @@ is rate limited per user.
 
 from __future__ import annotations
 
-import threading
 import time
-from collections import deque
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
@@ -23,6 +21,7 @@ from sqlalchemy.orm import Session
 
 from effortlens.api.auth import require_role
 from effortlens.api.deps import get_config, get_secrets, get_session, get_source
+from effortlens.api.v1.ratelimit import RateLimiter
 from effortlens.config import AppConfig, Secrets
 from effortlens.core.errors import (
     LLMInvalidOutput,
@@ -50,9 +49,7 @@ MAX_TEXT_CHARS = 200_000
 # Added to the configured model timeout: the adapter's own timeout should fire first.
 TIMEOUT_GRACE_SECONDS = 2.0
 
-# Per process: with several API processes each one allows RATE_LIMIT.
-_hits: dict[int, deque[float]] = {}
-_hits_lock = threading.Lock()
+_limiter = RateLimiter(RATE_LIMIT, RATE_WINDOW_SECONDS, "playground runs")
 
 
 class PlaygroundRequest(BaseModel):
@@ -99,22 +96,6 @@ class PlaygroundResult(BaseModel):
     pii_masked: bool
 
 
-def _check_rate(user_id: int) -> None:
-    now = time.monotonic()
-    with _hits_lock:
-        hits = _hits.setdefault(user_id, deque())
-        while hits and now - hits[0] >= RATE_WINDOW_SECONDS:
-            hits.popleft()
-        if len(hits) >= RATE_LIMIT:
-            wait = max(1, int(RATE_WINDOW_SECONDS - (now - hits[0])) + 1)
-            raise HTTPException(
-                429,
-                f"At most {RATE_LIMIT} playground runs per minute. Try again in {wait} seconds.",
-                headers={"Retry-After": str(wait)},
-            )
-        hits.append(now)
-
-
 def _label(
     llm_label: Callable[[TicketHistory], LabelResult], history: TicketHistory, timeout: float
 ) -> LabelResult:
@@ -140,7 +121,7 @@ def score(
     secrets: Annotated[Secrets, Depends(get_secrets)],
     source: Annotated[TicketSource | None, Depends(get_source)],
 ) -> PlaygroundResult:
-    _check_rate(user.id)
+    _limiter.check(user.id)
     started = time.monotonic()
     config = effective_config(session, base)
     # Nothing is written here: give the connection back before the slow model call.

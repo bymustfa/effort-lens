@@ -32,6 +32,10 @@ ticket history. The `developer` role has the same pages as `admin`. The only
 difference is that an admin cannot grant `developer` or change a developer's
 role.
 
+Signing out ends every session of that user, on all devices. The Slack
+correction buttons use the same roles: the person who clicks must have at
+least `lead`.
+
 Slack alerts include a link to the decision in the UI, built from
 `ui.base_url`.
 

@@ -114,9 +114,14 @@ def test_web_correction_goes_through_apply_correction(
     assert resp.status_code == 201
     body = resp.json()
     assert (body["old_score"], body["new_score"], body["origin"]) == (4.0, 6.5, "web")
-    assert (body["corrected_by"], body["note"]) == ("U123", "angry")
+    assert (body["corrected_by"], body["note"]) == ("Developer (U123)", "angry")
     assert source.corrections == [
-        {"ticket_id": "1001", "old_score": 4.0, "new_score": 6.5, "corrected_by": "U123"}
+        {
+            "ticket_id": "1001",
+            "old_score": 4.0,
+            "new_score": 6.5,
+            "corrected_by": "Developer (U123)",
+        }
     ]
     with session_scope(session_factory) as session:
         audit = session.scalars(
@@ -276,7 +281,10 @@ def test_list_filters_and_paging(client: TestClient, add_decision: Callable[...,
         c["ticket_id"] for c in client.get(BASE, params={"ticket_id": "A"}).json()["items"]
     ] == ["A"]
     assert client.get(BASE, params={"origin": "slack"}).json()["items"] == []
+    assert len(client.get(BASE, params={"corrected_by": "Developer (UL)"}).json()["items"]) == 3
+    # The bare Slack id finds the labelled rows too, but not a mere prefix of it.
     assert len(client.get(BASE, params={"corrected_by": "UL"}).json()["items"]) == 3
+    assert client.get(BASE, params={"corrected_by": "U"}).json()["items"] == []
     first = client.get(BASE, params={"limit": 2}).json()
     rest = client.get(BASE, params={"limit": 2, "cursor": first["next_cursor"]}).json()
     assert len(first["items"]) == 2 and len(rest["items"]) == 1 and rest["next_cursor"] is None
@@ -290,7 +298,7 @@ def test_list_filters_and_paging(client: TestClient, add_decision: Callable[...,
         1,
     )
     assert {c["key"]: c["count"] for c in summary["by_category"]} == {"hardware": 2, "billing": 1}
-    assert summary["by_user"] == [{"key": "UL", "count": 3}]
+    assert summary["by_user"] == [{"key": "Developer (UL)", "count": 3}]
 
 
 def test_audit_log_filters(client: TestClient, session_factory: SessionFactory) -> None:

@@ -208,6 +208,40 @@ def test_logout_ends_the_session(dev_client: TestClient) -> None:
     assert dev_client.get("/api/v1/auth/me").status_code == 401
 
 
+def test_logout_revokes_copied_cookies(
+    make_app: Callable[..., FastAPI],
+    make_secrets: Callable[..., Secrets],
+    session_factory: SessionFactory,
+) -> None:
+    app = make_app(secrets=make_secrets(effortlens_dev_login=True), session_factory=session_factory)
+    original = TestClient(app)
+    original.post("/api/v1/auth/dev-login", json={}, headers=CSRF)
+    copy = TestClient(app)
+    for cookie in original.cookies.jar:
+        copy.cookies.set(cookie.name, cookie.value)
+    assert copy.get("/api/v1/auth/me").status_code == 200
+
+    assert original.post("/api/v1/auth/logout", headers=CSRF).status_code == 204
+    assert original.get("/api/v1/auth/me").status_code == 401
+    assert copy.get("/api/v1/auth/me").status_code == 401
+    # Signing in again works and starts at the new epoch.
+    assert original.post("/api/v1/auth/dev-login", json={}, headers=CSRF).status_code == 200
+    assert original.get("/api/v1/auth/me").status_code == 200
+
+
+def test_logout_without_a_session_is_204(dev_client: TestClient) -> None:
+    assert dev_client.post("/api/v1/auth/logout", headers=CSRF).status_code == 204
+
+
+def test_session_without_epoch_is_rejected(
+    dev_client: TestClient, session_factory: SessionFactory
+) -> None:
+    dev_client.post("/api/v1/auth/dev-login", json={}, headers=CSRF)
+    with session_scope(session_factory) as s:
+        s.scalars(select(User)).one().session_epoch = 1
+    assert dev_client.get("/api/v1/auth/me").status_code == 401
+
+
 def test_locale_can_be_changed(dev_client: TestClient) -> None:
     dev_client.post("/api/v1/auth/dev-login", json={}, headers=CSRF)
     assert (

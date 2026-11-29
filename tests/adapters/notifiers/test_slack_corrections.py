@@ -5,7 +5,11 @@ from __future__ import annotations
 import pytest
 from sqlalchemy import select
 
-from effortlens.adapters.notifiers.corrections import apply_correction, confirm_score
+from effortlens.adapters.notifiers.corrections import (
+    apply_correction,
+    confirm_score,
+    corrected_by_label,
+)
 from effortlens.core.errors import EffortLensError
 from effortlens.db.models import Correction, Decision, DecisionStatus
 
@@ -88,3 +92,9 @@ def test_does_not_commit(session_factory) -> None:  # type: ignore[no-untyped-de
         s.rollback()
     with session_factory() as s:
         assert s.scalars(select(Correction)).all() == []
+
+
+def test_corrected_by_label() -> None:
+    assert corrected_by_label("Ana", "U1") == "Ana (U1)"
+    assert corrected_by_label(None, "U1") == "U1"
+    assert corrected_by_label("", "U1") == "U1"

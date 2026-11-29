@@ -60,6 +60,8 @@ def require_csrf(request: Request) -> None:
 def current_user(request: Request, session: Annotated[Session, Depends(get_session)]) -> User:
     uid = request.session.get("uid")
     user = session.get(User, uid) if isinstance(uid, int) else None
+    if user is not None and request.session.get("epoch") != user.session_epoch:
+        user = None  # signed out elsewhere, or a cookie from before the epoch existed
     if user is None:
         request.session.clear()
         raise HTTPException(401, "Not signed in")
@@ -171,6 +173,7 @@ def sign_in(request: Request, session: Session, *, slack_user_id: str, name: str
     session.flush()
     request.session.clear()  # no fixation: new session content on every sign-in
     request.session["uid"] = user.id
+    request.session["epoch"] = user.session_epoch
     return user
 
 
@@ -301,7 +304,16 @@ def dev_login(
 
 
 @router.post("/logout", status_code=204)
-def logout(request: Request) -> None:
+def logout(request: Request, session: Annotated[Session, Depends(get_session)]) -> None:
+    """End this session and revoke every other one of the same user.
+
+    Sessions are signed cookies, so the only way to invalidate a copied cookie is
+    to bump the user's session_epoch: this signs the user out on all devices.
+    """
+    uid = request.session.get("uid")
+    user = session.get(User, uid) if isinstance(uid, int) else None
+    if user is not None:
+        user.session_epoch += 1
     request.session.clear()
 
 

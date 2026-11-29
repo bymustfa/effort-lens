@@ -15,7 +15,7 @@ from effortlens.api.v1 import tickets
 from effortlens.config import AppConfig, Secrets
 from effortlens.core.errors import SourceUnavailable, TicketNotFound
 from effortlens.core.models import AuthorRole, Comment, TicketHistory
-from effortlens.db.models import AuditLog
+from effortlens.db.models import AuditLog, Decision
 from effortlens.db.session import SessionFactory, session_scope
 
 CSRF = {"X-EffortLens-CSRF": "1"}
@@ -47,10 +47,20 @@ class FakeSource:
 
 
 @pytest.fixture(autouse=True)
-def _clear_cache() -> Iterator[None]:
+def _clear_state() -> Iterator[None]:
     tickets._cache.clear()
+    tickets._limiter.clear()
     yield
     tickets._cache.clear()
+    tickets._limiter.clear()
+
+
+@pytest.fixture(autouse=True)
+def _decisions(session_factory: SessionFactory) -> None:
+    """The ticket ids these tests ask for have been scored."""
+    with session_scope(session_factory) as s:
+        for ticket_id in ("1", "42", "43"):
+            s.add(Decision(ticket_id=ticket_id, mode="live", ces=4.0))
 
 
 @pytest.fixture
@@ -140,3 +150,23 @@ def test_source_errors_map_to_http_codes(
     assert client.get("/api/v1/tickets/1/history").status_code == 404
     source.error = SourceUnavailable("x")
     assert client.get("/api/v1/tickets/1/history").status_code == 502
+
+
+def test_unknown_ticket_is_404_without_calling_the_source(
+    client_for: Callable[[str], TestClient], source: FakeSource
+) -> None:
+    resp = client_for("viewer").get("/api/v1/tickets/999/history")
+    assert resp.status_code == 404
+    assert source.calls == 0
+
+
+def test_history_is_rate_limited_per_user(
+    client_for: Callable[[str], TestClient], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(tickets._limiter, "limit", 3)
+    client = client_for("viewer")
+    for _ in range(3):
+        assert client.get("/api/v1/tickets/42/history").status_code == 200
+    resp = client.get("/api/v1/tickets/42/history")
+    assert resp.status_code == 429
+    assert int(resp.headers["Retry-After"]) >= 1
