@@ -45,7 +45,9 @@ def _parse_decision_id(raw: str) -> int:
     try:
         return int(raw)
     except ValueError:
-        raise EffortLensError(f"This message carries an invalid decision id: {raw!r}") from None
+        raise EffortLensError(
+            f"This message carries an invalid decision id: {raw[:32]!r}"
+        ) from None
 
 
 def _append_context(client: WebClient, body: dict[str, Any], line: str) -> None:
@@ -118,7 +120,7 @@ def build_bolt_app(
                 try:
                     new_score = float(score_raw)
                 except ValueError:
-                    raise EffortLensError(f"Invalid score {score_raw!r}") from None
+                    raise EffortLensError(f"Invalid score {score_raw[:32]!r}") from None
                 with session_scope(session_factory) as session:
                     row = apply_correction(
                         session,

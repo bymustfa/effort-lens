@@ -18,7 +18,7 @@ from effortlens.config import (
     load_config,
 )
 from effortlens.core.models import Mode
-from effortlens.db.models import Decision
+from effortlens.db.models import Decision, Job
 from effortlens.db.session import SessionFactory, make_engine, make_session_factory, session_scope
 from effortlens.logging_setup import configure_logging
 
@@ -160,28 +160,32 @@ def demo(
     deps = build_deps(cfg, secrets)
 
     ids = tickets or DEMO_TICKETS
-    run = uuid.uuid4().hex[:8]
+    event_id = f"demo-{uuid.uuid4().hex[:8]}"
     with session_scope(sessions) as session:
         for ticket_id in ids:
-            enqueue(session, ticket_id, f"demo-{run}")
+            enqueue(session, ticket_id, event_id)
     while run_once(sessions, deps):
         pass
 
     with session_scope(sessions) as session:
         for ticket_id in ids:
+            # Only this run's job and decision, never an earlier run's result.
+            job = session.scalars(
+                select(Job).where(Job.ticket_id == ticket_id, Job.event_id == event_id)
+            ).one()
             decision = session.scalars(
-                select(Decision)
-                .where(Decision.ticket_id == ticket_id)
-                .order_by(Decision.id.desc())
-                .limit(1)
+                select(Decision).where(Decision.job_id == job.id).order_by(Decision.id.desc())
             ).first()
             if decision is None or decision.ces is None:
-                typer.echo(f"{ticket_id}: not scored")
+                why = job.last_error or (decision.error if decision else None) or job.status
+                typer.echo(f"{ticket_id}: not scored ({why})")
                 continue
             typer.echo(
                 f"{ticket_id}: CES {decision.ces:.1f}  {decision.category}/"
                 f"{decision.business_impact}  escalation={decision.escalation_reason}"
             )
+            if decision.error:
+                typer.echo(f"  {decision.error}")
 
 
 @app.command()

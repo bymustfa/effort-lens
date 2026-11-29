@@ -8,7 +8,7 @@ import threading
 import time
 from datetime import UTC, datetime, timedelta
 
-from effortlens.core.errors import RetryableError
+from effortlens.core.errors import ConfigurationError, RetryableError
 from effortlens.db.models import Job, JobStatus
 from effortlens.db.session import SessionFactory, session_scope
 from effortlens.worker.pipeline import Deps, process_ticket
@@ -48,6 +48,9 @@ def run_once(session_factory: SessionFactory, deps: Deps, now: datetime | None =
     except RetryableError as exc:
         # Class name only: exception messages may quote ticket content.
         error, retryable = type(exc).__name__, True
+    except ConfigurationError as exc:
+        # Safe to store in full, and the operator needs it to fix the setup.
+        error = f"{type(exc).__name__}: {exc}"
     except Exception as exc:
         error = type(exc).__name__
 

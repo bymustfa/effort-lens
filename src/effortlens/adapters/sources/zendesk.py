@@ -17,7 +17,12 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from effortlens.core.errors import EffortLensError, SourceUnavailable, TicketNotFound
+from effortlens.core.errors import (
+    ConfigurationError,
+    EffortLensError,
+    SourceUnavailable,
+    TicketNotFound,
+)
 from effortlens.core.models import (
     AuthorRole,
     Comment,
@@ -203,7 +208,7 @@ class ZendeskSource:
                 found[title] = int(field["id"])
         missing = [t for t in FIELD_TITLES if t not in found]
         if missing:
-            raise EffortLensError(
+            raise ConfigurationError(
                 "Zendesk ticket field(s) not found: "
                 + ", ".join(f"'{t}'" for t in missing)
                 + ". Run scripts/setup_zendesk.py (or create them by hand, see docs/zendesk.md)."
@@ -283,6 +288,12 @@ class ZendeskSource:
                 raise TicketNotFound(f"Zendesk returned 404 for {endpoint}")
             if status >= 500:
                 raise SourceUnavailable(f"Zendesk returned {status} for {endpoint}")
+            if status in (401, 403):
+                # Wrong subdomain, e-mail or token: the operator has to fix it.
+                raise ConfigurationError(
+                    f"Zendesk returned {status} for {endpoint}"
+                    " (check ZENDESK_SUBDOMAIN, ZENDESK_EMAIL and ZENDESK_API_TOKEN)"
+                )
             if status >= 400:
                 raise EffortLensError(f"Zendesk returned {status} for {endpoint}")
             if not resp.content:

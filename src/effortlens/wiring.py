@@ -7,12 +7,12 @@ Adapters are imported inside the builders so that an unused provider
 from __future__ import annotations
 
 from effortlens.config import AppConfig, Secrets
-from effortlens.core.errors import EffortLensError
+from effortlens.core.errors import ConfigurationError
 from effortlens.core.ports import LLMClient, Notifier, TicketSource
 from effortlens.worker.pipeline import Deps
 
 
-class ConfigError(EffortLensError):
+class ConfigError(ConfigurationError):
     """The configuration asks for something the environment cannot provide."""
 
 

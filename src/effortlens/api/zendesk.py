@@ -188,6 +188,9 @@ def zendesk_webhook(
     else:
         status = "duplicate"
 
+    # Commit before answering: dependency teardown runs after the response is
+    # sent, and a failed commit there would report "queued" for a lost job.
+    session.commit()
     logger.info(
         "zendesk webhook",
         extra={"ticket_id": payload.ticket_id, "event_id": event_id, "status": status},

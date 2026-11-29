@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import select
 
 from effortlens.config import AppConfig, Escalation, Weights
-from effortlens.core.errors import LLMInvalidOutput, LLMUnavailable
+from effortlens.core.errors import ConfigurationError, LLMInvalidOutput, LLMUnavailable
 from effortlens.core.models import Mode
 from effortlens.core.pii import mask_history
 from effortlens.db.models import Decision, DecisionStatus, Notification
@@ -104,6 +104,24 @@ def test_live_writes_back_and_notifies_each_channel(
     assert rows[0].message_ref == "msg-1"
     assert rows[0].score == decision.ces
     assert rows[0].created_at == NOW
+
+
+def test_channel_config_error_keeps_the_decision(
+    session: Any, make_deps: Any, make_history: Any, source: Any, notifier: Any
+) -> None:
+    source.add(make_history())
+    notifier.errors = [ConfigurationError("slack: not_in_channel for #support-leads")]
+
+    decision = process_ticket(session, make_deps(_config(Mode.LIVE)), "1001", job_id=None, now=NOW)
+    session.commit()
+
+    assert decision.status == DecisionStatus.SCORED
+    assert decision.written_to_source is True
+    assert decision.error == (
+        "alert not sent: #support-leads: slack: not_in_channel for #support-leads"
+    )
+    # Nothing was posted, so the cooldown must not start.
+    assert _notifications(session) == []
 
 
 def test_llm_sees_masked_history_source_gets_original(

@@ -25,7 +25,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from effortlens.core.errors import EffortLensError, LLMInvalidOutput
+from effortlens.core.errors import ConfigurationError, LLMInvalidOutput
 from effortlens.core.models import (
     AuthorRole,
     BusinessImpact,
@@ -260,11 +260,26 @@ def cost_usd(
 # --- call policy ------------------------------------------------------------
 
 
-class LLMRequestRejected(EffortLensError):
+class LLMRequestRejected(ConfigurationError):
     """The provider refused the request itself (bad key, unknown model, 400).
 
     Not retryable: the job fails for good and the configuration needs fixing.
+    Build it with `rejected()`: the provider's own error text can quote the
+    prompt, so it stays on `__cause__` and never reaches the message.
     """
+
+
+_REJECTION_HINTS = {
+    401: "check the API key",
+    403: "check the API key and its permissions",
+    404: "check llm.model",
+    413: "the ticket history is too large for the model",
+}
+
+
+def rejected(provider: str, status: int) -> LLMRequestRejected:
+    hint = _REJECTION_HINTS.get(status, "the provider refused the request")
+    return LLMRequestRejected(f"{provider}: HTTP {status} ({hint})")
 
 
 @dataclass(frozen=True)

@@ -21,11 +21,11 @@ import anthropic
 
 from effortlens.adapters.llm.base import (
     BaseLLM,
-    LLMRequestRejected,
     Price,
     ProviderReply,
     cost_usd,
     labels_json_schema,
+    rejected,
 )
 from effortlens.core.errors import LLMUnavailable
 
@@ -75,7 +75,7 @@ class AnthropicLLM(BaseLLM):
         except anthropic.APIStatusError as e:
             if e.status_code >= 500 or e.status_code in (408, 409, 429):
                 raise LLMUnavailable(f"anthropic: HTTP {e.status_code}") from e
-            raise LLMRequestRejected(f"anthropic: HTTP {e.status_code}: {e.message}") from e
+            raise rejected("anthropic", e.status_code) from e
 
         usage = message.usage
         cache_write = usage.cache_creation_input_tokens or 0

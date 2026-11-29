@@ -150,6 +150,7 @@ def test_is_self_update() -> None:
 class _Recorder:
     def __init__(self) -> None:
         self.calls: list[tuple[str, str]] = []
+        self.commits = 0
 
     def __call__(self, session: Session, ticket_id: str, event_id: str) -> bool:
         is_new = (ticket_id, event_id) not in self.calls
@@ -168,8 +169,12 @@ def recorder(monkeypatch: pytest.MonkeyPatch) -> _Recorder:
 def client(make_app: Callable[..., FastAPI], recorder: _Recorder) -> Iterator[TestClient]:
     app = make_app()
 
+    class _FakeSession:
+        def commit(self) -> None:
+            recorder.commits += 1
+
     def fake_session() -> Iterator[Session]:
-        yield object()  # type: ignore[misc]
+        yield _FakeSession()  # type: ignore[misc]
 
     app.dependency_overrides[get_session] = fake_session
     with TestClient(app) as c:
@@ -260,6 +265,8 @@ def test_self_update_is_ignored(client: TestClient, recorder: _Recorder, sign: S
 def test_other_updater_is_queued(client: TestClient, recorder: _Recorder, sign: Sign) -> None:
     body = _body(event_id="evt-1", updater_email="agent@example.com")
     assert client.post(URL, content=body, headers=sign(body)).json() == {"status": "queued"}
+    # Committed inside the handler, before the 200 goes out.
+    assert recorder.commits == 1
 
 
 def test_event_id_falls_back_to_invocation_id(

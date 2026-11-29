@@ -153,8 +153,11 @@ def test_client_errors_are_rejected(
     recorder: Recorder, make_history: MakeHistory, status: int
 ) -> None:
     recorder.queue = [_error(status)]
-    with pytest.raises(LLMRequestRejected):
+    with pytest.raises(LLMRequestRejected) as exc:
         _llm(recorder).label(make_history())
+    # The provider's text can quote the prompt; the worker stores this message.
+    assert "test error" not in str(exc.value)
+    assert f"HTTP {status}" in str(exc.value)
 
 
 def test_unknown_model_has_no_cost(

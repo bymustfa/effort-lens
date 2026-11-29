@@ -8,7 +8,7 @@ from slack_sdk import WebClient
 from slack_sdk.errors import SlackApiError
 
 from effortlens.adapters.notifiers.blocks import alert_text, build_alert_blocks
-from effortlens.core.errors import EffortLensError, NotifierUnavailable
+from effortlens.core.errors import ConfigurationError, NotifierUnavailable
 from effortlens.core.models import Alert
 
 _RETRYABLE = {
@@ -30,24 +30,24 @@ _AUTH_ERRORS = {
 }
 
 
-def _config_error(code: str, channel: str) -> EffortLensError:
+def _config_error(code: str, channel: str) -> ConfigurationError:
     if code in _CHANNEL_ERRORS:
-        return EffortLensError(
+        return ConfigurationError(
             f"Slack cannot post to {channel!r} ({code}). Check that the channel exists, is not "
             "archived, and that the bot is a member: run `/invite @EffortLens` in the channel, "
             "or fix the channel name in the escalation routes."
         )
     if code in _AUTH_ERRORS:
-        return EffortLensError(
+        return ConfigurationError(
             f"Slack rejected the bot token ({code}). Set SLACK_BOT_TOKEN to the app's current "
             "Bot User OAuth Token (xoxb-...) and reinstall the app if it was revoked."
         )
     if code == "missing_scope":
-        return EffortLensError(
+        return ConfigurationError(
             "The Slack app lacks the chat:write scope. Add it under OAuth & Permissions and "
             "reinstall the app to the workspace."
         )
-    return EffortLensError(f"Slack rejected the alert for {channel!r}: {code}")
+    return ConfigurationError(f"Slack rejected the alert for {channel!r}: {code}")
 
 
 class SlackNotifier:

@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from effortlens.config import AppConfig
-from effortlens.core.errors import LLMInvalidOutput
+from effortlens.core.errors import ConfigurationError, LLMInvalidOutput
 from effortlens.core.models import Alert, LastNotification, Mode
 from effortlens.core.pii import mask_history
 from effortlens.core.ports import LLMClient, Notifier, TicketSource
@@ -19,6 +20,8 @@ from effortlens.core.signals import extract_signals
 from effortlens.db.models import Decision, DecisionStatus, Notification
 
 MAX_ERROR_LENGTH = 500
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -44,6 +47,10 @@ def process_ticket(
     now = now or datetime.now(UTC)
     config = deps.config
     mode = config.mode
+
+    # Jobs for the same ticket run one at a time, so two workers cannot both
+    # pass the cooldown check and alert twice. Released at commit or rollback.
+    session.execute(select(func.pg_advisory_xact_lock(func.hashtext(ticket_id))))
 
     history = deps.source.fetch_history(ticket_id)
     masked = mask_history(history) if config.mask_pii else history
@@ -101,17 +108,28 @@ def process_ticket(
     decision.escalation_reason = escalation.reason
 
     if mode is Mode.LIVE and escalation.notify:
+        failed: list[str] = []
         for channel in escalation.channels:
-            ref = deps.notifier.notify(
-                Alert(
-                    decision_id=decision.id,
-                    channel=channel,
-                    subject=masked.subject,
-                    ticket_url=history.url,
-                    result=result,
-                    reason=escalation.reason,
+            try:
+                ref = deps.notifier.notify(
+                    Alert(
+                        decision_id=decision.id,
+                        channel=channel,
+                        subject=masked.subject,
+                        ticket_url=history.url,
+                        result=result,
+                        reason=escalation.reason,
+                    )
                 )
-            )
+            except ConfigurationError as exc:
+                # A channel the bot is not in must not cost the decision or the
+                # alerts already posted to other channels. Retrying cannot help.
+                logger.warning(
+                    "alert not sent",
+                    extra={"ticket_id": ticket_id, "channel": channel, "error": str(exc)},
+                )
+                failed.append(f"{channel}: {exc}")
+                continue
             session.add(
                 Notification(
                     decision_id=decision.id,
@@ -123,6 +141,8 @@ def process_ticket(
                     created_at=now,
                 )
             )
+        if failed:
+            decision.error = ("alert not sent: " + "; ".join(failed))[:MAX_ERROR_LENGTH]
 
     session.flush()
     return decision

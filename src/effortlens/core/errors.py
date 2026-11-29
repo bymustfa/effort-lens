@@ -26,6 +26,15 @@ class NotifierUnavailable(RetryableError):
     """Timeout, rate limit or 5xx from the notifier."""
 
 
+class ConfigurationError(EffortLensError):
+    """The setup is wrong: a missing key, a rejected token, a channel the bot cannot use.
+
+    Retrying will not help until someone fixes the configuration. The message
+    names settings only, never ticket content, so the worker stores it on the
+    job to tell the operator what to fix.
+    """
+
+
 class LLMInvalidOutput(EffortLensError):
     """The model answered, but not with valid labels, even after one retry.
 

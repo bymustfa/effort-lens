@@ -35,3 +35,5 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest -q
+      - name: Mini eval (fake LLM, 30 tickets)
+        run: uv run effortlens backtest --llm fake --limit 30 --out "$GITHUB_STEP_SUMMARY"

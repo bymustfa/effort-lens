@@ -11,11 +11,11 @@ import openai
 
 from effortlens.adapters.llm.base import (
     BaseLLM,
-    LLMRequestRejected,
     Price,
     ProviderReply,
     cost_usd,
     labels_json_schema,
+    rejected,
 )
 from effortlens.core.errors import LLMUnavailable
 
@@ -62,7 +62,7 @@ class OpenAILLM(BaseLLM):
         except openai.APIStatusError as e:
             if e.status_code >= 500 or e.status_code in (408, 409, 429):
                 raise LLMUnavailable(f"openai: HTTP {e.status_code}") from e
-            raise LLMRequestRejected(f"openai: HTTP {e.status_code}: {e.message}") from e
+            raise rejected("openai", e.status_code) from e
 
         input_tokens: int | None = None
         output_tokens: int | None = None

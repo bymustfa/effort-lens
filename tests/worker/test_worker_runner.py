@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 from sqlalchemy import select
 
+from effortlens.adapters.llm.base import rejected
 from effortlens.config import AppConfig, Escalation
 from effortlens.core.errors import LLMInvalidOutput, LLMUnavailable, NotifierUnavailable
 from effortlens.core.models import Mode
@@ -140,6 +141,21 @@ def test_non_retryable_errors_fail_the_job(
     assert job.status == JobStatus.FAILED
     assert job.last_error == ("TicketNotFound" if error == "missing_ticket" else "RuntimeError")
     assert _decisions(session_factory) == []
+
+
+def test_configuration_errors_keep_their_message(
+    session_factory: Any, make_deps: Any, make_history: Any, source: Any, llm: Any, add_job: Any
+) -> None:
+    source.add(make_history())
+    llm.errors = [rejected("anthropic", 401)]
+    with session_factory() as s:
+        job_id = add_job(s, "1001", "evt-1", NOW)
+
+    assert run_once(session_factory, make_deps(), now=NOW) is True
+
+    job = _job(session_factory, job_id)
+    assert job.status == JobStatus.FAILED
+    assert job.last_error == "LLMRequestRejected: anthropic: HTTP 401 (check the API key)"
 
 
 def test_logs_one_line_per_job_without_ticket_text(

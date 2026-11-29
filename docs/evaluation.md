@@ -91,6 +91,18 @@ service: hardware, blocked, high.
 
 ## Running a backtest
 
+From the command line:
+
+```bash
+uv run effortlens backtest --llm fake --limit 30          # offline, free
+uv run effortlens backtest --runs 3 --out report.md --json report.json
+```
+
+`--llm` and `--model` override the config; `--tickets` and `--labels` point
+at your own files. Results for v0.1.0 are in [eval-report.md](eval-report.md).
+
+From Python:
+
 ```python
 from effortlens.config import Secrets, load_config
 from effortlens.eval.backtest import run_backtest

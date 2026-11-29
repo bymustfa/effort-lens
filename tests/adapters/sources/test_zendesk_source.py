@@ -13,7 +13,12 @@ import pytest
 import respx
 
 from effortlens.adapters.sources.zendesk import ZendeskSource
-from effortlens.core.errors import EffortLensError, SourceUnavailable, TicketNotFound
+from effortlens.core.errors import (
+    ConfigurationError,
+    EffortLensError,
+    SourceUnavailable,
+    TicketNotFound,
+)
 from effortlens.core.models import (
     AuthorRole,
     BusinessImpact,
@@ -333,9 +338,8 @@ def test_missing_field_points_to_setup_script(
     mock.get(f"{BASE}/ticket_fields.json").respond(
         json={"ticket_fields": FIELDS[:1], "next_page": None}
     )
-    with pytest.raises(EffortLensError) as exc:
+    with pytest.raises(ConfigurationError) as exc:
         source.write_score(_history(), _result())
-    assert not isinstance(exc.value, SourceUnavailable)
     message = str(exc.value)
     assert "'Effort Category'" in message
     assert "'Effort Confidence'" in message
@@ -538,7 +542,9 @@ def test_other_4xx_is_permanent_and_hides_credentials(
     mock.get(f"{BASE}/tickets/42.json").respond(status, json={"error": "nope"})
     with pytest.raises(EffortLensError) as exc:
         source.fetch_history("42")
-    assert type(exc.value) is EffortLensError
+    # Bad credentials are a setup problem, and the runner keeps that message.
+    expected = ConfigurationError if status in (401, 403) else EffortLensError
+    assert type(exc.value) is expected
     message = str(exc.value)
     assert str(status) in message
     assert "/api/v2/tickets/42.json" in message

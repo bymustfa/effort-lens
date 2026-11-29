@@ -13,9 +13,9 @@ import httpx
 
 from effortlens.adapters.llm.base import (
     BaseLLM,
-    LLMRequestRejected,
     ProviderReply,
     labels_json_schema,
+    rejected,
 )
 from effortlens.core.errors import LLMUnavailable
 
@@ -55,7 +55,7 @@ class OllamaLLM(BaseLLM):
         if status >= 500 or status in (408, 409, 429):
             raise LLMUnavailable(f"ollama: HTTP {status}")
         if status >= 400:
-            raise LLMRequestRejected(f"ollama: HTTP {status}: {response.text[:200]}")
+            raise rejected("ollama", status)
 
         try:
             data = response.json()
