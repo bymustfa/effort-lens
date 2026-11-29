@@ -43,22 +43,16 @@ test.describe("correcting a score", () => {
     });
   });
 
-  // Product gap, not a test problem. In live mode a correction is written back to the ticket
-  // source, but `build_source` (src/effortlens/wiring.py, `case "file"`) creates
-  // `FileSource(config.source.path)` without `out_path`, and `FileSource._record`
-  // (src/effortlens/adapters/sources/file.py) then keeps the record only in memory.
-  // So no file ever shows the write-back. Repro: correct any decision, then grep the source
-  // file (or any sibling file) for `"type": "correction"`: nothing. Enable once the file source
-  // can be configured with an output file.
-  test.fixme("the correction is written back to the file source", async ({ context }) => {
-    const { correctionDecisionId: id, tickets } = state();
+  test("the correction is written back to the file source", async ({ context }) => {
+    const { correctionDecisionId: id, writes } = state();
     await signIn(context, "lead");
     const res = await context.request.get(`/api/v1/decisions/${id}`);
     const { decision } = (await res.json()) as { decision: { ticket_id: string } };
-    const written = readFileSync(tickets, "utf-8")
+    const written = readFileSync(writes, "utf-8")
       .split("\n")
-      .filter((line) => line.includes('"type"') && line.includes("correction"))
-      .map((line) => JSON.parse(line) as { ticket_id: string; new_score: number });
+      .filter(Boolean)
+      .map((line) => JSON.parse(line) as { type: string; ticket_id: string; new_score: number })
+      .filter((record) => record.type === "correction");
     expect(written).toContainEqual(expect.objectContaining({ ticket_id: decision.ticket_id, new_score: NEW_SCORE }));
   });
 

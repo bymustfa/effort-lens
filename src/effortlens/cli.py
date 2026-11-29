@@ -238,7 +238,7 @@ def demo(
     cfg = cfg.model_copy(
         update={
             "mode": Mode.LIVE,
-            "source": SourceConfig(type="file", path=cfg.source.path),
+            "source": SourceConfig(type="file", path=cfg.source.path, out_path=cfg.source.out_path),
             "notifier": NotifierConfig.model_validate({"type": notifier}),
             "llm": cfg.llm
             if llm == cfg.llm.provider

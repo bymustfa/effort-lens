@@ -76,7 +76,7 @@ def build_source(config: AppConfig, secrets: Secrets) -> TicketSource:
         case "file":
             from effortlens.adapters.sources.file import FileSource
 
-            return FileSource(config.source.path)
+            return FileSource(config.source.path, out_path=config.source.out_path)
 
 
 def build_notifier(config: AppConfig, secrets: Secrets) -> Notifier:

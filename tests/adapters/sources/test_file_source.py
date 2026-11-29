@@ -95,3 +95,17 @@ def test_writes_appended_to_out_path(tickets_file: Path, tmp_path: Path) -> None
     }
     assert lines[0]["breakdown"] == {"base": 1.0, "customer_messages": 1.5, "impact": 3.0}
     assert tickets_file.read_text(encoding="utf-8") == original
+
+
+def test_build_source_passes_out_path(tickets_file: Path, tmp_path: Path) -> None:
+    from effortlens.config import AppConfig, Secrets
+    from effortlens.wiring import build_source
+
+    out = tmp_path / "writes.jsonl"
+    config = AppConfig.model_validate(
+        {"source": {"type": "file", "path": str(tickets_file), "out_path": str(out)}}
+    )
+    src = build_source(config, Secrets(_env_file=None))
+    assert isinstance(src, FileSource)
+    src.write_correction("2", old_score=5.5, new_score=3.0, corrected_by="UL")
+    assert json.loads(out.read_text(encoding="utf-8"))["new_score"] == 3.0

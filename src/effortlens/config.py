@@ -73,6 +73,9 @@ class SourceConfig(_Strict):
     type: Literal["zendesk", "file"] = "file"
     # For type "file": a JSONL file of TicketHistory objects.
     path: str = "data/demo/tickets.jsonl"
+    # For type "file": where score and correction write-backs are appended as
+    # JSON lines. Unset keeps them in memory only. The input file is never changed.
+    out_path: str | None = None
 
 
 class NotifierConfig(_Strict):

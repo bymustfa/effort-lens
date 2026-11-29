@@ -19,6 +19,8 @@ export interface E2EState {
   dir: string;
   config: string;
   tickets: string;
+  /** The file source's write-back file (`source.out_path`). */
+  writes: string;
   /** Decisions of the seeded demo run, as the API reports them. */
   correctionDecisionId: number;
   uncertainDecisionIds: number[];

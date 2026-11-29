@@ -16,6 +16,7 @@ Web UI. The Docker image now builds and serves it (see docs/web-ui.md).
 - Migration `rev_0003`: `users.session_epoch`.
 - Security: logout now revokes all of the user's sessions (it bumps `session_epoch`, so a copied cookie stops working and the user is signed out on every device).
 - Security: ticket history only answers for tickets that have a decision, and is limited to 60 requests per minute per user.
+- File source: new `source.out_path` setting. Score and correction write-backs are appended there as JSON lines; before this they were kept in memory only and lost on restart.
 - Web corrections store `corrected_by` as `name (Uxxx)`, the same as the Slack buttons.
 - Upgrade note: the Slack "Score looks right" and "Correct score" buttons now require the clicking user to have the `lead` role in EffortLens. Grant it with `effortlens users grant <slack id> lead`; other users get a private message explaining this and nothing is saved.
 

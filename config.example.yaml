@@ -10,6 +10,7 @@ mask_pii: true
 source:
   type: file # file | zendesk
   path: data/demo/tickets.jsonl
+  # out_path: data/demo/writes.jsonl # file only: append write-backs here
 
 notifier:
   type: console # console | slack

@@ -56,6 +56,7 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
   const dir = mkdtempSync(path.join(tmpdir(), "effortlens-e2e-"));
   const tickets = path.join(dir, "tickets.jsonl");
   copyFileSync(path.join(REPO_DIR, "data/demo/tickets.jsonl"), tickets);
+  const writes = path.join(dir, "writes.jsonl");
   const config = path.join(dir, "config.yaml");
   writeFileSync(
     config,
@@ -65,6 +66,7 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
       "source:",
       "  type: file",
       `  path: ${JSON.stringify(tickets)}`,
+      `  out_path: ${JSON.stringify(writes)}`,
       "notifier:",
       "  type: console",
       "llm:",
@@ -121,6 +123,7 @@ export default async function globalSetup(): Promise<() => Promise<void>> {
       dir,
       config,
       tickets,
+      writes,
       correctionDecisionId: mid[0].id,
       thresholdTicketId: mid[1].ticket_id,
       uncertainDecisionIds: uncertain.map((d) => d.id),
