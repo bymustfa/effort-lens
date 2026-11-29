@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Colour tokens. Pages use the utilities (bg-surface, text-muted, ...), never raw colours. */
+@theme {
+  --color-bg: #f7f7f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f0f2;
+  --color-border: #e2e2e6;
+  --color-fg: #18181b;
+  --color-muted: #63636b;
+  --color-accent: #4f46e5;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f0f12;
+    --color-surface: #17171c;
+    --color-surface-2: #222229;
+    --color-border: #2e2e36;
+    --color-fg: #ececf1;
+    --color-muted: #9b9ba6;
+    --color-accent: #818cf8;
+    --color-success: #4ade80;
+    --color-warning: #fbbf24;
+    --color-danger: #f87171;
+  }
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-border bg-surface;
+  }
+  .btn {
+    @apply inline-flex items-center gap-1 rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-medium hover:bg-surface-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-white hover:bg-accent/90;
+  }
+  .btn-danger {
+    @apply border-danger bg-danger text-white hover:bg-danger/90;
+  }
+  .input {
+    @apply rounded-md border border-border bg-surface px-2 py-1.5 text-sm focus:outline-2 focus:outline-accent;
+  }
+  .badge {
+    @apply inline-flex items-center rounded px-1.5 py-0.5 text-xs;
+  }
+}

@@ -1,4 +1,4 @@
-"""The worker loop: claim a job, score the ticket, settle the job."""
+"""The worker loop: claim a job, run its handler, settle the job."""
 
 from __future__ import annotations
 
@@ -6,13 +6,22 @@ import json
 import logging
 import threading
 import time
+from collections.abc import Callable
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 from effortlens.core.errors import ConfigurationError, RetryableError
-from effortlens.db.models import Job, JobStatus
+from effortlens.db.models import Job, JobKind, JobStatus
 from effortlens.db.session import SessionFactory, session_scope
+from effortlens.settings_store import SettingsCache
+from effortlens.worker.eval_job import run_eval_job
+from effortlens.worker.notify_job import run_notify_job
 from effortlens.worker.pipeline import Deps, process_ticket
-from effortlens.worker.queue import claim_next, complete, fail, requeue_stale
+from effortlens.worker.queue import ClaimedJob, claim_next, complete, fail, requeue_stale
+
+# A handler owns its transactions and returns a short status for the log.
+# It raises RetryableError to retry, anything else to fail the job.
+Handler = Callable[[SessionFactory, Deps, ClaimedJob, datetime], str | None]
 
 logger = logging.getLogger(__name__)
 
@@ -21,30 +30,64 @@ STALE_TIMEOUT = timedelta(minutes=10)
 REQUEUE_INTERVAL_SECONDS = 60.0
 
 
-def run_once(session_factory: SessionFactory, deps: Deps, now: datetime | None = None) -> bool:
+def run_score_job(
+    session_factory: SessionFactory, deps: Deps, job: ClaimedJob, now: datetime
+) -> str | None:
+    if job.ticket_id is None:
+        raise ConfigurationError(f"Score job {job.id} has no ticket_id")
+    with session_scope(session_factory) as session:
+        return process_ticket(session, deps, job.ticket_id, job_id=job.id, now=now).status
+
+
+HANDLERS: dict[str, Handler] = {
+    JobKind.SCORE: run_score_job,
+    JobKind.EVAL: run_eval_job,
+    JobKind.NOTIFY: run_notify_job,
+}
+
+
+def run_once(
+    session_factory: SessionFactory,
+    deps: Deps,
+    now: datetime | None = None,
+    *,
+    settings: SettingsCache | None = None,
+) -> bool:
     """Process one job. Return False when no job was due.
 
     Three transactions: claim, process, settle. If the process dies between
     them the job stays running and `requeue_stale` brings it back.
+
+    With `settings`, the job runs with the runtime settings from the
+    database instead of `deps.config`.
     """
 
     def clock() -> datetime:
         return now or datetime.now(UTC)
 
     with session_scope(session_factory) as session:
-        job = claim_next(session, clock())
-        if job is None:
+        claimed = claim_next(session, clock())
+        if claimed is None:
             return False
-        job_id, ticket_id, attempt = job.id, job.ticket_id, job.attempts
+        job = ClaimedJob.of(claimed)
+        config_error: str | None = None
+        if settings is not None:
+            try:
+                deps = replace(deps, config=settings.get(session))
+            except ConfigurationError as exc:
+                config_error = f"{type(exc).__name__}: {exc}"
+    job_id, ticket_id, attempt = job.id, job.ticket_id, job.attempt
 
     started = time.monotonic()
-    error: str | None = None
+    error: str | None = config_error
     retryable = False
     decision_status: str | None = None
     try:
-        with session_scope(session_factory) as session:
-            decision = process_ticket(session, deps, ticket_id, job_id=job_id, now=clock())
-            decision_status = decision.status
+        if error is None:
+            handler = HANDLERS.get(job.kind)
+            if handler is None:
+                raise ConfigurationError(f"Unknown job kind {job.kind!r}")
+            decision_status = handler(session_factory, deps, job, clock())
     except RetryableError as exc:
         # Class name only: exception messages may quote ticket content.
         error, retryable = type(exc).__name__, True
@@ -71,6 +114,7 @@ def run_once(session_factory: SessionFactory, deps: Deps, now: datetime | None =
             {
                 "event": "job",
                 "job_id": job_id,
+                "kind": job.kind,
                 "ticket_id": ticket_id,
                 "attempt": attempt,
                 "outcome": outcome,
@@ -91,6 +135,7 @@ def run_worker(
     stop: threading.Event | None = None,
     stale_timeout: timedelta = STALE_TIMEOUT,
     requeue_interval: float = REQUEUE_INTERVAL_SECONDS,
+    settings: SettingsCache | None = None,
 ) -> None:
     """Run jobs until `stop` is set. Sleeps `poll_interval` seconds when idle."""
     stop = stop or threading.Event()
@@ -104,7 +149,7 @@ def run_worker(
                 last_requeue = time.monotonic()
                 if recovered:
                     logger.warning(json.dumps({"event": "requeue_stale", "count": recovered}))
-            worked = run_once(session_factory, deps)
+            worked = run_once(session_factory, deps, settings=settings)
         except Exception as exc:
             # Usually the database is unreachable. Keep going; no traceback, since
             # database errors can echo statement parameters.

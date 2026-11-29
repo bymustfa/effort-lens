@@ -52,6 +52,11 @@ def test_upgrade_head_matches_models(empty_database_url: str) -> None:
                 "decisions",
                 "corrections",
                 "notifications",
+                "users",
+                "settings",
+                "audit_log",
+                "gold_labels",
+                "eval_runs",
                 "alembic_version",
             }
             ctx = MigrationContext.configure(

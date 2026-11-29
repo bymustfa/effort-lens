@@ -79,6 +79,12 @@ class NotifierConfig(_Strict):
     type: Literal["slack", "console"] = "console"
 
 
+class UIConfig(_Strict):
+    # Public address of the web UI, used for the Slack sign-in redirect and
+    # for "details" links in alerts. No trailing slash.
+    base_url: str = "http://localhost:8000"
+
+
 class AppConfig(_Strict):
     mode: Mode = Mode.DRY_RUN
     mask_pii: bool = True
@@ -87,6 +93,7 @@ class AppConfig(_Strict):
     llm: LLMConfig = Field(default_factory=LLMConfig)
     source: SourceConfig = Field(default_factory=SourceConfig)
     notifier: NotifierConfig = Field(default_factory=NotifierConfig)
+    ui: UIConfig = Field(default_factory=UIConfig)
 
 
 class Secrets(BaseSettings):
@@ -108,6 +115,16 @@ class Secrets(BaseSettings):
     slack_bot_token: str | None = None
     slack_signing_secret: str | None = None
     slack_app_token: str | None = None
+
+    # Web UI sign-in ("Sign in with Slack", OpenID Connect).
+    slack_client_id: str | None = None
+    slack_client_secret: str | None = None
+    # Only members of this workspace may sign in.
+    slack_team_id: str | None = None
+    # Signs the session cookie. Long and random; rotating it signs everyone out.
+    session_secret: str | None = None
+    # Password-less web sign-in for local development and tests. Never in production.
+    effortlens_dev_login: bool = False
 
 
 def load_config(path: str | Path | None = None) -> AppConfig:

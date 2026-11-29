@@ -1,0 +1,66 @@
+{
+  "loading": "Loading…",
+  "empty": "Nothing here yet.",
+  "comingSoon": "This page is being built.",
+  "language": "Language",
+  "nav": {
+    "label": "Main navigation",
+    "menu": "Menu",
+    "overview": "Overview",
+    "decisions": "Decisions",
+    "uncertain": "Uncertain",
+    "corrections": "Corrections",
+    "labeling": "Labeling",
+    "eval": "Evaluation",
+    "settings": "Settings",
+    "jobs": "Jobs",
+    "notifications": "Notifications",
+    "integrations": "Integrations",
+    "playground": "Playground",
+    "users": "Users"
+  },
+  "roles": {
+    "viewer": "Viewer",
+    "lead": "Lead",
+    "admin": "Admin",
+    "developer": "Developer"
+  },
+  "mode": {
+    "dry-run": { "label": "Dry run", "help": "Scores are saved; nothing is sent or written back." },
+    "shadow": { "label": "Shadow", "help": "Scores are written to tickets; no alerts are sent." },
+    "live": { "label": "Live", "help": "Scores are written and alerts are sent." }
+  },
+  "actions": {
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "logout": "Sign out"
+  },
+  "confirm": {
+    "typeToConfirm": "Type {{word}} to confirm"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "forbidden": "Your role cannot do this.",
+    "unknown": "Unknown error."
+  },
+  "forbidden": {
+    "title": "Not available",
+    "body": "This page needs the {{role}} role or higher."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "home": "Back to the overview"
+  },
+  "login": {
+    "subtitle": "Customer effort, scored and explained.",
+    "slack": "Sign in with Slack",
+    "failed": "Sign-in failed. Try again.",
+    "notConfigured": "Sign-in is not configured. Set SLACK_CLIENT_ID, SLACK_CLIENT_SECRET and SLACK_TEAM_ID.",
+    "devTitle": "Development sign-in",
+    "name": "Name",
+    "role": "Role",
+    "devSubmit": "Sign in"
+  }
+}

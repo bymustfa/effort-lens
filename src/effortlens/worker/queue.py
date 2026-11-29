@@ -2,24 +2,56 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import datetime, timedelta
+from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from effortlens.db.models import Job, JobStatus
+from effortlens.db.models import Job, JobKind, JobStatus
 
 BACKOFF_BASE = timedelta(seconds=30)
 BACKOFF_MAX = timedelta(minutes=15)
 MAX_ERROR_LENGTH = 200
+# A backtest over hundreds of tickets runs far longer than one score job.
+EVAL_STALE_TIMEOUT = timedelta(hours=6)
 
 
-def enqueue(session: Session, ticket_id: str, event_id: str) -> bool:
-    """Add a job. Return False if this (ticket_id, event_id) was already queued."""
+@dataclass(frozen=True)
+class ClaimedJob:
+    """What a handler gets: a detached copy of the claimed row."""
+
+    id: int
+    kind: str
+    ticket_id: str | None
+    payload: dict[str, Any] | None
+    attempt: int
+
+    @classmethod
+    def of(cls, job: Job) -> ClaimedJob:
+        return cls(job.id, job.kind, job.ticket_id, job.payload, job.attempts)
+
+
+def enqueue(
+    session: Session,
+    ticket_id: str | None,
+    event_id: str,
+    *,
+    kind: str = JobKind.SCORE,
+    payload: dict[str, Any] | None = None,
+) -> bool:
+    """Add a job. Return False if this (ticket_id, event_id) was already queued.
+
+    Jobs without a ticket (eval) are never deduplicated, so give them a
+    unique event_id. `payload` must not contain ticket text.
+    """
+    if ticket_id is None and kind != JobKind.EVAL:
+        raise ValueError(f"A {kind} job needs a ticket_id")
     stmt = (
         insert(Job)
-        .values(ticket_id=ticket_id, event_id=event_id)
+        .values(ticket_id=ticket_id, event_id=event_id, kind=kind, payload=payload)
         .on_conflict_do_nothing(constraint="uq_jobs_ticket_event")
         .returning(Job.id)
     )
@@ -83,7 +115,13 @@ def requeue_stale(session: Session, now: datetime, timeout: timedelta) -> int:
     """
     stmt = (
         select(Job)
-        .where(Job.status == JobStatus.RUNNING, Job.locked_at < now - timeout)
+        .where(
+            Job.status == JobStatus.RUNNING,
+            or_(
+                and_(Job.kind != JobKind.EVAL, Job.locked_at < now - timeout),
+                and_(Job.kind == JobKind.EVAL, Job.locked_at < now - EVAL_STALE_TIMEOUT),
+            ),
+        )
         .with_for_update(skip_locked=True)
     )
     jobs = list(session.scalars(stmt))

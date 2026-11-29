@@ -44,6 +44,7 @@ def _record(
     new_score: float,
     corrected_by: str,
     origin: str,
+    note: str | None,
 ) -> Correction:
     correction = Correction(
         decision_id=decision.id,
@@ -52,6 +53,7 @@ def _record(
         new_score=new_score,
         corrected_by=corrected_by[:128],
         origin=origin,
+        note=note or None,
     )
     session.add(correction)
     # Surface database errors before anything is written to the ticket source.
@@ -67,6 +69,7 @@ def apply_correction(
     new_score: float,
     corrected_by: str,
     origin: str = "slack",
+    note: str | None = None,
 ) -> Correction:
     if not (math.isfinite(new_score) and MIN_SCORE <= new_score <= MAX_SCORE):
         raise EffortLensError(f"A score must be between 1 and 7, got {new_score}")
@@ -78,6 +81,7 @@ def apply_correction(
         new_score=new_score,
         corrected_by=corrected_by,
         origin=origin,
+        note=note,
     )
     if source is not None:
         source.write_correction(
@@ -95,6 +99,7 @@ def confirm_score(
     decision_id: int,
     corrected_by: str,
     origin: str = "slack",
+    note: str | None = None,
 ) -> Correction:
     """Record that a human agreed with the current score.
 
@@ -109,4 +114,5 @@ def confirm_score(
         new_score=score,
         corrected_by=corrected_by,
         origin=origin,
+        note=note,
     )

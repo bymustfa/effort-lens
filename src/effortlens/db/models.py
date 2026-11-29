@@ -30,6 +30,30 @@ class JobStatus:
     RUNNING = "running"
     DONE = "done"
     FAILED = "failed"
+    # Stopped by a person before it ran. Never retried.
+    CANCELLED = "cancelled"
+
+
+class JobKind:
+    SCORE = "score"
+    EVAL = "eval"
+    NOTIFY = "notify"
+
+
+class Role:
+    """Web UI roles, lowest first. Each role can do everything the ones before it can."""
+
+    VIEWER = "viewer"
+    LEAD = "lead"
+    ADMIN = "admin"
+    DEVELOPER = "developer"
+
+    ORDER: tuple[str, ...] = (VIEWER, LEAD, ADMIN, DEVELOPER)
+
+    @classmethod
+    def rank(cls, role: str) -> int:
+        """Position in ORDER; unknown roles rank below viewer."""
+        return cls.ORDER.index(role) if role in cls.ORDER else -1
 
 
 class DecisionStatus:
@@ -39,7 +63,12 @@ class DecisionStatus:
 
 
 class Job(Base):
-    """One "score this ticket" request. Idempotent on (ticket_id, event_id)."""
+    """One unit of background work. Idempotent on (ticket_id, event_id).
+
+    `kind` picks the handler: "score" (one ticket), "eval" (a backtest run,
+    no ticket) or "notify" (send the alert for an existing decision).
+    `payload` carries handler arguments and never ticket text.
+    """
 
     __tablename__ = "jobs"
     __table_args__ = (
@@ -48,8 +77,13 @@ class Job(Base):
     )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    ticket_id: Mapped[str] = mapped_column(String(64))
+    kind: Mapped[str] = mapped_column(
+        String(16), default=JobKind.SCORE, server_default=JobKind.SCORE
+    )
+    # Null only for jobs that are not about one ticket (eval).
+    ticket_id: Mapped[str | None] = mapped_column(String(64))
     event_id: Mapped[str] = mapped_column(String(128))
+    payload: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     status: Mapped[str] = mapped_column(String(16), default=JobStatus.PENDING)
     attempts: Mapped[int] = mapped_column(Integer, default=0)
     max_attempts: Mapped[int] = mapped_column(Integer, default=5)
@@ -104,8 +138,10 @@ class Correction(Base):
     old_score: Mapped[float] = mapped_column(Float)
     new_score: Mapped[float] = mapped_column(Float)
     corrected_by: Mapped[str] = mapped_column(String(128))
-    # Where the correction came from, e.g. "slack".
+    # Where the correction came from, e.g. "slack" or "web".
     origin: Mapped[str] = mapped_column(String(32))
+    # Optional free text from the person who corrected it.
+    note: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
 
@@ -123,3 +159,105 @@ class Notification(Base):
     score: Mapped[float] = mapped_column(Float)
     reason: Mapped[str] = mapped_column(String(32))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class User(Base):
+    """A person who signed in to the web UI with Slack."""
+
+    __tablename__ = "users"
+    __table_args__ = (UniqueConstraint("slack_user_id", name="uq_users_slack_user_id"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slack_user_id: Mapped[str] = mapped_column(String(64))
+    name: Mapped[str] = mapped_column(String(256))
+    role: Mapped[str] = mapped_column(String(16), default=Role.VIEWER)
+    # UI language, "en" or "tr".
+    locale: Mapped[str] = mapped_column(String(8), default="en")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Setting(Base):
+    """The single row of runtime settings that override config.yaml.
+
+    `data` holds only the editable parts (mode, weights, escalation) in the
+    same shape as AppConfig. `version` goes up on every save so workers
+    notice the change.
+    """
+
+    __tablename__ = "settings"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    data: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    updated_by: Mapped[str | None] = mapped_column(String(128))
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+
+
+class AuditLog(Base):
+    """Who changed what. Settings, mode, roles and unmasked views land here."""
+
+    __tablename__ = "audit_log"
+    __table_args__ = (Index("ix_audit_log_action_created", "action", "created_at"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    actor: Mapped[str] = mapped_column(String(128))
+    action: Mapped[str] = mapped_column(String(64))
+    target: Mapped[str | None] = mapped_column(String(128))
+    before: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    after: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class GoldLabel(Base):
+    """A human's reference label for one ticket, used by evaluation runs."""
+
+    __tablename__ = "gold_labels"
+    __table_args__ = (
+        UniqueConstraint("ticket_id", "labeler", name="uq_gold_labels_ticket_labeler"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    ticket_id: Mapped[str] = mapped_column(String(64), index=True)
+    labeler: Mapped[str] = mapped_column(String(128))
+    # "low", "medium" or "high".
+    effort: Mapped[str] = mapped_column(String(8))
+    score: Mapped[float | None] = mapped_column(Float)
+    category: Mapped[str | None] = mapped_column(String(32))
+    business_impact: Mapped[str | None] = mapped_column(String(16))
+    # The decision the labeler was looking at, if any.
+    decision_id: Mapped[int | None] = mapped_column(ForeignKey("decisions.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class EvalRunStatus:
+    PENDING = "pending"
+    RUNNING = "running"
+    DONE = "done"
+    FAILED = "failed"
+
+
+class EvalRun(Base):
+    """One backtest, started from the UI or imported from a JSON report."""
+
+    __tablename__ = "eval_runs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    status: Mapped[str] = mapped_column(String(16), default=EvalRunStatus.PENDING)
+    # "demo", "gold" or "import:<file name>".
+    dataset: Mapped[str] = mapped_column(String(128))
+    provider: Mapped[str] = mapped_column(String(32))
+    model: Mapped[str | None] = mapped_column(String(128))
+    prompt_version: Mapped[str | None] = mapped_column(String(32))
+    runs: Mapped[int] = mapped_column(Integer, default=1)
+    tickets: Mapped[int | None] = mapped_column(Integer)
+    cost_usd: Mapped[float | None] = mapped_column(Float)
+    # eval.report.to_json output once done.
+    report: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
+    error: Mapped[str | None] = mapped_column(Text)
+    started_by: Mapped[str | None] = mapped_column(String(128))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

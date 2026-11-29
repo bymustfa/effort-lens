@@ -211,3 +211,56 @@ def test_run_worker_processes_until_stopped(
 
     assert not thread.is_alive()
     assert _job(session_factory, job_id).status == JobStatus.DONE
+
+
+def test_runtime_settings_reach_the_worker(
+    session_factory: Any, make_deps: Any, make_history: Any, source: Any, add_job: Any
+) -> None:
+    from effortlens.settings_store import SettingsCache, save_overrides
+
+    source.add(make_history())
+    base = AppConfig()
+    with session_factory() as s:
+        save_overrides(s, base, {"mode": "shadow"}, actor="U1")
+        s.commit()
+        add_job(s, "1001", "evt-1", NOW)
+
+    assert run_once(session_factory, make_deps(base), now=NOW, settings=SettingsCache(base))
+
+    assert _decisions(session_factory)[0].mode == Mode.SHADOW
+
+
+def test_bad_runtime_settings_fail_the_job_with_message(
+    session_factory: Any, make_deps: Any, add_job: Any
+) -> None:
+    from effortlens.db.models import Setting
+    from effortlens.settings_store import SettingsCache
+
+    base = AppConfig()
+    with session_factory() as s:
+        s.add(Setting(data={"llm": {"model": "x"}}, version=1))
+        s.commit()
+        job_id = add_job(s, "1001", "evt-1", NOW)
+
+    run_once(session_factory, make_deps(base), now=NOW, settings=SettingsCache(base))
+
+    job = _job(session_factory, job_id)
+    assert job.status == JobStatus.FAILED
+    assert job.last_error is not None and "Not editable" in job.last_error
+
+
+@pytest.mark.parametrize("kind", ["eval", "notify", "bogus"])
+def test_unimplemented_kinds_fail_readably(session_factory: Any, make_deps: Any, kind: str) -> None:
+    from effortlens.worker.queue import enqueue
+
+    with session_factory() as s:
+        ticket = None if kind == "eval" else "1001"
+        assert enqueue(s, ticket, f"evt-{kind}", kind=kind)
+        s.commit()
+
+    assert run_once(session_factory, make_deps(), now=datetime.now(UTC) + timedelta(seconds=5))
+
+    with session_factory() as s:
+        job = s.scalars(select(Job)).one()
+        assert job.status == JobStatus.FAILED
+        assert job.last_error is not None and "ConfigurationError" in job.last_error

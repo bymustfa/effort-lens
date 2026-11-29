@@ -51,3 +51,7 @@ escalation:
   always_notify:
     - business_impact: blocked
       channel: "#support-urgent"
+
+ui:
+  # Public address of the web UI (Slack sign-in redirect, alert links).
+  base_url: http://localhost:8000
