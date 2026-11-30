@@ -34,7 +34,7 @@ export default function Login() {
     <main className="flex min-h-screen items-center justify-center p-4">
       <div className="card w-full max-w-sm p-6">
         <div className="flex items-center justify-between">
-          <h1 className="text-xl font-semibold">EffortLens</h1>
+          <h1 className="text-xl font-medium">EffortLens</h1>
           <LanguageSwitcherLocal />
         </div>
         <p className="mt-1 text-sm text-muted">{t("login.subtitle")}</p>

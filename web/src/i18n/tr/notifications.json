@@ -1,6 +1,6 @@
 {
   "title": "Bildirimler",
-  "subtitle": "Gönderilen her uyarı, en yeni üstte.",
+  "subtitle": "Gönderilen her uyarı, en yeni üstte",
   "filters": {
     "channel": "Kanal",
     "ticket": "Talep",
@@ -19,6 +19,6 @@
     "rescore": "Puan yükseldi",
     "always_notify": "Her zaman bildir"
   },
-  "empty": "Eşleşen bildirim yok.",
+  "empty": "Eşleşen bildirim yok",
   "more": "Daha fazla yükle"
 }

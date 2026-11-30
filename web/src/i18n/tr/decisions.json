@@ -1,10 +1,10 @@
 {
   "title": "Kararlar",
-  "subtitle": "Sistemin ürettiği her puan.",
+  "subtitle": "Sistemin ürettiği her puan",
   "detailTitle": "Karar #{{id}}",
   "back": "Tüm kararlar",
   "list": {
-    "empty": "Bu filtrelere uyan karar yok.",
+    "empty": "Bu filtrelere uyan karar yok",
     "loadMore": "Daha fazla yükle",
     "exportCsv": "CSV indir",
     "clear": "Filtreleri temizle",
@@ -78,7 +78,7 @@
       "corrections": "Düzeltmeler",
       "actions": "İnceleme"
     },
-    "unscored": "Model geçerli etiket döndürmedi, bu yüzden ticket'ın puanı yok.",
+    "unscored": "Model geçerli etiket döndürmedi, bu yüzden ticket'ın puanı yok",
     "error": "Hata: {{message}}"
   },
   "breakdown": {
@@ -114,14 +114,14 @@
   "routing_result": {
     "writtenToSource": "Puan ticket'a yazıldı",
     "notWrittenToSource": "Puan ticket'a yazılmadı",
-    "noAlerts": "Bu karar için uyarı gönderilmedi.",
+    "noAlerts": "Bu karar için uyarı gönderilmedi",
     "sentTo": "{{channel}} kanalına gönderildi",
     "currentMode": "Şu anki mod: {{mode}}"
   },
   "history": {
     "loading": "Ticket geçmişi yükleniyor…",
-    "unavailable": "Ticket geçmişi yüklenemedi.",
-    "masked": "Kişisel veriler maskelendi.",
+    "unavailable": "Ticket geçmişi yüklenemedi",
+    "masked": "Kişisel veriler maskelendi",
     "unmasked": "Maskesiz metin gösteriliyor. Bu görüntüleme kaydedilir.",
     "showUnmasked": "Maskesiz göster",
     "hideUnmasked": "Tekrar maskele",
@@ -134,14 +134,14 @@
     "private": "Dahili not",
     "transfers": "{{count}} kez aktarıldı",
     "reopens": "{{count}} kez yeniden açıldı",
-    "empty": "Bu ticket'ta mesaj yok."
+    "empty": "Bu ticket'ta mesaj yok"
   },
   "others": {
-    "empty": "Bu ticket'ın tek kararı bu.",
+    "empty": "Bu ticket'ın tek kararı bu",
     "current": "bu karar"
   },
   "corrections": {
-    "empty": "Bu puanı kimse düzeltmedi.",
+    "empty": "Bu puanı kimse düzeltmedi",
     "line": "{{from}} puanından {{to}} puanına, {{who}} ({{origin}})"
   }
 }

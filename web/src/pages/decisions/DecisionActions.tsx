@@ -85,8 +85,8 @@ export function DecisionActions({ decision }: DecisionActionsProps) {
     });
 
   return (
-    <section className="card p-4" data-decision-actions={decision.id}>
-      <h2 className="text-base font-semibold">{t("form.title")}</h2>
+    <section className="card p-5" data-decision-actions={decision.id}>
+      <h2 className="text-base font-medium">{t("form.title")}</h2>
       <form className="mt-3 grid gap-3 sm:grid-cols-2" onSubmit={submit}>
         <label className="text-sm">
           {t("form.score")}

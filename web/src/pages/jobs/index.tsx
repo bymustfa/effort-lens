@@ -18,10 +18,10 @@ const STATUSES = ["pending", "running", "done", "failed", "cancelled"] as const;
 const KINDS = ["score", "eval", "notify"] as const;
 
 const TONE: Record<string, string> = {
-  pending: "bg-warning/15 text-warning",
-  running: "bg-accent/15 text-accent",
-  done: "bg-success/15 text-success",
-  failed: "bg-danger/15 text-danger",
+  pending: "bg-warning/10 text-warning",
+  running: "bg-accent/10 text-accent",
+  done: "bg-success/10 text-success",
+  failed: "bg-danger/10 text-danger",
   cancelled: "bg-surface-2 text-muted",
 };
 
@@ -79,7 +79,7 @@ export default function Page() {
       header: t("cols.status"),
       accessorKey: "status",
       cell: ({ row }) => (
-        <span className={`badge ${TONE[row.original.status] ?? ""}`}>
+        <span className={`badge badge-dot ${TONE[row.original.status] ?? ""}`}>
           {t(`status.${row.original.status}`, row.original.status)}
         </span>
       ),
@@ -159,7 +159,7 @@ export default function Page() {
             {STATUSES.map((s) => (
               <div key={s} className="card p-3">
                 <dt className="text-xs text-muted">{t(`status.${s}`)}</dt>
-                <dd className="text-xl font-semibold tabular-nums">{first.counts[s]}</dd>
+                <dd className="text-xl font-medium tabular-nums">{first.counts[s]}</dd>
               </div>
             ))}
           </dl>

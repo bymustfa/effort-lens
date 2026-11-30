@@ -1,10 +1,10 @@
 {
   "title": "Decisions",
-  "subtitle": "Every score the system produced.",
+  "subtitle": "Every score the system produced",
   "detailTitle": "Decision #{{id}}",
   "back": "All decisions",
   "list": {
-    "empty": "No decision matches these filters.",
+    "empty": "No decision matches these filters",
     "loadMore": "Load more",
     "exportCsv": "Export CSV",
     "clear": "Clear filters",
@@ -78,7 +78,7 @@
       "corrections": "Corrections",
       "actions": "Review"
     },
-    "unscored": "The model did not return valid labels, so this ticket has no score.",
+    "unscored": "The model did not return valid labels, so this ticket has no score",
     "error": "Error: {{message}}"
   },
   "breakdown": {
@@ -114,14 +114,14 @@
   "routing_result": {
     "writtenToSource": "Score written to the ticket",
     "notWrittenToSource": "Score not written to the ticket",
-    "noAlerts": "No alert was sent for this decision.",
+    "noAlerts": "No alert was sent for this decision",
     "sentTo": "Sent to {{channel}}",
     "currentMode": "Mode now: {{mode}}"
   },
   "history": {
     "loading": "Loading the ticket history…",
-    "unavailable": "The ticket history could not be loaded.",
-    "masked": "Personal data is masked.",
+    "unavailable": "The ticket history could not be loaded",
+    "masked": "Personal data is masked",
     "unmasked": "Showing unmasked text. This view is logged.",
     "showUnmasked": "Show unmasked",
     "hideUnmasked": "Mask again",
@@ -134,14 +134,14 @@
     "private": "Internal note",
     "transfers": "Transferred {{count}} times",
     "reopens": "Reopened {{count}} times",
-    "empty": "This ticket has no messages."
+    "empty": "This ticket has no messages"
   },
   "others": {
-    "empty": "This is the only decision for the ticket.",
+    "empty": "This is the only decision for the ticket",
     "current": "this one"
   },
   "corrections": {
-    "empty": "Nobody corrected this score.",
+    "empty": "Nobody corrected this score",
     "line": "{{from}} to {{to}} by {{who}} ({{origin}})"
   }
 }

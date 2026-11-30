@@ -46,7 +46,7 @@ it("scores a ticket id and shows the breakdown, escalation and cost", async () =
   renderPage(<Page />);
   await user.type(screen.getByLabelText("Ticket id", { selector: "input[type=text], input:not([type])" }), "T-9");
   await user.click(screen.getByRole("button", { name: "Score" }));
-  expect(await screen.findByText("Would alert #support-hardware.")).toBeInTheDocument();
+  expect(await screen.findByText("Would alert #support-hardware")).toBeInTheDocument();
   expect(screen.getByText("frustration")).toBeInTheDocument();
   expect(screen.getByText(/\$0\.0123/)).toBeInTheDocument();
   expect(post.mock.calls[0]?.[0]).toBe("/api/v1/playground/score");
@@ -61,7 +61,7 @@ it("sends a pasted ticket and rejects text that is not JSON", async () => {
   const box = screen.getByLabelText("Ticket as JSON");
   await user.type(box, "not json");
   await user.click(screen.getByRole("button", { name: "Score" }));
-  expect(await screen.findByText("The text is not a JSON ticket.")).toBeInTheDocument();
+  expect(await screen.findByText("The text is not a JSON ticket")).toBeInTheDocument();
   expect(post).not.toHaveBeenCalled();
 
   await user.clear(box);

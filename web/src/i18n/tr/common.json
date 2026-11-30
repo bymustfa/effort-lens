@@ -1,7 +1,7 @@
 {
   "loading": "Yükleniyor…",
-  "empty": "Henüz bir şey yok.",
-  "comingSoon": "Bu sayfa hazırlanıyor.",
+  "empty": "Henüz bir şey yok",
+  "comingSoon": "Bu sayfa hazırlanıyor",
   "language": "Dil",
   "nav": {
     "label": "Ana menü",
@@ -26,9 +26,18 @@
     "developer": "Geliştirici"
   },
   "mode": {
-    "dry-run": { "label": "Deneme", "help": "Puanlar kaydedilir; hiçbir şey gönderilmez veya geri yazılmaz." },
-    "shadow": { "label": "Gölge", "help": "Puanlar ticket'lara yazılır; uyarı gönderilmez." },
-    "live": { "label": "Canlı", "help": "Puanlar yazılır ve uyarılar gönderilir." }
+    "dry-run": {
+      "label": "Deneme",
+      "help": "Puanlar kaydedilir; hiçbir şey gönderilmez veya geri yazılmaz"
+    },
+    "shadow": {
+      "label": "Gölge",
+      "help": "Puanlar ticket'lara yazılır; uyarı gönderilmez"
+    },
+    "live": {
+      "label": "Canlı",
+      "help": "Puanlar yazılır ve uyarılar gönderilir"
+    }
   },
   "actions": {
     "retry": "Tekrar dene",
@@ -42,19 +51,19 @@
   },
   "errors": {
     "title": "Bir şeyler ters gitti",
-    "forbidden": "Rolünüz bu işlemi yapamaz.",
-    "unknown": "Bilinmeyen hata."
+    "forbidden": "Rolünüz bu işlemi yapamaz",
+    "unknown": "Bilinmeyen hata"
   },
   "forbidden": {
     "title": "Erişilemiyor",
-    "body": "Bu sayfa en az {{role}} rolü gerektirir."
+    "body": "Bu sayfa en az {{role}} rolü gerektirir"
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
     "home": "Genel bakışa dön"
   },
   "login": {
-    "subtitle": "Müşteri eforu, puanlanmış ve açıklanmış.",
+    "subtitle": "Müşteri eforu, puanlanmış ve açıklanmış",
     "slack": "Slack ile giriş yap",
     "failed": "Giriş başarısız. Tekrar deneyin.",
     "notConfigured": "Giriş yapılandırılmamış. SLACK_CLIENT_ID, SLACK_CLIENT_SECRET ve SLACK_TEAM_ID ayarlanmalı.",

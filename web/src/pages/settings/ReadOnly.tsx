@@ -13,8 +13,8 @@ export function ReadOnly({ settings }: { settings: Schemas["ReadOnlySettings"] }
     [t("readonly.baseUrl"), settings.ui.base_url],
   ];
   return (
-    <section className="card p-4" aria-labelledby="readonly-title">
-      <h2 id="readonly-title" className="text-base font-semibold">
+    <section className="card p-5" aria-labelledby="readonly-title">
+      <h2 id="readonly-title" className="text-base font-medium">
         {t("readonly.title")}
       </h2>
       <p className="mt-1 text-sm text-muted">{t("readonly.help")}</p>

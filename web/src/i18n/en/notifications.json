@@ -1,6 +1,6 @@
 {
   "title": "Notifications",
-  "subtitle": "Every alert that was sent, newest first.",
+  "subtitle": "Every alert that was sent, newest first",
   "filters": {
     "channel": "Channel",
     "ticket": "Ticket",
@@ -19,6 +19,6 @@
     "rescore": "Score rose",
     "always_notify": "Always notify"
   },
-  "empty": "No notifications match.",
+  "empty": "No notifications match",
   "more": "Load more"
 }

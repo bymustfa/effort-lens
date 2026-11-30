@@ -49,5 +49,5 @@ it("sends the filters, with dates as ISO bounds of the day", async () => {
 it("shows an empty state", async () => {
   mockGet({ "/api/v1/notifications": result({ items: [], next_cursor: null }) });
   renderPage(<Page />);
-  expect(await screen.findByText("No notifications match.")).toBeInTheDocument();
+  expect(await screen.findByText("No notifications match")).toBeInTheDocument();
 });

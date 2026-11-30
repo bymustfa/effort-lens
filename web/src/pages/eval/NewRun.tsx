@@ -63,8 +63,8 @@ export function NewRun() {
   const o = options.data;
 
   return (
-    <section className="card mt-6 p-4" aria-label={t("new.title")}>
-      <h2 className="text-base font-semibold">{t("new.title")}</h2>
+    <section className="card mt-6 p-5" aria-label={t("new.title")}>
+      <h2 className="text-base font-medium">{t("new.title")}</h2>
       <form
         className="mt-3 grid gap-3 sm:grid-cols-3"
         onSubmit={(event) => {

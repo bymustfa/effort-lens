@@ -1,6 +1,6 @@
 {
-  "subtitle": "Slack'ten ve bu siteden gelen tüm insan düzeltmeleri ve denetim kaydı.",
-  "leadOnly": "Düzeltmeler için lead rolü ya da üstü gerekir.",
+  "subtitle": "Slack'ten ve bu siteden gelen tüm insan düzeltmeleri ve denetim kaydı",
+  "leadOnly": "Düzeltmeler için lead rolü ya da üstü gerekir",
   "summary": {
     "total": "Düzeltme",
     "raised": "Yükseltilen",
@@ -24,7 +24,7 @@
     "origin": "Kaynak",
     "note": "Not"
   },
-  "empty": "Henüz düzeltme yok.",
+  "empty": "Henüz düzeltme yok",
   "more": "Daha fazla yükle",
   "audit": {
     "title": "Denetim kaydı",
@@ -37,7 +37,7 @@
       "target": "Hedef",
       "change": "Önce → sonra"
     },
-    "empty": "Denetim kaydı yok."
+    "empty": "Denetim kaydı yok"
   },
   "form": {
     "title": "Bu puanı düzelt",
@@ -51,10 +51,10 @@
     "rescore": "Yeniden puanla",
     "confirmTitle": "Düzeltme kaydedilsin mi?",
     "confirmBody": "Yeni puan {{score}}, {{ticket}} numaralı ticket'a geri yazılır. Buradan geri alınamaz.",
-    "saved": "Düzeltme kaydedildi.",
-    "confirmed": "Doğru olarak işaretlendi.",
-    "rescoreQueued": "Yeniden puanlama kuyruğa eklendi.",
-    "rescoreFailed": "Yeniden puanlama kuyruğa eklenemedi."
+    "saved": "Düzeltme kaydedildi",
+    "confirmed": "Doğru olarak işaretlendi",
+    "rescoreQueued": "Yeniden puanlama kuyruğa eklendi",
+    "rescoreFailed": "Yeniden puanlama kuyruğa eklenemedi"
   },
   "category": {
     "billing": "Fatura",

@@ -1,6 +1,6 @@
 {
   "title": "Overview",
-  "subtitle": "How customer effort looks right now.",
+  "subtitle": "How customer effort looks right now",
   "window": {
     "label": "Time window",
     "days": "Last {{count}} days"
@@ -27,8 +27,8 @@
   },
   "top": {
     "title": "High-effort tickets",
-    "subtitle": "Highest score first, newest decision of each ticket.",
-    "empty": "No ticket reached the threshold in this window.",
+    "subtitle": "Highest score first, newest decision of each ticket",
+    "empty": "No ticket reached the threshold in this window",
     "ticket": "Ticket",
     "score": "Score",
     "category": "Category",
@@ -37,7 +37,7 @@
   },
   "distribution": {
     "title": "Score distribution",
-    "empty": "No scored tickets in this window.",
+    "empty": "No scored tickets in this window",
     "tickets": "Tickets",
     "threshold": "Threshold {{threshold}}"
   },

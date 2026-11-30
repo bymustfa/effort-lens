@@ -3,8 +3,8 @@
   "subtitle": "Health of the ticket source, Slack and the model. Secrets show only whether they are set.",
   "checkNow": "Check now",
   "checking": "Checking…",
-  "checkOk": "Connection works.",
-  "checkFailed": "The check failed.",
+  "checkOk": "Connection works",
+  "checkFailed": "The check failed",
   "yes": "Yes",
   "no": "No",
   "ok": "OK",
@@ -42,7 +42,7 @@
   },
   "secrets": {
     "title": "Secrets",
-    "help": "Values are never shown.",
+    "help": "Values are never shown",
     "set": "Set",
     "missing": "Missing"
   }

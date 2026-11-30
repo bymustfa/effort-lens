@@ -13,7 +13,7 @@ function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div className="card p-3">
       <dt className="text-xs text-muted">{label}</dt>
-      <dd className="mt-1 text-xl font-semibold">{value}</dd>
+      <dd className="mt-1 text-xl font-medium">{value}</dd>
     </div>
   );
 }
@@ -56,8 +56,8 @@ export function Simulation({ result }: { result: Simulation }) {
   ];
 
   return (
-    <section className="card p-4" aria-labelledby="simulation-title">
-      <h2 id="simulation-title" className="text-base font-semibold">
+    <section className="card p-5" aria-labelledby="simulation-title">
+      <h2 id="simulation-title" className="text-base font-medium">
         {t("simulation.title")}
       </h2>
       <p className="mt-1 text-sm text-muted">

@@ -19,7 +19,7 @@ test("a lead resolves an uncertain ticket and it leaves the queue", async ({ pag
   await expect(row).toBeVisible();
   await row.getByRole("button", { name: "Normal", exact: true }).click();
 
-  await expect(page.getByRole("status")).toHaveText("Saved.");
+  await expect(page.getByRole("status")).toHaveText("Saved");
   await expect(row).toHaveCount(0);
 
   const after = (await (await context.request.get("/api/v1/corrections/uncertain?limit=200")).json()) as Page;

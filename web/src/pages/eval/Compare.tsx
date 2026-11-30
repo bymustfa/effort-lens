@@ -18,9 +18,9 @@ export function Compare({ ids, onClose }: { ids: number[]; onClose: () => void }
   });
 
   return (
-    <section className="card mt-6 p-4" aria-label={t("compare.title")}>
+    <section className="card mt-6 p-5" aria-label={t("compare.title")}>
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-semibold">{t("compare.title")}</h2>
+        <h2 className="text-base font-medium">{t("compare.title")}</h2>
         <button type="button" className="btn" onClick={onClose}>
           {t("compare.close")}
         </button>

@@ -17,8 +17,8 @@ import { DecisionActions } from "./DecisionActions";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="card p-4">
-      <h2 className="mb-3 text-base font-semibold">{title}</h2>
+    <section className="card p-5">
+      <h2 className="mb-3 text-base font-medium">{title}</h2>
       {children}
     </section>
   );
@@ -26,7 +26,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 function Fact({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="flex justify-between gap-4 border-b border-border py-1.5 text-sm last:border-0">
+    <div className="flex justify-between gap-4 border-b border-border py-2 text-sm last:border-0">
       <dt className="text-muted">{label}</dt>
       <dd className="text-right">{value}</dd>
     </div>
@@ -208,15 +208,15 @@ export default function DecisionDetail() {
         actions={
           <span className="inline-flex items-center gap-2">
             <ScoreBadge score={d.ces} threshold={detail.threshold} />
-            {d.uncertain ? <span className="badge bg-warning/15 text-warning">{t("badge.uncertain")}</span> : null}
+            {d.uncertain ? <span className="badge bg-warning/10 text-warning">{t("badge.uncertain")}</span> : null}
           </span>
         }
       />
       <p className="mb-4 text-sm text-muted">
         {t("detail.mode", { mode: d.mode })} · {t("detail.scoredAt", { when: formatDateTime(d.created_at) })}
       </p>
-      {d.status !== "scored" ? <p className="card mb-4 p-4 text-sm">{t("detail.unscored")}</p> : null}
-      {detail.error ? <p className="card mb-4 p-4 text-sm text-danger">{t("detail.error", { message: detail.error })}</p> : null}
+      {d.status !== "scored" ? <p className="card mb-4 p-5 text-sm">{t("detail.unscored")}</p> : null}
+      {detail.error ? <p className="card mb-4 p-5 text-sm text-danger">{t("detail.error", { message: detail.error })}</p> : null}
 
       <div className="grid gap-4 lg:grid-cols-2">
         {detail.breakdown.length > 0 ? (

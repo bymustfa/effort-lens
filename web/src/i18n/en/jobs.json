@@ -29,6 +29,6 @@
   "cancel": "Cancel",
   "cancelTitle": "Cancel this job?",
   "cancelBody": "Job {{id}} (ticket {{ticket}}) will not run. This cannot be undone.",
-  "empty": "No jobs match.",
+  "empty": "No jobs match",
   "more": "Load more"
 }

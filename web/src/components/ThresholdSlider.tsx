@@ -24,8 +24,8 @@ export function ThresholdSlider({ distribution }: { distribution: Schemas["Score
   ).length;
 
   return (
-    <section className="card p-4">
-      <h2 className="text-base font-semibold">{t("slider.title")}</h2>
+    <section className="card p-5">
+      <h2 className="text-base font-medium">{t("slider.title")}</h2>
       <label className="mt-3 block text-sm">
         {t("slider.label")}: <span className="tabular-nums font-medium">{formatNumber(value)}</span>
         <input
@@ -38,7 +38,7 @@ export function ThresholdSlider({ distribution }: { distribution: Schemas["Score
           onChange={(event) => setValue(Number(event.target.value))}
         />
       </label>
-      <p className="mt-3 text-lg font-semibold" aria-live="polite">
+      <p className="mt-3 text-lg font-medium" aria-live="polite">
         {t("slider.wouldAlert", { count })}
       </p>
       <p className="text-sm text-muted">

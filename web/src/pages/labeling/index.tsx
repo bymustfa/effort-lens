@@ -57,7 +57,7 @@ function Progress() {
       <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
         <div>
           <dt className="text-xs text-muted">{t("progress.labelerAgreement")}</dt>
-          <dd className="text-lg font-semibold tabular-nums">
+          <dd className="text-lg font-medium tabular-nums">
             {a.labeler_agreement === null ? t("progress.none") : formatPercent(a.labeler_agreement)}
           </dd>
           <dd className="text-xs text-muted">
@@ -66,7 +66,7 @@ function Progress() {
         </div>
         <div>
           <dt className="text-xs text-muted">{t("progress.modelAgreement")}</dt>
-          <dd className="text-lg font-semibold tabular-nums">
+          <dd className="text-lg font-medium tabular-nums">
             {a.model_agreement === null ? t("progress.none") : formatPercent(a.model_agreement)}
           </dd>
           <dd className="text-xs text-muted">
@@ -81,12 +81,12 @@ function Progress() {
 function TicketPane({ ticket, remaining }: { ticket: Schemas["MaskedTicket"]; remaining: number }) {
   const { t } = useTranslation("labeling");
   return (
-    <section aria-label={t("ticket.title")} className="card p-4">
+    <section aria-label={t("ticket.title")} className="card p-5">
       <header className="border-b border-border pb-3">
         <p className="text-xs text-muted">
           #{ticket.ticket_id} · {t("ticket.remaining", { count: remaining })}
         </p>
-        <h2 className="mt-1 text-lg font-semibold">{ticket.subject}</h2>
+        <h2 className="mt-1 text-lg font-medium">{ticket.subject}</h2>
         <p className="mt-1 text-xs text-muted">{t("ticket.masked")}</p>
       </header>
       <ol className="mt-3 max-h-[60vh] space-y-3 overflow-y-auto">
@@ -173,7 +173,7 @@ function LabelForm({
 
   return (
     <form
-      className="card p-4"
+      className="card p-5"
       onSubmit={(event) => {
         event.preventDefault();
         save();
@@ -200,7 +200,7 @@ function LabelForm({
                 }}
                 className="sr-only"
               />
-              <kbd className="rounded bg-surface-2 px-1 text-xs text-muted">{index + 1}</kbd>
+              <kbd>{index + 1}</kbd>
               {t(`form.${value}`)}
             </label>
           ))}
@@ -265,9 +265,9 @@ function LabelForm({
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-muted" aria-label={t("shortcuts.title")}>
-          <kbd className="rounded bg-surface-2 px-1">1</kbd>
-          <kbd className="ml-0.5 rounded bg-surface-2 px-1">2</kbd>
-          <kbd className="ml-0.5 rounded bg-surface-2 px-1">3</kbd> {t("shortcuts.effort")} ·{" "}
+          <kbd>1</kbd>
+          <kbd className="ml-1">2</kbd>
+          <kbd className="ml-1">3</kbd> {t("shortcuts.effort")} ·{" "}
           {t("shortcuts.skip")} · {t("shortcuts.save")}
         </p>
         <div className="flex gap-2">

@@ -3,7 +3,7 @@
   "count": "Kuyrukta",
   "avgWait": "Ortalama bekleme",
   "hours": "{{value}} sa",
-  "empty": "Bekleyen belirsiz ticket yok.",
+  "empty": "Bekleyen belirsiz ticket yok",
   "confidence": "Güven {{value}}",
   "score": "Puan",
   "waiting": "{{when}} beri bekliyor",
@@ -19,6 +19,6 @@
     "body": "{{ticket}} numaralı ticket yüksek efor düzeltmesi olarak kaydedilir ve bir uyarı işi kuyruğa eklenir. Uyarı yalnızca canlı modda gönderilir, bekleme kuralları yine geçerlidir.",
     "confirm": "Kaydet ve uyar"
   },
-  "saved": "Kaydedildi.",
+  "saved": "Kaydedildi",
   "alertQueued": "Kaydedildi. Uyarı kuyruğa eklendi."
 }

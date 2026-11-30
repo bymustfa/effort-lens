@@ -16,7 +16,7 @@ test.describe("correcting a score", () => {
     // The link a Slack alert carries: /decisions/<id>.
     await page.goto(`/decisions/${id}`);
     await expect(page.getByRole("heading", { name: `Decision #${id}` })).toBeVisible();
-    await expect(page.getByText("Nobody corrected this score.")).toBeVisible();
+    await expect(page.getByText("Nobody corrected this score")).toBeVisible();
 
     await page.getByLabel(/New score/).fill(String(NEW_SCORE));
     await page.getByLabel(/Note \(optional\)/).fill(NOTE);
@@ -25,7 +25,7 @@ test.describe("correcting a score", () => {
     await expect(dialog).toContainText(`new score ${NEW_SCORE}`);
     await dialog.getByRole("button", { name: "Save correction" }).click();
 
-    await expect(page.getByRole("status")).toHaveText("Correction saved.");
+    await expect(page.getByRole("status")).toHaveText("Correction saved");
     await expect(page.getByText(NOTE)).toBeVisible();
     await expect(page.getByText(/to 6\.5 by E2E lead \(E2E-lead\) \(web\)/)).toBeVisible();
 

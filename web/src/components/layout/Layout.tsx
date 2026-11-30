@@ -20,14 +20,14 @@ export function Layout() {
   const user = me.data?.user;
 
   return (
-    <div className="min-h-screen md:grid md:grid-cols-[14rem_1fr]">
+    <div className="min-h-screen md:grid md:grid-cols-[16rem_1fr]">
       <aside
         className={`border-r border-border bg-surface md:block ${open ? "block" : "hidden"}`}
         aria-label={t("nav.label")}
       >
-        <div className="px-4 py-4 text-lg font-semibold">EffortLens</div>
+        <div className="px-5 py-5 text-lg font-medium">EffortLens</div>
         <nav>
-          <ul className="space-y-0.5 px-2 pb-4">
+          <ul className="space-y-0.5 px-3 pb-4">
             {navFor(user?.role).map((page) => (
               <li key={page.path}>
                 <NavLink
@@ -35,7 +35,7 @@ export function Layout() {
                   end={page.path === "/"}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
-                    `block rounded-md px-3 py-1.5 text-sm ${isActive ? "bg-accent/10 font-medium text-accent" : "hover:bg-surface-2"}`
+                    `block rounded-lg px-3 py-2 text-sm transition-colors ${isActive ? "bg-surface-2 font-medium text-fg" : "text-muted hover:bg-surface-2 hover:text-fg"}`
                   }
                 >
                   {t(`nav.${page.key}`)}
@@ -46,7 +46,7 @@ export function Layout() {
         </nav>
       </aside>
       <div className="min-w-0">
-        <header className="flex items-center gap-3 border-b border-border bg-surface px-4 py-2">
+        <header className="flex items-center gap-3 border-b border-border bg-surface px-4 py-3">
           <button
             type="button"
             className="btn md:hidden"
@@ -68,7 +68,7 @@ export function Layout() {
             </button>
           </div>
         </header>
-        <main className="mx-auto max-w-7xl px-4 py-6">
+        <main className="mx-auto max-w-[90rem] px-6 py-8">
           <Outlet />
         </main>
       </div>

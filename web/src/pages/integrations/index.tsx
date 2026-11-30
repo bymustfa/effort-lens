@@ -20,13 +20,13 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 function Flag({ on, yes, no }: { on: boolean; yes: string; no: string }) {
-  return <span className={`badge ${on ? "bg-success/15 text-success" : "bg-danger/15 text-danger"}`}>{on ? yes : no}</span>;
+  return <span className={`badge ${on ? "bg-success/10 text-success" : "bg-danger/10 text-danger"}`}>{on ? yes : no}</span>;
 }
 
 function Card({ title, children, footer }: { title: string; children: ReactNode; footer?: ReactNode }) {
   return (
-    <section className="card p-4">
-      <h2 className="mb-2 text-base font-semibold">{title}</h2>
+    <section className="card p-5">
+      <h2 className="mb-2 text-base font-medium">{title}</h2>
       <dl>{children}</dl>
       {footer ? <div className="mt-3">{footer}</div> : null}
     </section>
@@ -126,7 +126,7 @@ export default function Page() {
             </Card>
           </div>
           <section className="card mt-4 p-4">
-            <h2 className="mb-1 text-base font-semibold">{t("secrets.title")}</h2>
+            <h2 className="mb-1 text-base font-medium">{t("secrets.title")}</h2>
             <p className="mb-2 text-sm text-muted">{t("secrets.help")}</p>
             <dl className="grid gap-x-6 sm:grid-cols-2">
               {Object.entries(status.data.secrets).map(([name, set]) => (

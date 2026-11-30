@@ -99,12 +99,12 @@ function Outcome({ result }: { result: Result }) {
   const labels = result.labels;
   return (
     <section aria-label={t("result.title")} className="grid gap-4 md:grid-cols-2">
-      <div className="card p-4">
-        <h2 className="mb-2 text-base font-semibold">{t("result.score")}</h2>
+      <div className="card p-5">
+        <h2 className="mb-2 text-base font-medium">{t("result.score")}</h2>
         <p className="flex items-center gap-3 text-sm">
           <ScoreBadge score={result.score} threshold={result.threshold} />
           <span className="text-muted">{t("result.threshold", { value: formatNumber(result.threshold) })}</span>
-          {result.uncertain ? <span className="badge bg-warning/15 text-warning">{t("result.uncertain")}</span> : null}
+          {result.uncertain ? <span className="badge bg-warning/10 text-warning">{t("result.uncertain")}</span> : null}
         </p>
         <p className="mt-2 text-sm">
           {result.would_escalate
@@ -115,10 +115,10 @@ function Outcome({ result }: { result: Result }) {
           <tbody>
             {Object.entries(result.breakdown).map(([key, points]) => (
               <tr key={key} className={`border-b border-border last:border-0 ${points === 0 ? "text-muted" : ""}`}>
-                <th scope="row" className="py-1.5 pr-3 text-left font-normal">
+                <th scope="row" className="py-2 pr-3 text-left font-normal">
                   {key}
                 </th>
-                <td className="py-1.5 text-right tabular-nums">
+                <td className="py-2 text-right tabular-nums">
                   {points > 0 ? "+" : ""}
                   {formatNumber(points)}
                 </td>
@@ -128,8 +128,8 @@ function Outcome({ result }: { result: Result }) {
         </table>
       </div>
       <div className="space-y-4">
-        <div className="card p-4">
-          <h2 className="mb-2 text-base font-semibold">{t("result.labels")}</h2>
+        <div className="card p-5">
+          <h2 className="mb-2 text-base font-medium">{t("result.labels")}</h2>
           <dl className="text-sm">
             <Item label={t("result.category")}>{labels.category}</Item>
             <Item label={t("result.impact")}>{labels.business_impact}</Item>
@@ -138,8 +138,8 @@ function Outcome({ result }: { result: Result }) {
             <Item label={t("result.reason")}>{labels.reason}</Item>
           </dl>
         </div>
-        <div className="card p-4">
-          <h2 className="mb-2 text-base font-semibold">{t("result.cost")}</h2>
+        <div className="card p-5">
+          <h2 className="mb-2 text-base font-medium">{t("result.cost")}</h2>
           <dl className="text-sm">
             <Item label={t("result.model")}>
               {result.model} ({result.prompt_version})

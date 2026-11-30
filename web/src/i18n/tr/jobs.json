@@ -29,6 +29,6 @@
   "cancel": "İptal et",
   "cancelTitle": "Bu iş iptal edilsin mi?",
   "cancelBody": "{{id}} numaralı iş (talep {{ticket}}) çalışmayacak. Bu geri alınamaz.",
-  "empty": "Eşleşen iş yok.",
+  "empty": "Eşleşen iş yok",
   "more": "Daha fazla yükle"
 }

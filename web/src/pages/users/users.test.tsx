@@ -33,7 +33,7 @@ it("lets an admin change another user's role but not their own", async () => {
   const [path, init] = patch.mock.calls[0] as [string, { body: unknown; params: unknown }];
   expect(path).toBe("/api/v1/users/{user_id}");
   expect(init.body).toEqual({ role: "lead" });
-  expect(await screen.findByText("Role updated.")).toBeInTheDocument();
+  expect(await screen.findByText("Role updated")).toBeInTheDocument();
 });
 
 it("disables roles above the signed-in user's own", async () => {

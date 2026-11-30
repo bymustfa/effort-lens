@@ -4,7 +4,7 @@
   "newRun": "Yeni çalıştırma",
   "runs": {
     "title": "Çalıştırmalar",
-    "empty": "Henüz değerlendirme çalıştırması yok.",
+    "empty": "Henüz değerlendirme çalıştırması yok",
     "more": "Daha fazla yükle",
     "select": "Karşılaştırma için {{id}} numaralı çalıştırmayı seç"
   },
@@ -35,7 +35,7 @@
   "compare": {
     "action": "Seçilenleri karşılaştır ({{count}})",
     "title": "Karşılaştırma",
-    "hint": "İki ile altı arasında biten çalıştırma seçin.",
+    "hint": "İki ile altı arasında biten çalıştırma seçin",
     "metrics": "Kesinlik, duyarlılık ve F1 (yüksek çaba)",
     "precision": "Kesinlik",
     "recall": "Duyarlılık",
@@ -48,7 +48,7 @@
     "latencyMs": "{{value}} ms",
     "scored": "Puanlanan",
     "disagreements": "Ortak {{shared}} ticket'tan {{count}} tanesinde çalıştırmalar ayrışıyor",
-    "noDisagreements": "Çalıştırmalar ortak her ticket'ta aynı sonuca varıyor.",
+    "noDisagreements": "Çalıştırmalar ortak her ticket'ta aynı sonuca varıyor",
     "ticket": "Ticket",
     "gold": "Altın",
     "right": "Doğru",
@@ -72,7 +72,7 @@
     "thresholds": "Eşikler",
     "thresholdCol": "CES'ten itibaren",
     "confusion": "Kategori karışıklığı",
-    "confusionHelp": "Satırlar altın kategori, sütunlar modelin söylediği.",
+    "confusionHelp": "Satırlar altın kategori, sütunlar modelin söylediği",
     "worst": "En kötü hatalar",
     "worstCols": {
       "ticket": "Ticket",
@@ -82,9 +82,9 @@
       "reason": "Gerekçe"
     },
     "missedHigh": "yükseği kaçırdı",
-    "noReport": "Bu çalıştırmanın henüz raporu yok.",
+    "noReport": "Bu çalıştırmanın henüz raporu yok",
     "failed": "Çalıştırma başarısız oldu: {{error}}",
-    "failedNoDetail": "Çalıştırma başarısız oldu.",
+    "failedNoDetail": "Çalıştırma başarısız oldu",
     "cost": "Maliyet",
     "latency": "Ortalama gecikme"
   },
@@ -100,13 +100,13 @@
     "estimate": "Maliyeti tahmin et",
     "estimating": "Tahmin ediliyor…",
     "start": "Çalıştırmayı başlat",
-    "estimateLine": "{{tickets}} ticket, {{runs}} çalıştırma: {{calls}} model çağrısı.",
-    "estimateCost": "Tahmini maliyet {{total}} (çağrı başına {{unit}}, son {{count}} çağrıdan).",
-    "estimateUnknown": "Maliyet tahmin edilemiyor: bu modelin yakın zamanda çağrısı yok.",
+    "estimateLine": "{{tickets}} ticket, {{runs}} çalıştırma: {{calls}} model çağrısı",
+    "estimateCost": "Tahmini maliyet {{total}} (çağrı başına {{unit}}, son {{count}} çağrıdan)",
+    "estimateUnknown": "Maliyet tahmin edilemiyor: bu modelin yakın zamanda çağrısı yok",
     "confirmTitle": "Bu çalıştırma başlatılsın mı?",
-    "confirmBody": "Model {{calls}} kez çağrılır ve gerçek para harcanır.",
-    "confirmCost": "Tahmini maliyet: {{total}}.",
-    "confirmUnknown": "Maliyet bilinmiyor.",
+    "confirmBody": "Model {{calls}} kez çağrılır ve gerçek para harcanır",
+    "confirmCost": "Tahmini maliyet: {{total}}",
+    "confirmUnknown": "Maliyet bilinmiyor",
     "confirm": "Harca ve başlat",
     "started": "{{id}} numaralı çalıştırma başladı. Aşağıdaki listede görünür."
   }

@@ -49,8 +49,8 @@ export function History({ version, mode }: { version: number; mode: string }) {
   };
 
   return (
-    <section className="card p-4" aria-labelledby="history-title">
-      <h2 id="history-title" className="text-base font-semibold">
+    <section className="card p-5" aria-labelledby="history-title">
+      <h2 id="history-title" className="text-base font-medium">
         {t("history.title")}
       </h2>
       {history.isPending ? <Loading /> : null}

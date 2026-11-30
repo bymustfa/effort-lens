@@ -4,7 +4,7 @@
   "newRun": "New run",
   "runs": {
     "title": "Runs",
-    "empty": "No evaluation runs yet.",
+    "empty": "No evaluation runs yet",
     "more": "Load more",
     "select": "Select run {{id}} for comparison"
   },
@@ -35,7 +35,7 @@
   "compare": {
     "action": "Compare selected ({{count}})",
     "title": "Comparison",
-    "hint": "Select two to six finished runs.",
+    "hint": "Select two to six finished runs",
     "metrics": "Precision, recall and F1 (high effort)",
     "precision": "Precision",
     "recall": "Recall",
@@ -48,7 +48,7 @@
     "latencyMs": "{{value}} ms",
     "scored": "Scored",
     "disagreements": "{{count}} of {{shared}} shared tickets where the runs disagree",
-    "noDisagreements": "The runs agree on every shared ticket.",
+    "noDisagreements": "The runs agree on every shared ticket",
     "ticket": "Ticket",
     "gold": "Gold",
     "right": "Right",
@@ -72,7 +72,7 @@
     "thresholds": "Thresholds",
     "thresholdCol": "From CES",
     "confusion": "Category confusion",
-    "confusionHelp": "Rows are the gold category, columns what the model said.",
+    "confusionHelp": "Rows are the gold category, columns what the model said",
     "worst": "Worst errors",
     "worstCols": {
       "ticket": "Ticket",
@@ -82,9 +82,9 @@
       "reason": "Reason"
     },
     "missedHigh": "missed high",
-    "noReport": "This run has no report yet.",
+    "noReport": "This run has no report yet",
     "failed": "The run failed: {{error}}",
-    "failedNoDetail": "The run failed.",
+    "failedNoDetail": "The run failed",
     "cost": "Cost",
     "latency": "Mean latency"
   },
@@ -100,13 +100,13 @@
     "estimate": "Estimate cost",
     "estimating": "Estimating…",
     "start": "Start run",
-    "estimateLine": "{{tickets}} tickets, {{runs}} run(s): {{calls}} model calls.",
-    "estimateCost": "Estimated cost {{total}} ({{unit}} per call, from {{count}} recent calls).",
-    "estimateUnknown": "The cost cannot be estimated: this model has no recent calls.",
+    "estimateLine": "{{tickets}} tickets, {{runs}} run(s): {{calls}} model calls",
+    "estimateCost": "Estimated cost {{total}} ({{unit}} per call, from {{count}} recent calls)",
+    "estimateUnknown": "The cost cannot be estimated: this model has no recent calls",
     "confirmTitle": "Start this run?",
-    "confirmBody": "This calls the model {{calls}} times and spends real money.",
-    "confirmCost": "Estimated cost: {{total}}.",
-    "confirmUnknown": "The cost is unknown.",
+    "confirmBody": "This calls the model {{calls}} times and spends real money",
+    "confirmCost": "Estimated cost: {{total}}",
+    "confirmUnknown": "The cost is unknown",
     "confirm": "Spend and start",
     "started": "Run {{id}} started. It appears in the list below."
   }

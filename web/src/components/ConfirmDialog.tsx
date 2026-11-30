@@ -63,7 +63,7 @@ export function ConfirmDialog({
           if (ready) onConfirm();
         }}
       >
-        <h2 id="confirm-title" className="text-lg font-semibold">
+        <h2 id="confirm-title" className="text-lg font-medium">
           {title}
         </h2>
         <div className="mt-2 text-sm text-muted">{children}</div>

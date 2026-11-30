@@ -3,7 +3,7 @@
   "count": "In queue",
   "avgWait": "Average wait",
   "hours": "{{value}} h",
-  "empty": "No uncertain tickets are waiting.",
+  "empty": "No uncertain tickets are waiting",
   "confidence": "Confidence {{value}}",
   "score": "Score",
   "waiting": "Waiting {{when}}",
@@ -19,6 +19,6 @@
     "body": "Ticket {{ticket}} is saved as a high-effort correction and an alert job is queued. Alerts are sent only in live mode, and the cooldown rules still apply.",
     "confirm": "Save and alert"
   },
-  "saved": "Saved.",
+  "saved": "Saved",
   "alertQueued": "Saved. The alert is queued."
 }

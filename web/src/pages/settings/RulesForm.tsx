@@ -49,8 +49,8 @@ export function RulesForm({ draft, onChange }: { draft: Draft; onChange: (draft:
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="card p-4" aria-labelledby="weights-title">
-        <h2 id="weights-title" className="text-base font-semibold">
+      <section className="card p-5" aria-labelledby="weights-title">
+        <h2 id="weights-title" className="text-base font-medium">
           {t("weights.title")}
         </h2>
         <p className="mt-1 text-sm text-muted">{t("weights.help")}</p>
@@ -63,7 +63,7 @@ export function RulesForm({ draft, onChange }: { draft: Draft; onChange: (draft:
             </Field>
           ))}
         </div>
-        <h3 className="mt-5 text-sm font-semibold">{t("weights.impact")}</h3>
+        <h3 className="mt-5 text-sm font-medium">{t("weights.impact")}</h3>
         <div className="mt-2 grid gap-4 sm:grid-cols-3">
           {IMPACTS.map((impact) => (
             <Field key={impact} label={t(`impact.${impact}`)}>
@@ -79,8 +79,8 @@ export function RulesForm({ draft, onChange }: { draft: Draft; onChange: (draft:
         </div>
       </section>
 
-      <section className="card p-4" aria-labelledby="escalation-title">
-        <h2 id="escalation-title" className="text-base font-semibold">
+      <section className="card p-5" aria-labelledby="escalation-title">
+        <h2 id="escalation-title" className="text-base font-medium">
           {t("escalation.title")}
         </h2>
         <p className="mt-1 text-sm text-muted">{t("escalation.help")}</p>
@@ -115,7 +115,7 @@ export function RulesForm({ draft, onChange }: { draft: Draft; onChange: (draft:
           </Field>
         </div>
 
-        <h3 className="mt-5 text-sm font-semibold">{t("routes.title")}</h3>
+        <h3 className="mt-5 text-sm font-medium">{t("routes.title")}</h3>
         <p className="text-xs text-muted">{t("routes.help")}</p>
         <datalist id="settings-categories">
           {CATEGORIES.map((category) => (
@@ -165,7 +165,7 @@ export function RulesForm({ draft, onChange }: { draft: Draft; onChange: (draft:
           {t("routes.add")}
         </button>
 
-        <h3 className="mt-5 text-sm font-semibold">{t("always.title")}</h3>
+        <h3 className="mt-5 text-sm font-medium">{t("always.title")}</h3>
         <p className="text-xs text-muted">{t("always.help")}</p>
         <ul className="mt-2 flex flex-col gap-2">
           {always.map((rule, index) => (

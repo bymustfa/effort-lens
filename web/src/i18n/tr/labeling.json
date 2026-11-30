@@ -22,7 +22,7 @@
   },
   "ticket": {
     "title": "Ticket",
-    "masked": "Kişisel veriler maskelenmiştir.",
+    "masked": "Kişisel veriler maskelenmiştir",
     "remaining": "Etiketlenecek {{count}} ticket kaldı",
     "customer": "Müşteri",
     "agent": "Temsilci",
@@ -40,8 +40,8 @@
     "unset": "Belirtilmedi",
     "save": "Kaydet ve sonraki",
     "skip": "Atla",
-    "saved": "Kaydedildi.",
-    "noEffort": "Önce bir çaba seviyesi seçin."
+    "saved": "Kaydedildi",
+    "noEffort": "Önce bir çaba seviyesi seçin"
   },
   "categories": {
     "billing": "Faturalama",
@@ -61,8 +61,8 @@
     "skip": "S atla",
     "save": "Enter kaydet"
   },
-  "done": "Bu seçim için etiketlenecek ticket kalmadı.",
-  "doneSkipped": "Kalanları atladınız.",
+  "done": "Bu seçim için etiketlenecek ticket kalmadı",
+  "doneSkipped": "Kalanları atladınız",
   "showSkipped": "Atlanan ticket'ları yeniden göster",
-  "noSource": "Ticket kaynağı yapılandırılmadığı için ticket'lar gösterilemiyor."
+  "noSource": "Ticket kaynağı yapılandırılmadığı için ticket'lar gösterilemiyor"
 }

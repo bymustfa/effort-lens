@@ -72,7 +72,7 @@ export default function Page() {
       {creating && isAdmin ? <NewRun /> : null}
 
       <section className="card mt-6 overflow-x-auto p-4" aria-label={t("runs.title")}>
-        <h2 className="text-base font-semibold">{t("runs.title")}</h2>
+        <h2 className="text-base font-medium">{t("runs.title")}</h2>
         <p className="text-xs text-muted">{t("compare.hint")}</p>
         {runs.isPending ? <Loading /> : null}
         {runs.isError ? <ErrorState error={runs.error} onRetry={() => void runs.refetch()} /> : null}

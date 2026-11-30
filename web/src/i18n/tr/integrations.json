@@ -3,8 +3,8 @@
   "subtitle": "Talep kaynağı, Slack ve modelin durumu. Gizli değerler yalnızca tanımlı olup olmadığını gösterir.",
   "checkNow": "Şimdi kontrol et",
   "checking": "Kontrol ediliyor…",
-  "checkOk": "Bağlantı çalışıyor.",
-  "checkFailed": "Kontrol başarısız oldu.",
+  "checkOk": "Bağlantı çalışıyor",
+  "checkFailed": "Kontrol başarısız oldu",
   "yes": "Evet",
   "no": "Hayır",
   "ok": "Çalışıyor",
@@ -42,7 +42,7 @@
   },
   "secrets": {
     "title": "Gizli değerler",
-    "help": "Değerler hiçbir zaman gösterilmez.",
+    "help": "Değerler hiçbir zaman gösterilmez",
     "set": "Tanımlı",
     "missing": "Eksik"
   }

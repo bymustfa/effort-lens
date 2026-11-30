@@ -28,9 +28,9 @@ import { formatNumber, formatPercent, formatRelative, formatUsd } from "@/lib/fo
 const WINDOWS = [7, 14, 30, 90] as const;
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="card p-4">
+    <div className="card p-5">
       <dt className="text-xs uppercase text-muted">{label}</dt>
-      <dd className="mt-1 text-2xl font-semibold tabular-nums">{value}</dd>
+      <dd className="mt-1 text-2xl font-medium tabular-nums">{value}</dd>
       {hint ? <p className="mt-1 text-xs text-muted">{hint}</p> : null}
     </div>
   );
@@ -44,7 +44,7 @@ function Matrix({ rows }: { rows: Schemas["CategoryImpactCount"][] }) {
     rows.find((row) => row.category === category && row.business_impact === impact)?.count ?? 0;
   return (
     <section className="card overflow-x-auto p-4">
-      <h2 className="text-base font-semibold">{t("matrix.title")}</h2>
+      <h2 className="text-base font-medium">{t("matrix.title")}</h2>
       <table className="mt-3 w-full text-sm">
         <thead className="text-xs uppercase text-muted">
           <tr>
@@ -59,11 +59,11 @@ function Matrix({ rows }: { rows: Schemas["CategoryImpactCount"][] }) {
         <tbody>
           {categories.map((category) => (
             <tr key={category} className="border-t border-border">
-              <th scope="row" className="py-1.5 pr-3 text-left font-normal">
+              <th scope="row" className="py-2 pr-3 text-left font-normal">
                 {t(`category.${category}`)}
               </th>
               {impacts.map((impact) => (
-                <td key={impact} className="py-1.5 text-right tabular-nums">
+                <td key={impact} className="py-2 text-right tabular-nums">
                   {count(category, impact)}
                 </td>
               ))}
@@ -74,6 +74,8 @@ function Matrix({ rows }: { rows: Schemas["CategoryImpactCount"][] }) {
     </section>
   );
 }
+
+const AXIS = { fontSize: 12, fill: "var(--color-muted)", fontFamily: "var(--font-mono)" };
 
 export default function Page() {
   const { t } = useTranslation("overview");
@@ -157,21 +159,22 @@ export default function Page() {
         />
       </dl>
 
-      <section className="card mt-6 p-4">
-        <h2 className="text-base font-semibold">{t("trend.title")}</h2>
+      <section className="card mt-6 p-5">
+        <h2 className="text-base font-medium">{t("trend.title")}</h2>
         <div className="mt-3 h-64" role="img" aria-label={t("trend.title")}>
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={data.trend}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
-              <XAxis dataKey="day" tick={{ fontSize: 12 }} />
-              <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
+              <CartesianGrid vertical={false} stroke="var(--color-border)" />
+              <XAxis dataKey="day" tick={AXIS} axisLine={false} tickLine={false} />
+              <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} />
               <Tooltip />
-              <Bar dataKey="scored" name={t("trend.scored")} fill="var(--color-accent)" opacity={0.5} />
+              <Bar dataKey="scored" name={t("trend.scored")} fill="var(--color-border)" radius={[4, 4, 0, 0]} />
               <Line
                 dataKey="high_effort"
                 name={t("trend.highEffort")}
-                stroke="var(--color-danger)"
+                stroke="var(--color-accent)"
                 strokeWidth={2}
+                type="monotone"
                 dot={false}
               />
             </ComposedChart>
@@ -180,8 +183,8 @@ export default function Page() {
       </section>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <section className="card p-4">
-          <h2 className="text-base font-semibold">{t("distribution.title")}</h2>
+        <section className="card p-5">
+          <h2 className="text-base font-medium">{t("distribution.title")}</h2>
           {distribution.isError ? (
             <ErrorState error={distribution.error} />
           ) : !distribution.data || distribution.data.ces.length === 0 ? (
@@ -190,22 +193,21 @@ export default function Page() {
             <div className="mt-3 h-56" role="img" aria-label={t("distribution.title")}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={bins}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" />
-                  <XAxis dataKey="from" tick={{ fontSize: 12 }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
+                  <CartesianGrid vertical={false} stroke="var(--color-border)" />
+                  <XAxis dataKey="from" tick={AXIS} axisLine={false} tickLine={false} />
+                  <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} />
                   <Tooltip />
                   <Bar dataKey="count" name={t("distribution.tickets")}>
                     {bins.map((bin) => (
                       <Cell
                         key={bin.from}
-                        fill={bin.from + BIN > distribution.data.threshold ? "var(--color-danger)" : "var(--color-accent)"}
+                        fill={bin.from + BIN > distribution.data.threshold ? "var(--color-accent)" : "var(--color-border)"}
                       />
                     ))}
                   </Bar>
                   <ReferenceLine
                     x={Math.floor((distribution.data.threshold - SCORE_MIN) / BIN) * BIN + SCORE_MIN}
                     stroke="var(--color-muted)"
-                    strokeDasharray="4 4"
                     label={{ value: t("distribution.threshold", { threshold: formatNumber(distribution.data.threshold) }), fontSize: 11 }}
                   />
                 </BarChart>
@@ -218,8 +220,8 @@ export default function Page() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Matrix rows={data.category_by_impact} />
-        <section className="card p-4">
-          <h2 className="text-base font-semibold">{t("top.title")}</h2>
+        <section className="card p-5">
+          <h2 className="text-base font-medium">{t("top.title")}</h2>
           <p className="text-sm text-muted">{t("top.subtitle")}</p>
           {data.top_open.length === 0 ? (
             <Empty>{t("top.empty")}</Empty>
@@ -240,7 +242,7 @@ export default function Page() {
                     className="cursor-pointer border-t border-border hover:bg-surface-2"
                     onClick={() => void navigate(`/decisions/${row.id}`)}
                   >
-                    <td className="py-1.5 pr-3">
+                    <td className="py-2 pr-3">
                       <Link
                         to={`/decisions/${row.id}`}
                         className="text-accent hover:underline"
@@ -249,11 +251,11 @@ export default function Page() {
                         {row.ticket_id}
                       </Link>
                     </td>
-                    <td className="py-1.5 pr-3">
+                    <td className="py-2 pr-3">
                       <ScoreBadge score={row.ces} threshold={data.threshold} />
                     </td>
-                    <td className="py-1.5 pr-3">{row.category ? t(`category.${row.category}`) : "–"}</td>
-                    <td className="py-1.5 text-right text-muted">{formatRelative(row.created_at)}</td>
+                    <td className="py-2 pr-3">{row.category ? t(`category.${row.category}`) : "–"}</td>
+                    <td className="py-2 text-right text-muted">{formatRelative(row.created_at)}</td>
                   </tr>
                 ))}
               </tbody>

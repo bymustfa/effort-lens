@@ -22,7 +22,7 @@
   },
   "ticket": {
     "title": "Ticket",
-    "masked": "Personal data is masked.",
+    "masked": "Personal data is masked",
     "remaining": "{{count}} left to label",
     "customer": "Customer",
     "agent": "Agent",
@@ -40,8 +40,8 @@
     "unset": "Not set",
     "save": "Save and next",
     "skip": "Skip",
-    "saved": "Saved.",
-    "noEffort": "Pick an effort first."
+    "saved": "Saved",
+    "noEffort": "Pick an effort first"
   },
   "categories": {
     "billing": "Billing",
@@ -61,8 +61,8 @@
     "skip": "S skip",
     "save": "Enter save"
   },
-  "done": "Nothing left to label for this selection.",
-  "doneSkipped": "You have skipped the rest.",
+  "done": "Nothing left to label for this selection",
+  "doneSkipped": "You have skipped the rest",
   "showSkipped": "Show skipped tickets again",
-  "noSource": "No ticket source is configured, so tickets cannot be shown."
+  "noSource": "No ticket source is configured, so tickets cannot be shown"
 }

@@ -8,7 +8,7 @@
   },
   "never": "Hiç",
   "you": "siz",
-  "empty": "Henüz kullanıcı yok.",
-  "saved": "Rol güncellendi.",
+  "empty": "Henüz kullanıcı yok",
+  "saved": "Rol güncellendi",
   "roleFor": "{{name}} için rol"
 }

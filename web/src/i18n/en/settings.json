@@ -4,7 +4,7 @@
   "remove": "Remove",
   "reset": "Discard changes",
   "reload": "Reload",
-  "saved": "Settings saved.",
+  "saved": "Settings saved",
   "conflict": "Someone else saved settings since you opened this page. Reload to see their version, then make your change again.",
   "impact": {
     "none": "No impact",
@@ -19,9 +19,9 @@
     "title": "Switch to live mode?",
     "body": "In live mode scores are written to tickets and alerts are sent to Slack. Here is what the last 7 days of shadow decisions would have sent under the current rules.",
     "loading": "Counting alerts…",
-    "previewFailed": "The preview could not be loaded.",
-    "summary": "{{alerts}} of {{decisions}} shadow decisions from the last {{days}} days would alert.",
-    "noShadow": "There are no shadow decisions in this period, so there is nothing to compare.",
+    "previewFailed": "The preview could not be loaded",
+    "summary": "{{alerts}} of {{decisions}} shadow decisions from the last {{days}} days would alert",
+    "noShadow": "There are no shadow decisions in this period, so there is nothing to compare",
     "confirm": "Go live"
   },
   "weights": {
@@ -31,86 +31,86 @@
     "fields": {
       "customer_messages_min": {
         "label": "Customer messages: minimum",
-        "help": "Customer messages needed before the points below apply."
+        "help": "Customer messages needed before the points below apply"
       },
       "customer_messages": {
         "label": "Customer messages: points",
-        "help": "Added when the minimum is reached."
+        "help": "Added when the minimum is reached"
       },
       "transfer_each": {
         "label": "Transfer: points each",
-        "help": "Added for every transfer between teams."
+        "help": "Added for every transfer between teams"
       },
       "transfer_max": {
         "label": "Transfers: cap",
-        "help": "The most points transfers can add."
+        "help": "The most points transfers can add"
       },
       "repeat_topic_30d": {
         "label": "Repeat topic (30 days)",
-        "help": "Same customer, same topic within 30 days."
+        "help": "Same customer, same topic within 30 days"
       },
       "reopen": {
         "label": "Reopened",
-        "help": "The ticket was solved and opened again."
+        "help": "The ticket was solved and opened again"
       },
       "channel_switch": {
         "label": "Channel switch",
-        "help": "The customer moved to another channel."
+        "help": "The customer moved to another channel"
       },
       "wait_hours_min": {
         "label": "Wait: hours",
-        "help": "A customer message waited longer than this."
+        "help": "A customer message waited longer than this"
       },
       "wait": {
         "label": "Wait: points",
-        "help": "Added when the wait is longer than the hours above."
+        "help": "Added when the wait is longer than the hours above"
       },
       "frustration_each": {
         "label": "Frustration: points per level",
-        "help": "Multiplied by the model's frustration level (0 to 3)."
+        "help": "Multiplied by the model's frustration level (0 to 3)"
       },
       "repeating_info": {
         "label": "Repeating information",
-        "help": "The customer had to repeat what they already said."
+        "help": "The customer had to repeat what they already said"
       }
     }
   },
   "escalation": {
     "title": "Escalation",
-    "help": "When a scored ticket alerts a support lead, and where.",
+    "help": "When a scored ticket alerts a support lead, and where",
     "fields": {
       "threshold": {
         "label": "Alert threshold",
-        "help": "Scores at or above this alert."
+        "help": "Scores at or above this alert"
       },
       "cooldown_hours": {
         "label": "Cooldown (hours)",
-        "help": "No second alert for the same ticket within this time."
+        "help": "No second alert for the same ticket within this time"
       },
       "rescore_delta": {
         "label": "Re-alert rise",
-        "help": "Inside the cooldown, alert again if the score rose by this much."
+        "help": "Inside the cooldown, alert again if the score rose by this much"
       },
       "min_confidence": {
         "label": "Minimum confidence",
-        "help": "Below this the ticket is marked uncertain and never alerts."
+        "help": "Below this the ticket is marked uncertain and never alerts"
       },
       "default_channel": {
         "label": "Default channel",
-        "help": "Used when no route matches the category."
+        "help": "Used when no route matches the category"
       }
     }
   },
   "routes": {
     "title": "Routes",
-    "help": "Send alerts for a category to its own channel.",
+    "help": "Send alerts for a category to its own channel",
     "category": "Category",
     "channel": "Channel",
     "add": "Add route"
   },
   "always": {
     "title": "Always notify",
-    "help": "Alert for every ticket with this business impact, whatever its score.",
+    "help": "Alert for every ticket with this business impact, whatever its score",
     "impact": "Business impact",
     "add": "Add rule"
   },
@@ -118,15 +118,15 @@
     "title": "Simulation",
     "run": "Simulate",
     "running": "Simulating…",
-    "hint": "Simulate first to see what these changes would do.",
+    "hint": "Simulate first to see what these changes would do",
     "windowLabel": "Replay window",
     "windowOption": "Last {{days}} days",
-    "summaryLine": "Replayed {{count}} scored decisions from the last {{days}} days under the new rules.",
-    "alerts": "Alerts: {{before}} now, {{after}} with the new rules.",
-    "skipped": "Skipped {{unscored}} unscored and {{noResult}} without a stored result.",
-    "truncated": "Too many decisions in this window; the oldest were left out.",
-    "none": "These changes would not alter any score or alert.",
-    "more": "Showing {{shown}} of {{total}} changed decisions.",
+    "summaryLine": "Replayed {{count}} scored decisions from the last {{days}} days under the new rules",
+    "alerts": "Alerts: {{before}} now, {{after}} with the new rules",
+    "skipped": "Skipped {{unscored}} unscored and {{noResult}} without a stored result",
+    "truncated": "Too many decisions in this window; the oldest were left out",
+    "none": "These changes would not alter any score or alert",
+    "more": "Showing {{shown}} of {{total}} changed decisions",
     "noAlert": "no alert",
     "stats": {
       "scoreChanged": "Scores changed",
@@ -143,11 +143,11 @@
   },
   "history": {
     "title": "History",
-    "empty": "No changes saved yet.",
+    "empty": "No changes saved yet",
     "undo": "Undo",
     "undoTitle": "Undo this change?",
     "undoBody": "Settings go back to how they were before this change. This is saved as a new version.",
-    "undoLive": "This switches the mode back to live.",
+    "undoLive": "This switches the mode back to live",
     "actions": {
       "update": "Settings changed",
       "mode": "Mode changed",
@@ -161,7 +161,7 @@
   },
   "readonly": {
     "title": "Fixed settings",
-    "help": "These come from config.yaml and need a restart to change.",
+    "help": "These come from config.yaml and need a restart to change",
     "llm": "Language model",
     "source": "Ticket source",
     "notifier": "Notifier",

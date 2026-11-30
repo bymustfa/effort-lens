@@ -74,7 +74,7 @@ export default function Page() {
           <span className="inline-flex items-center gap-1">
             <ScoreBadge score={row.original.ces} threshold={threshold} />
             {row.original.uncertain ? (
-              <span className="badge bg-warning/15 text-warning">{t("badge.uncertain")}</span>
+              <span className="badge bg-warning/10 text-warning">{t("badge.uncertain")}</span>
             ) : null}
           </span>
         ),

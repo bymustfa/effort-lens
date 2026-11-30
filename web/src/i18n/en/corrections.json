@@ -1,6 +1,6 @@
 {
-  "subtitle": "Every human correction, from Slack and from this site, and the audit log.",
-  "leadOnly": "Corrections need the lead role or higher.",
+  "subtitle": "Every human correction, from Slack and from this site, and the audit log",
+  "leadOnly": "Corrections need the lead role or higher",
   "summary": {
     "total": "Corrections",
     "raised": "Raised",
@@ -24,7 +24,7 @@
     "origin": "Origin",
     "note": "Note"
   },
-  "empty": "No corrections yet.",
+  "empty": "No corrections yet",
   "more": "Load more",
   "audit": {
     "title": "Audit log",
@@ -37,7 +37,7 @@
       "target": "Target",
       "change": "Before → after"
     },
-    "empty": "No audit entries."
+    "empty": "No audit entries"
   },
   "form": {
     "title": "Correct this score",
@@ -51,10 +51,10 @@
     "rescore": "Rescore",
     "confirmTitle": "Save this correction?",
     "confirmBody": "The new score {{score}} is written back to ticket {{ticket}}. This cannot be undone from here.",
-    "saved": "Correction saved.",
-    "confirmed": "Marked as right.",
-    "rescoreQueued": "Rescore queued.",
-    "rescoreFailed": "Could not queue the rescore."
+    "saved": "Correction saved",
+    "confirmed": "Marked as right",
+    "rescoreQueued": "Rescore queued",
+    "rescoreFailed": "Could not queue the rescore"
   },
   "category": {
     "billing": "Billing",

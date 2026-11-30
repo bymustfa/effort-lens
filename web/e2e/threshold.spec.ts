@@ -42,13 +42,13 @@ test.describe("escalation threshold", () => {
     await expect(newly).not.toHaveText("0");
 
     await page.getByRole("button", { name: "Save", exact: true }).click();
-    await expect(page.getByText("Settings saved.")).toBeVisible();
+    await expect(page.getByText("Settings saved")).toBeVisible();
     expect((await escalation(context.request)).threshold).toBe(threshold);
 
     // Rescore from the decision page, then let one worker pass pick the job up.
     await page.goto(`/decisions/${first.id}`);
     await page.getByRole("button", { name: "Rescore" }).click();
-    await expect(page.getByRole("status")).toHaveText("Rescore queued.");
+    await expect(page.getByRole("status")).toHaveText("Rescore queued");
     expect(runWorkerPass()).toContain("processed 1 job");
 
     const all = await listDecisions(context.request, { ticket_id: ticket, all: true });

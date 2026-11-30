@@ -69,7 +69,7 @@ export function RequireRole({ min, children }: { min: Role; children: ReactNode 
   if (!hasRole(me.data?.user.role, min)) {
     return (
       <div role="alert" className="card p-6">
-        <h1 className="text-lg font-semibold">{t("forbidden.title")}</h1>
+        <h1 className="text-lg font-medium">{t("forbidden.title")}</h1>
         <p className="mt-1 text-muted">{t("forbidden.body", { role: t(`roles.${min}`) })}</p>
       </div>
     );

@@ -7,9 +7,9 @@ export function ScoreBadge({ score, threshold }: { score: number | null | undefi
   }
   const tone =
     score >= threshold
-      ? "bg-danger/15 text-danger"
+      ? "bg-danger/10 text-danger"
       : score >= threshold - 1
-        ? "bg-warning/15 text-warning"
-        : "bg-success/15 text-success";
-  return <span className={`badge tabular-nums ${tone}`}>{formatNumber(score)}</span>;
+        ? "bg-warning/10 text-warning"
+        : "bg-success/10 text-success";
+  return <span className={`badge badge-dot ${tone}`}>{formatNumber(score)}</span>;
 }

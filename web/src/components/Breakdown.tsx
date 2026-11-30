@@ -25,11 +25,11 @@ export function Breakdown({
             data-testid="breakdown-row"
             className={`border-b border-border last:border-0 ${item.points === 0 ? "text-muted" : ""}`}
           >
-            <th scope="row" className="py-1.5 pr-3 text-left font-normal">
+            <th scope="row" className="py-2 pr-3 text-left font-normal">
               {item.label}
               {item.points === 0 ? <span className="sr-only"> ({t("breakdown.zero")})</span> : null}
             </th>
-            <td className="py-1.5 text-right tabular-nums">
+            <td className="py-2 text-right tabular-nums">
               {item.points > 0 ? "+" : ""}
               {formatNumber(item.points)}
             </td>
@@ -45,7 +45,7 @@ export function Breakdown({
             <td className="pt-2 text-right tabular-nums">{formatNumber(uncapped)}</td>
           </tr>
         ) : null}
-        <tr className="font-semibold">
+        <tr className="font-medium">
           <th scope="row" className="pt-2 pr-3 text-left">
             {t("breakdown.final")}
             {capped ? <span className="ml-2 text-xs font-normal text-muted">{t("breakdown.capped")}</span> : null}

@@ -37,7 +37,7 @@ function Summary() {
         {tiles.map(([label, value]) => (
           <div key={label} className="card p-3">
             <dt className="text-xs text-muted">{label}</dt>
-            <dd className="text-xl font-semibold tabular-nums">{value}</dd>
+            <dd className="text-xl font-medium tabular-nums">{value}</dd>
           </div>
         ))}
       </dl>
@@ -201,7 +201,7 @@ function AuditTable() {
 
   return (
     <section className="mt-10">
-      <h2 className="text-lg font-semibold">{t("audit.title")}</h2>
+      <h2 className="text-lg font-medium">{t("audit.title")}</h2>
       <p className="mb-3 text-sm text-muted">{t("audit.subtitle")}</p>
       <label className="mb-3 block text-sm">
         {t("audit.action")}

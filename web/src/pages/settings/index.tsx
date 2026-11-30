@@ -47,8 +47,8 @@ function ModeSection({ settings }: { settings: Settings }) {
   });
 
   return (
-    <section className="card p-4" aria-labelledby="mode-title">
-      <h2 id="mode-title" className="text-base font-semibold">
+    <section className="card p-5" aria-labelledby="mode-title">
+      <h2 id="mode-title" className="text-base font-medium">
         {t("mode.title")}
       </h2>
       <p className="mt-1 text-sm text-muted">{t("mode.help")}</p>

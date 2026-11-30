@@ -1,6 +1,6 @@
 {
   "title": "Genel bakış",
-  "subtitle": "Müşteri eforu şu anda nasıl görünüyor.",
+  "subtitle": "Müşteri eforu şu anda nasıl görünüyor",
   "window": {
     "label": "Zaman aralığı",
     "days": "Son {{count}} gün"
@@ -27,8 +27,8 @@
   },
   "top": {
     "title": "Yüksek eforlu ticket'lar",
-    "subtitle": "En yüksek puan üstte, her ticket'ın son kararı.",
-    "empty": "Bu aralıkta eşiğe ulaşan ticket yok.",
+    "subtitle": "En yüksek puan üstte, her ticket'ın son kararı",
+    "empty": "Bu aralıkta eşiğe ulaşan ticket yok",
     "ticket": "Ticket",
     "score": "Puan",
     "category": "Kategori",
@@ -37,7 +37,7 @@
   },
   "distribution": {
     "title": "Puan dağılımı",
-    "empty": "Bu aralıkta puanlanmış ticket yok.",
+    "empty": "Bu aralıkta puanlanmış ticket yok",
     "tickets": "Ticket",
     "threshold": "Eşik {{threshold}}"
   },

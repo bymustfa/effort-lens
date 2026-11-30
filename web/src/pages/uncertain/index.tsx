@@ -28,7 +28,7 @@ export function UncertainRow({
   const validScore = score !== "" && Number.isFinite(parsed) && parsed >= 1 && parsed <= 7;
 
   return (
-    <li className="card p-4" data-testid={`uncertain-${decision.id}`}>
+    <li className="card p-5" data-testid={`uncertain-${decision.id}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <Link to={`/decisions/${decision.id}`} className="font-medium text-accent">
@@ -145,11 +145,11 @@ export default function Page() {
       <dl className="mb-4 grid grid-cols-2 gap-3 sm:max-w-md">
         <div className="card p-3">
           <dt className="text-xs text-muted">{t("count")}</dt>
-          <dd className="text-xl font-semibold tabular-nums">{stats.data?.count ?? "–"}</dd>
+          <dd className="text-xl font-medium tabular-nums">{stats.data?.count ?? "–"}</dd>
         </div>
         <div className="card p-3">
           <dt className="text-xs text-muted">{t("avgWait")}</dt>
-          <dd className="text-xl font-semibold tabular-nums">
+          <dd className="text-xl font-medium tabular-nums">
             {stats.data?.avg_wait_hours != null
               ? t("hours", { value: formatNumber(stats.data.avg_wait_hours) })
               : "–"}
