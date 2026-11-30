@@ -23,14 +23,24 @@ import { Empty, ErrorState, Loading } from "@/components/States";
 import { ThresholdSlider } from "@/components/ThresholdSlider";
 import { BIN, SCORE_MIN, histogram } from "./histogram";
 import { LIVE_REFETCH_MS } from "@/queryClient";
-import { formatNumber, formatPercent, formatRelative, formatUsd } from "@/lib/format";
+import { formatDay, formatNumber, formatPercent, formatRelative, formatUsd } from "@/lib/format";
 
 const WINDOWS = [7, 14, 30, 90] as const;
-function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
+function Stat({
+  label,
+  value,
+  hint,
+  compact = false,
+}: {
+  label: string;
+  value: string;
+  hint?: string;
+  compact?: boolean;
+}) {
   return (
-    <div className="card p-5">
+    <div className={compact ? "card p-4" : "card p-5"}>
       <dt className="text-xs uppercase text-muted">{label}</dt>
-      <dd className="mt-1 text-2xl font-medium tabular-nums">{value}</dd>
+      <dd className={`mt-1 font-medium tabular-nums ${compact ? "text-xl" : "text-3xl"}`}>{value}</dd>
       {hint ? <p className="mt-1 text-xs text-muted">{hint}</p> : null}
     </div>
   );
@@ -130,7 +140,7 @@ export default function Page() {
   return (
     <>
       {header}
-      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid gap-3 sm:grid-cols-3">
         <Stat label={t("stats.scored")} value={String(data.scored)} hint={`${t("stats.unscored")}: ${data.unscored}`} />
         <Stat
           label={t("stats.highEffort")}
@@ -138,9 +148,12 @@ export default function Page() {
           hint={t("stats.highEffortHint", { threshold: formatNumber(data.threshold) })}
         />
         <Stat label={t("stats.uncertain")} value={String(data.uncertain)} />
-        <Stat label={t("stats.alerts")} value={String(data.alerts_sent)} />
-        <Stat label={t("stats.cost")} value={formatUsd(data.cost_usd)} />
+      </dl>
+      <dl className="mt-3 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <Stat compact label={t("stats.alerts")} value={String(data.alerts_sent)} />
+        <Stat compact label={t("stats.cost")} value={formatUsd(data.cost_usd)} />
         <Stat
+          compact
           label={t("stats.latency")}
           value={
             data.avg_latency_ms === null || data.avg_latency_ms === undefined
@@ -149,10 +162,12 @@ export default function Page() {
           }
         />
         <Stat
+          compact
           label={t("stats.correctedShare")}
           value={data.alerts_sent === 0 ? t("stats.noAlerts") : formatPercent(data.corrected_alert_share)}
         />
         <Stat
+          compact
           label={t("stats.correctionDelta")}
           value={formatNumber(data.avg_correction_delta)}
           hint={t("stats.correctionDeltaHint")}
@@ -165,9 +180,9 @@ export default function Page() {
           <ResponsiveContainer width="100%" height="100%">
             <ComposedChart data={data.trend}>
               <CartesianGrid vertical={false} stroke="var(--color-border)" />
-              <XAxis dataKey="day" tick={AXIS} axisLine={false} tickLine={false} />
+              <XAxis dataKey="day" tick={AXIS} axisLine={false} tickLine={false} tickFormatter={formatDay} minTickGap={24} />
               <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} />
-              <Tooltip />
+              <Tooltip labelFormatter={(label) => formatDay(String(label))} />
               <Bar dataKey="scored" name={t("trend.scored")} fill="var(--color-border)" radius={[4, 4, 0, 0]} isAnimationActive={false} />
               <Line
                 dataKey="high_effort"

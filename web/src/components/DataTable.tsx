@@ -19,12 +19,15 @@ export function DataTable<T>({
   columns,
   onRowClick,
   empty,
+  nowrap = false,
 }: {
   data: T[];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   columns: ColumnDef<T, any>[];
   onRowClick?: (row: T) => void;
   empty?: string;
+  /** Keep cells on one line; a column that may wrap sets `whitespace-normal` itself. */
+  nowrap?: boolean;
 }) {
   const [sorting, setSorting] = useState<SortingState>([]);
   // eslint-disable-next-line react-hooks/incompatible-library
@@ -79,7 +82,7 @@ export function DataTable<T>({
               onClick={onRowClick ? () => onRowClick(row.original) : undefined}
             >
               {row.getVisibleCells().map((cell) => (
-                <td key={cell.id} className="px-3 py-2 align-top">
+                <td key={cell.id} className={`px-3 py-2 align-top ${nowrap ? "whitespace-nowrap" : ""}`}>
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
                 </td>
               ))}

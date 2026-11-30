@@ -108,8 +108,11 @@ export default function Page() {
         header: t("list.columns.reason"),
         accessorKey: "escalation_reason",
         enableSorting: false,
-        cell: ({ row }) =>
-          row.original.escalation_reason ? t(`routing.${row.original.escalation_reason}`, row.original.escalation_reason) : "–",
+        cell: ({ row }) => (
+          <span className="block min-w-48 max-w-72 whitespace-normal">
+            {row.original.escalation_reason ? t(`routing.${row.original.escalation_reason}`, row.original.escalation_reason) : "–"}
+          </span>
+        ),
       },
       {
         id: "when",
@@ -137,9 +140,9 @@ export default function Page() {
           </a>
         }
       />
-      <form className="card mb-4 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4" onSubmit={(event) => event.preventDefault()}>
+      <form className="card mb-4 grid gap-x-3 gap-y-2 p-3 sm:grid-cols-3 lg:grid-cols-6" onSubmit={(event) => event.preventDefault()}>
         {TEXT_FILTERS.map((key) => (
-          <label key={key} className="text-sm">
+          <label key={key} className="text-xs text-muted">
             {t(`filters.${TEXT_LABELS[key]}`)}
             <input
               className="input mt-1 w-full"
@@ -150,7 +153,7 @@ export default function Page() {
             />
           </label>
         ))}
-        <label className="text-sm">
+        <label className="text-xs text-muted">
           {t("filters.category")}
           <select className="input mt-1 w-full" value={params.get("category") ?? ""} onChange={(event) => set("category", event.target.value)}>
             <option value="">{t("filters.any")}</option>
@@ -161,7 +164,7 @@ export default function Page() {
             ))}
           </select>
         </label>
-        <label className="text-sm">
+        <label className="text-xs text-muted">
           {t("filters.impact")}
           <select className="input mt-1 w-full" value={params.get("impact") ?? ""} onChange={(event) => set("impact", event.target.value)}>
             <option value="">{t("filters.any")}</option>
@@ -172,7 +175,7 @@ export default function Page() {
             ))}
           </select>
         </label>
-        <label className="text-sm">
+        <label className="text-xs text-muted">
           {t("filters.mode")}
           <select className="input mt-1 w-full" value={params.get("mode") ?? ""} onChange={(event) => set("mode", event.target.value)}>
             <option value="">{t("filters.any")}</option>
@@ -184,7 +187,7 @@ export default function Page() {
           </select>
         </label>
         {TRI_FILTERS.map((key) => (
-          <label key={key} className="text-sm">
+          <label key={key} className="text-xs text-muted">
             {t(`filters.${key}`)}
             <select className="input mt-1 w-full" value={params.get(key) ?? ""} onChange={(event) => set(key, event.target.value)}>
               <option value="">{t("filters.any")}</option>
@@ -193,7 +196,7 @@ export default function Page() {
             </select>
           </label>
         ))}
-        <label className="flex items-center gap-2 text-sm sm:col-span-2">
+        <label className="flex items-center gap-2 self-end pb-2 text-sm sm:col-span-2">
           <input
             type="checkbox"
             checked={params.get("all") === "true"}
@@ -218,6 +221,7 @@ export default function Page() {
             data={rows}
             columns={columns}
             empty={t("list.empty")}
+            nowrap
             onRowClick={(row) => void navigate(`/decisions/${row.id}`)}
           />
           {list.hasNextPage ? (

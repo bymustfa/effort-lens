@@ -27,6 +27,12 @@ export function formatUsd(value: number | null | undefined): string {
   }).format(value);
 }
 
+export function formatDay(value: string): string {
+  return new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short" }).format(
+    new Date(`${value}T00:00:00`),
+  );
+}
+
 export function formatDateTime(value: string | null | undefined): string {
   if (!value) return "–";
   return new Intl.DateTimeFormat(locale(), { dateStyle: "medium", timeStyle: "short" }).format(
