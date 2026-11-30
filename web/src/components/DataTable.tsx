@@ -10,6 +10,14 @@ import { useState } from "react";
 
 import { Empty } from "@/components/States";
 
+declare module "@tanstack/react-table" {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface ColumnMeta<TData, TValue> {
+    /** Extra classes for the column's header and cells, e.g. `hidden lg:table-cell`. */
+    className?: string;
+  }
+}
+
 /**
  * A plain table over TanStack Table. Sorting is client-side for the rows
  * given; server paging stays with the page (keyset cursors).
@@ -53,7 +61,7 @@ export function DataTable<T>({
                 return (
                   <th
                     key={header.id}
-                    className="px-3 py-2 font-medium"
+                    className={`px-3 py-2 font-medium ${header.column.columnDef.meta?.className ?? ""}`}
                     aria-sort={sort === "asc" ? "ascending" : sort === "desc" ? "descending" : undefined}
                   >
                     {header.isPlaceholder ? null : header.column.getCanSort() ? (
@@ -82,7 +90,7 @@ export function DataTable<T>({
               onClick={onRowClick ? () => onRowClick(row.original) : undefined}
             >
               {row.getVisibleCells().map((cell) => (
-                <td key={cell.id} className={`px-3 py-2 align-top ${nowrap ? "whitespace-nowrap" : ""}`}>
+                <td key={cell.id} className={`px-3 py-2 align-top ${nowrap ? "whitespace-nowrap" : ""} ${cell.column.columnDef.meta?.className ?? ""}`}>
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}
                 </td>
               ))}

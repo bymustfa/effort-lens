@@ -81,24 +81,28 @@ export default function Page() {
       },
       {
         id: "category",
+        meta: { className: "hidden lg:table-cell" },
         header: t("list.columns.category"),
         accessorKey: "category",
         cell: ({ row }) => (row.original.category ? t(`category.${row.original.category}`) : "–"),
       },
       {
         id: "impact",
+        meta: { className: "hidden lg:table-cell" },
         header: t("list.columns.impact"),
         accessorKey: "business_impact",
         cell: ({ row }) => (row.original.business_impact ? t(`impact.${row.original.business_impact}`) : "–"),
       },
       {
         id: "confidence",
+        meta: { className: "hidden lg:table-cell" },
         header: t("list.columns.confidence"),
         accessorKey: "confidence",
         cell: ({ row }) => formatPercent(row.original.confidence),
       },
       {
         id: "status",
+        meta: { className: "hidden lg:table-cell" },
         header: t("list.columns.status"),
         accessorKey: "status",
         cell: ({ row }) => t(`status.${row.original.status === "scored" ? "scored" : "unscored"}`),
@@ -109,7 +113,7 @@ export default function Page() {
         accessorKey: "escalation_reason",
         enableSorting: false,
         cell: ({ row }) => (
-          <span className="block min-w-48 max-w-72 whitespace-normal">
+          <span className="block min-w-24 max-w-72 whitespace-normal">
             {row.original.escalation_reason ? t(`routing.${row.original.escalation_reason}`, row.original.escalation_reason) : "–"}
           </span>
         ),
@@ -118,7 +122,7 @@ export default function Page() {
         id: "when",
         header: t("list.columns.when"),
         accessorKey: "created_at",
-        cell: ({ row }) => formatRelative(row.original.created_at),
+        cell: ({ row }) => <span className="block whitespace-normal">{formatRelative(row.original.created_at)}</span>,
       },
     ],
     [t, threshold],
