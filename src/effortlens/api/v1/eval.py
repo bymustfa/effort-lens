@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy import Select, func, select
 from sqlalchemy.orm import Session, defer
 
-from effortlens.api.auth import require_role
+from effortlens.api.auth import error_for, require_role
 from effortlens.api.deps import get_config, get_secrets, get_session
 from effortlens.api.v1.pagination import DEFAULT_LIMIT, MAX_LIMIT, page_of, paginate
 from effortlens.api.v1.schemas import Page
@@ -174,6 +174,7 @@ class EvalRunStarted(BaseModel):
 
 
 def _summary(
+    viewer: User,
     run: EvalRun,
     precision: float | None = None,
     recall: float | None = None,
@@ -190,7 +191,7 @@ def _summary(
         runs=run.runs,
         tickets=run.tickets,
         cost_usd=run.cost_usd,
-        error=run.error,
+        error=error_for(viewer, run.error),
         started_by=run.started_by,
         created_at=run.created_at,
         started_at=run.started_at,
@@ -280,7 +281,7 @@ def _get_run(session: Session, run_id: int) -> EvalRun:
 @router.get("/runs", response_model=Page[EvalRunSummary])
 def list_runs(
     session: Annotated[Session, Depends(get_session)],
-    _user: Annotated[User, Depends(require_role(Role.VIEWER))],
+    user: Annotated[User, Depends(require_role(Role.VIEWER))],
     cursor: str | None = None,
     limit: Annotated[int, Query(ge=1, le=MAX_LIMIT)] = DEFAULT_LIMIT,
 ) -> Page[EvalRunSummary]:
@@ -295,7 +296,7 @@ def list_runs(
     rows = list(session.execute(paginate(stmt, EvalRun.created_at, EvalRun.id, cursor, limit)))
     rows, next_cursor = page_of(rows, limit, lambda r: (r[0].created_at, r[0].id))
     return Page[EvalRunSummary](
-        items=[_summary(*row) for row in rows],
+        items=[_summary(user, *row) for row in rows],
         next_cursor=next_cursor,
     )
 
@@ -398,11 +399,12 @@ def compare(
 def get_run(
     run_id: int,
     session: Annotated[Session, Depends(get_session)],
-    _user: Annotated[User, Depends(require_role(Role.VIEWER))],
+    user: Annotated[User, Depends(require_role(Role.VIEWER))],
 ) -> EvalRunDetail:
     run = _get_run(session, run_id)
     report = _report_of(run)
     base = _summary(
+        user,
         run,
         report.high.precision if report else None,
         report.high.recall if report else None,
@@ -474,4 +476,4 @@ def start_run(
     )
     session.flush()
     session.refresh(run)
-    return EvalRunStarted(dry=False, estimate=estimate, run=_summary(run))
+    return EvalRunStarted(dry=False, estimate=estimate, run=_summary(user, run))

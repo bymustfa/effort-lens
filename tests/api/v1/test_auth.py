@@ -332,3 +332,26 @@ def test_no_web_ui_without_a_build(tmp_path: Path, make_secrets: Callable[..., S
         web_dist=tmp_path / "missing",
     )
     assert TestClient(app).get("/").status_code == 404
+
+
+@pytest.mark.parametrize(
+    ("base_url", "secure"), [("http://localhost:8000", False), ("https://effort.example", True)]
+)
+def test_session_cookie_is_secure_off_this_machine(
+    make_secrets: Callable[..., Secrets],
+    session_factory: SessionFactory,
+    base_url: str,
+    secure: bool,
+) -> None:
+    config = AppConfig.model_validate({"ui": {"base_url": base_url}})
+    app = create_app(
+        config=config,
+        secrets=make_secrets(effortlens_dev_login=True),
+        session_factory=session_factory,
+    )
+    resp = TestClient(app).post(
+        "/api/v1/auth/dev-login", json={"role": "viewer"}, headers={"X-EffortLens-CSRF": "1"}
+    )
+    cookie = resp.headers["set-cookie"].lower()
+    assert "httponly" in cookie and "samesite=lax" in cookie
+    assert ("; secure" in cookie) is secure

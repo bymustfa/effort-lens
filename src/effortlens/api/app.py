@@ -19,6 +19,7 @@ from effortlens.api import auth, health, slack, v1, zendesk
 from effortlens.config import AppConfig, Secrets
 from effortlens.core.ports import TicketSource
 from effortlens.db.session import SessionFactory
+from effortlens.net import is_local_url
 
 # web/dist next to src/ in a checkout. The Docker image sets the path itself.
 DEFAULT_WEB_DIST = Path(__file__).resolve().parents[3] / "web" / "dist"
@@ -54,7 +55,9 @@ def create_app(
         session_cookie="effortlens_session",
         max_age=auth.SESSION_MAX_AGE,
         same_site="lax",
-        https_only=config.ui.base_url.startswith("https://"),
+        # Secure everywhere but this machine, whatever ui.base_url's scheme says:
+        # a base_url mistyped as http:// must not send the cookie in clear text.
+        https_only=not is_local_url(config.ui.base_url),
     )
 
     app.include_router(health.router)

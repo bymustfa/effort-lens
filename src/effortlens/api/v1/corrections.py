@@ -28,6 +28,7 @@ from effortlens.api.v1.pagination import (
     page_of,
     paginate,
 )
+from effortlens.api.v1.ratelimit import RateLimiter
 from effortlens.api.v1.schemas import DecisionSummary, Page
 from effortlens.config import AppConfig
 from effortlens.core.errors import EffortLensError
@@ -47,6 +48,10 @@ TOP_N = 5
 LeadUser = Annotated[User, Depends(require_role(Role.LEAD))]
 AdminUser = Annotated[User, Depends(require_role(Role.ADMIN))]
 SessionDep = Annotated[Session, Depends(get_session)]
+
+# Each rescore is a model call: cap it per user.
+RESCORE_LIMIT = 20
+_rescore_limiter = RateLimiter(RESCORE_LIMIT, 60, "rescores")
 LimitParam = Annotated[int, Query(ge=1, le=MAX_LIMIT)]
 
 
@@ -344,8 +349,17 @@ def rescore_ticket(ticket_id: str, user: LeadUser, session: SessionDep) -> Resco
     known = session.scalar(select(exists().where(Decision.ticket_id == ticket_id)))
     if not known:
         raise HTTPException(404, "Unknown ticket")
+    _rescore_limiter.check(user.id)
     event_id = f"rescore-{uuid.uuid4().hex}"
     queued = enqueue(session, ticket_id, event_id)
+    session.add(
+        AuditLog(
+            actor=user.slack_user_id[:128],
+            action="decisions.rescore",
+            target=ticket_id,
+            after={"event_id": event_id, "queued": queued},
+        )
+    )
     return RescoreOut(queued=queued, event_id=event_id)
 
 

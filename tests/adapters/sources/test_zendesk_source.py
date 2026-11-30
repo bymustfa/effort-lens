@@ -302,9 +302,11 @@ def test_history_without_requester_skips_search(
     assert not any(c.request.url.path.endswith("/search.json") for c in mock.calls)
 
 
-def test_history_non_numeric_id_is_not_found(source: ZendeskSource) -> None:
+@pytest.mark.parametrize("ticket_id", ["../users", "\u0664\u0662", "\uff14\uff12", ""])
+def test_history_non_numeric_id_is_not_found(source: ZendeskSource, ticket_id: str) -> None:
+    # Non-ASCII digits pass str.isdigit() but are not Zendesk ids.
     with pytest.raises(TicketNotFound):
-        source.fetch_history("../users")
+        source.fetch_history(ticket_id)
 
 
 # -- field resolution ---------------------------------------------------------

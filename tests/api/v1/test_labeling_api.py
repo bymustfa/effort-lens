@@ -176,6 +176,8 @@ def test_exclude_skips_tickets(client: TestClient, add_ticket: Callable[..., int
     assert resp["ticket"]["ticket_id"] == "2"
     done = client.get(f"{BASE}/next", params={"exclude": ["1", "2"]}).json()
     assert done == {"ticket": None, "decision_id": None, "remaining": 0}
+    resp = client.get(f"{BASE}/next", params={"exclude": ["1", "x" * 65]})
+    assert resp.status_code == 422
 
 
 def test_next_samples(

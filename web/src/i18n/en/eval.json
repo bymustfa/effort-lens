@@ -84,6 +84,7 @@
     "missedHigh": "missed high",
     "noReport": "This run has no report yet.",
     "failed": "The run failed: {{error}}",
+    "failedNoDetail": "The run failed.",
     "cost": "Cost",
     "latency": "Mean latency"
   },

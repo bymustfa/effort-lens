@@ -151,6 +151,10 @@ def _candidates(
     return stmt, order
 
 
+# Decision.ticket_id is String(64).
+MAX_TICKET_ID = 64
+
+
 @router.get("/next", response_model=NextTicket)
 def next_ticket(
     session: Annotated[Session, Depends(get_session)],
@@ -164,6 +168,8 @@ def next_ticket(
 
     `exclude` holds the ticket ids skipped in this sitting.
     """
+    if any(len(tid) > MAX_TICKET_ID for tid in exclude):
+        raise HTTPException(422, f"Ticket ids in exclude are at most {MAX_TICKET_ID} characters")
     if source is None:
         raise HTTPException(503, "No ticket source is configured")
     threshold = effective_config(session, config).escalation.threshold

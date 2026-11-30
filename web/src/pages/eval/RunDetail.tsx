@@ -35,7 +35,7 @@ function Body({ run }: { run: Schemas["EvalRunDetail"] }) {
   const { t } = useTranslation("eval");
   const report = run.report;
   if (run.status === "failed") {
-    return <p role="alert" className="mt-3 text-sm text-danger">{t("detail.failed", { error: run.error ?? "" })}</p>;
+    return <p role="alert" className="mt-3 text-sm text-danger">{run.error ? t("detail.failed", { error: run.error }) : t("detail.failedNoDetail")}</p>;
   }
   if (!report) return <p className="mt-3 text-sm text-muted">{t("detail.noReport")}</p>;
 

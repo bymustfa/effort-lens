@@ -16,17 +16,23 @@ from sqlalchemy.dialects.postgresql import distinct_on
 from sqlalchemy.orm import Session, aliased
 
 from effortlens.adapters.notifiers.blocks import breakdown_label
-from effortlens.api.auth import require_role
+from effortlens.api.auth import error_for, require_role
 from effortlens.api.deps import get_config, get_session, get_session_factory
 from effortlens.api.v1.pagination import DEFAULT_LIMIT, MAX_LIMIT, page_of, paginate
+from effortlens.api.v1.ratelimit import RateLimiter
 from effortlens.api.v1.schemas import DecisionSummary, Page
 from effortlens.config import AppConfig
 from effortlens.core.models import LLMLabels, ScoreResult, Signals
-from effortlens.db.models import Correction, Decision, Notification, Role, User
+from effortlens.db.models import AuditLog, Correction, Decision, Notification, Role, User
 from effortlens.db.session import session_scope
 from effortlens.settings_store import effective_config
 
 router = APIRouter(prefix="/decisions", tags=["decisions"])
+
+# A CSV export reads the whole filtered table: cap its size and how often it runs.
+EXPORT_MAX_ROWS = 50_000
+EXPORT_LIMIT = 5
+_export_limiter = RateLimiter(EXPORT_LIMIT, 60, "CSV exports")
 
 CSV_COLUMNS = (
     "id",
@@ -238,17 +244,28 @@ def _csv_line(values: list[Any]) -> str:
 @router.get("/export.csv")
 def export_csv(
     request: Request,
-    _: Annotated[User, Depends(require_role(Role.VIEWER))],
+    user: Annotated[User, Depends(require_role(Role.VIEWER))],
     filters: Annotated[DecisionFilters, Depends(filters_from_query)],
 ) -> StreamingResponse:
-    """The same rows as the list, streamed. No ticket text and no model rationale."""
+    """The same rows as the list, streamed, newest first and at most
+    `EXPORT_MAX_ROWS`. No ticket text and no model rationale."""
+    _export_limiter.check(user.id)
     factory = get_session_factory(request)
+    with session_scope(factory) as session:
+        session.add(
+            AuditLog(
+                actor=user.slack_user_id[:128],
+                action="decisions.export",
+                target="decisions.csv",
+                after=filters.model_dump(mode="json", exclude_none=True),
+            )
+        )
 
     def rows() -> Iterator[str]:
         yield _csv_line(list(CSV_COLUMNS))
         with session_scope(factory) as session:
             stmt, d = filtered_decisions(filters)
-            stmt = stmt.order_by(d.created_at.desc(), d.id.desc())
+            stmt = stmt.order_by(d.created_at.desc(), d.id.desc()).limit(EXPORT_MAX_ROWS)
             for row in session.scalars(stmt.execution_options(yield_per=500)):
                 yield _csv_line([_csv_cell(getattr(row, c)) for c in CSV_COLUMNS])
 
@@ -262,7 +279,7 @@ def export_csv(
 @router.get("/{decision_id}")
 def get_decision(
     decision_id: int,
-    _: Annotated[User, Depends(require_role(Role.VIEWER))],
+    user: Annotated[User, Depends(require_role(Role.VIEWER))],
     session: Annotated[Session, Depends(get_session)],
     config: Annotated[AppConfig, Depends(get_config)],
 ) -> DecisionDetail:
@@ -302,7 +319,7 @@ def get_decision(
     return DecisionDetail(
         decision=DecisionSummary.model_validate(row),
         latency_ms=row.latency_ms,
-        error=row.error,
+        error=error_for(user, row.error),
         threshold=live.escalation.threshold,
         current_mode=live.mode.value,
         breakdown=breakdown,

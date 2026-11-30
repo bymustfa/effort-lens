@@ -84,6 +84,14 @@ def require_role(min_role: str) -> Callable[[User], User]:
     return check
 
 
+def error_for(user: User, error: str | None) -> str | None:
+    """Stored error text, which can quote internal exceptions, for admins only.
+
+    Others still see that something failed from the row's status.
+    """
+    return error if Role.rank(user.role) >= Role.rank(Role.ADMIN) else None
+
+
 # ---------------------------------------------------------------- schemas
 
 

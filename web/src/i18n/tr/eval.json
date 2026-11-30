@@ -84,6 +84,7 @@
     "missedHigh": "yükseği kaçırdı",
     "noReport": "Bu çalıştırmanın henüz raporu yok.",
     "failed": "Çalıştırma başarısız oldu: {{error}}",
+    "failedNoDetail": "Çalıştırma başarısız oldu.",
     "cost": "Maliyet",
     "latency": "Ortalama gecikme"
   },

@@ -18,6 +18,12 @@ Web UI. The Docker image now builds and serves it (see docs/web-ui.md).
 - Security: ticket history only answers for tickets that have a decision, and is limited to 60 requests per minute per user.
 - File source: new `source.out_path` setting. Score and correction write-backs are appended there as JSON lines; before this they were kept in memory only and lost on restart.
 - Web corrections store `corrected_by` as `name (Uxxx)`, the same as the Slack buttons.
+- Security: the session cookie is `Secure` unless `ui.base_url` points at this machine.
+- Security: rescore is limited to 20 per minute and CSV export to 5 per minute per user; both are audited. CSV export stops at 50,000 rows.
+- Security: stored error text (decisions, eval runs, jobs) is shown to admins only, since it can quote internal exceptions.
+- Security: refused requests for unmasked ticket history are audited.
+- Labeling `exclude` ids are at most 64 characters; Zendesk ticket ids must be ASCII digits.
+- Upgrade note: on a host other than this machine the UI must be served over HTTPS, or the browser drops the session cookie and sign-in fails.
 - Upgrade note: the Slack "Score looks right" and "Correct score" buttons now require the clicking user to have the `lead` role in EffortLens. Grant it with `effortlens users grant <slack id> lead`; other users get a private message explaining this and nothing is saved.
 
 ## 0.1.0 - 2026-11-29

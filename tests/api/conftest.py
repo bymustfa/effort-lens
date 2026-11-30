@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from datetime import UTC, datetime
 from typing import Any
 
@@ -11,6 +11,7 @@ from fastapi import FastAPI
 from sqlalchemy.orm import Session, sessionmaker
 
 from effortlens.api.app import create_app
+from effortlens.api.v1 import corrections, decisions, playground, tickets
 from effortlens.api.zendesk import compute_signature
 from effortlens.config import AppConfig, Secrets
 from effortlens.db.session import SessionFactory
@@ -69,3 +70,21 @@ def make_app() -> Callable[..., FastAPI]:
 def sign() -> Callable[..., dict[str, str]]:
     """Headers that carry a valid Zendesk signature for `body`."""
     return _signed_headers
+
+
+_LIMITERS = (
+    playground._limiter,
+    tickets._limiter,
+    corrections._rescore_limiter,
+    decisions._export_limiter,
+)
+
+
+@pytest.fixture(autouse=True)
+def _clear_rate_limits() -> Iterator[None]:
+    """Rate limiters are module globals: start and leave every test with none used."""
+    for limiter in _LIMITERS:
+        limiter.clear()
+    yield
+    for limiter in _LIMITERS:
+        limiter.clear()

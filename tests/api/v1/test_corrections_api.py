@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from effortlens.api import auth
+from effortlens.api.v1 import corrections
 from effortlens.config import Secrets
 from effortlens.db.models import AuditLog, Decision, Job, JobKind
 from effortlens.db.session import SessionFactory, session_scope
@@ -263,7 +264,24 @@ def test_rescore_enqueues_a_score_job(
             resp.json()["event_id"],
         )
         assert job.event_id.startswith("rescore-")
+        audit = session.scalars(
+            select(AuditLog).where(AuditLog.action == "decisions.rescore")
+        ).one()
+        assert (audit.target, audit.after["event_id"]) == ("1001", resp.json()["event_id"])
     assert client.post(f"{BASE}/tickets/nope/rescore", headers=CSRF).status_code == 404
+
+
+def test_rescore_is_rate_limited_per_user(
+    client: TestClient, add_decision: Callable[..., int], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    add_decision()
+    monkeypatch.setattr(corrections._rescore_limiter, "limit", 2)
+    sign_in(client, "lead")
+    for _ in range(2):
+        assert client.post(f"{BASE}/tickets/1001/rescore", headers=CSRF).status_code == 202
+    resp = client.post(f"{BASE}/tickets/1001/rescore", headers=CSRF)
+    assert resp.status_code == 429
+    assert int(resp.headers["Retry-After"]) >= 1
 
 
 def test_list_filters_and_paging(client: TestClient, add_decision: Callable[..., int]) -> None:

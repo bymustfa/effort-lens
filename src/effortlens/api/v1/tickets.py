@@ -65,6 +65,13 @@ def ticket_history(
     ] = False,
 ) -> TicketHistory:
     if unmasked and Role.rank(user.role) < Role.rank(Role.ADMIN):
+        # Committed now: the session rolls back when the 403 is raised.
+        session.add(
+            AuditLog(
+                actor=user.slack_user_id, action="tickets.unmasked.refused", target=ticket_id[:128]
+            )
+        )
+        session.commit()
         raise HTTPException(403, f"Needs role {Role.ADMIN}")
     # Ticket text must never be stored by a browser or proxy either.
     response.headers["Cache-Control"] = "no-store"

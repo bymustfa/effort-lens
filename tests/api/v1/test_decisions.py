@@ -11,7 +11,9 @@ from typing import Any
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 
+from effortlens.api.v1 import decisions
 from effortlens.config import Secrets
 from effortlens.core.models import (
     BusinessImpact,
@@ -20,7 +22,7 @@ from effortlens.core.models import (
     ScoreResult,
     Signals,
 )
-from effortlens.db.models import Correction, Decision, Notification
+from effortlens.db.models import AuditLog, Correction, Decision, Notification
 from effortlens.db.session import SessionFactory, session_scope
 
 CSRF = {"X-EffortLens-CSRF": "1"}
@@ -223,3 +225,42 @@ def test_detail_of_an_unscored_decision_has_no_breakdown(
 def test_detail_404(client: TestClient, seeded: dict[str, int]) -> None:
     _sign_in(client)
     assert client.get("/api/v1/decisions/99999").status_code == 404
+
+
+def test_csv_export_is_audited_capped_and_rate_limited(
+    client: TestClient,
+    seeded: dict[str, int],
+    session_factory: SessionFactory,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(decisions, "EXPORT_MAX_ROWS", 2)
+    monkeypatch.setattr(decisions._export_limiter, "limit", 2)
+    _sign_in(client)
+    resp = client.get("/api/v1/decisions/export.csv", params={"all": True})
+    assert resp.status_code == 200
+    assert len(list(csv.DictReader(io.StringIO(resp.text)))) == 2
+    with session_scope(session_factory) as s:
+        log = s.scalars(select(AuditLog).where(AuditLog.action == "decisions.export")).one()
+        assert (log.action, log.target, log.after) == (
+            "decisions.export",
+            "decisions.csv",
+            {"all": True},
+        )
+    assert client.get("/api/v1/decisions/export.csv").status_code == 200
+    resp = client.get("/api/v1/decisions/export.csv")
+    assert resp.status_code == 429
+    assert int(resp.headers["Retry-After"]) >= 1
+
+
+def test_detail_error_text_is_for_admins_only(
+    client: TestClient, session_factory: SessionFactory
+) -> None:
+    with session_scope(session_factory) as s:
+        row = _decision("T9", None, 1, error="LLMUnavailable: http://10.0.0.5 refused")
+        s.add(row)
+        s.flush()
+        did = row.id
+    _sign_in(client, "lead")
+    assert client.get(f"/api/v1/decisions/{did}").json()["error"] is None
+    _sign_in(client, "admin")
+    assert client.get(f"/api/v1/decisions/{did}").json()["error"].startswith("LLMUnavailable")

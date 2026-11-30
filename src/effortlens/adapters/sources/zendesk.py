@@ -341,7 +341,7 @@ class ZendeskSource:
 
 def _ticket_id(ticket_id: str | int) -> str:
     tid = str(ticket_id).strip()
-    if not tid.isdigit():
+    if not (tid.isascii() and tid.isdigit()):
         raise TicketNotFound(f"Not a Zendesk ticket id: {tid!r}")
     return tid
 

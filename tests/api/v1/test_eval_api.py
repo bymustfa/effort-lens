@@ -340,3 +340,16 @@ def test_start_run_validation(client: TestClient) -> None:
         {"dataset": "other"},
     ):
         assert client.post(f"{BASE}/runs", json=body, headers=CSRF).status_code == 422
+
+
+def test_run_error_text_is_for_admins_only(
+    client: TestClient, add_run: Callable[..., int], session_factory: SessionFactory
+) -> None:
+    run_id = add_run(status=EvalRunStatus.FAILED)
+    with session_scope(session_factory) as session:
+        session.get_one(EvalRun, run_id).error = "ConfigurationError: key sk-test missing"
+    sign_in(client, "viewer")
+    assert client.get(f"{BASE}/runs/{run_id}").json()["error"] is None
+    assert client.get(f"{BASE}/runs").json()["items"][0]["error"] is None
+    sign_in(client, "admin")
+    assert client.get(f"{BASE}/runs/{run_id}").json()["error"].startswith("ConfigurationError")

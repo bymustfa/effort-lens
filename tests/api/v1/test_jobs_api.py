@@ -79,8 +79,12 @@ def test_list_counts_filters_and_oldest_pending(client: TestClient, session_fact
     assert body["oldest_pending_at"].startswith("2026-11-02T09:00")
 
     failed = client.get("/api/v1/jobs", params={"status": "failed"}).json()
-    assert [j["last_error"] for j in failed["items"]] == ["LLMUnavailable: timeout"]
+    # Error text can quote internal exceptions: admins only.
+    assert [j["last_error"] for j in failed["items"]] == [None]
     assert failed["counts"]["done"] == 3  # counts ignore the filter
+    _sign_in(client, "admin")
+    failed = client.get("/api/v1/jobs", params={"status": "failed"}).json()
+    assert [j["last_error"] for j in failed["items"]] == ["LLMUnavailable: timeout"]
 
     evals = client.get("/api/v1/jobs", params={"kind": "eval"}).json()
     assert [j["kind"] for j in evals["items"]] == ["eval"]

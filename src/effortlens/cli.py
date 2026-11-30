@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import ipaddress
 import json
 import os
 import uuid
@@ -24,6 +23,7 @@ from effortlens.core.models import Mode
 from effortlens.db.models import Decision, Job
 from effortlens.db.session import SessionFactory, make_engine, make_session_factory, session_scope
 from effortlens.logging_setup import configure_logging
+from effortlens.net import is_loopback
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help="Customer effort scoring.")
 
@@ -68,7 +68,7 @@ def serve(
 
     configure_logging()
     cfg, secrets = _load(config)
-    if secrets.effortlens_dev_login and not _is_loopback(host):
+    if secrets.effortlens_dev_login and not is_loopback(host):
         typer.echo(
             f"EFFORTLENS_DEV_LOGIN lets anyone sign in; refusing to listen on {host}.", err=True
         )
@@ -100,15 +100,6 @@ def serve(
         web_dist=Path(os.environ.get("EFFORTLENS_WEB_DIST") or DEFAULT_WEB_DIST),
     )
     uvicorn.run(api, host=host, port=port, log_config=None)
-
-
-def _is_loopback(host: str) -> bool:
-    if host == "localhost":
-        return True
-    try:
-        return ipaddress.ip_address(host.strip("[]")).is_loopback
-    except ValueError:
-        return False
 
 
 @app.command()

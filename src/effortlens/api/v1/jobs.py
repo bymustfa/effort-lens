@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict
 from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
-from effortlens.api.auth import require_role
+from effortlens.api.auth import error_for, require_role
 from effortlens.api.deps import get_session
 from effortlens.api.v1.pagination import DEFAULT_LIMIT, MAX_LIMIT, page_of, paginate
 from effortlens.api.v1.schemas import Page
@@ -83,7 +83,12 @@ def list_jobs(
     )
     oldest = session.scalar(select(func.min(Job.created_at)).where(Job.status == JobStatus.PENDING))
     return JobPage(
-        items=[JobOut.model_validate(r) for r in rows],
+        items=[
+            JobOut.model_validate(r).model_copy(
+                update={"last_error": error_for(user, r.last_error)}
+            )
+            for r in rows
+        ],
         next_cursor=next_cursor,
         counts=counts,
         oldest_pending_at=oldest,

@@ -120,10 +120,15 @@ def test_masked_copy_is_cached_for_a_minute(
     assert source.calls == 3
 
 
-def test_unmasked_needs_admin(client_for: Callable[[str], TestClient]) -> None:
+def test_unmasked_needs_admin_and_refusals_are_audited(
+    client_for: Callable[[str], TestClient], session_factory: SessionFactory
+) -> None:
     for role in ("viewer", "lead"):
         resp = client_for(role).get("/api/v1/tickets/42/history", params={"unmasked": 1})
         assert resp.status_code == 403
+    with session_scope(session_factory) as s:
+        rows = list(s.scalars(select(AuditLog).where(AuditLog.action.startswith("tickets."))))
+    assert [(r.action, r.target) for r in rows] == [("tickets.unmasked.refused", "42")] * 2
 
 
 def test_unmasked_is_audited_and_never_cached(
