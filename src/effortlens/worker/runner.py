@@ -8,7 +8,7 @@ import threading
 import time
 from collections.abc import Callable
 from dataclasses import replace
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 
 from effortlens.core.errors import ConfigurationError, RetryableError
 from effortlens.db.models import Job, JobKind, JobStatus
@@ -17,7 +17,7 @@ from effortlens.settings_store import SettingsCache
 from effortlens.worker.eval_job import run_eval_job
 from effortlens.worker.notify_job import run_notify_job
 from effortlens.worker.pipeline import Deps, process_ticket
-from effortlens.worker.queue import ClaimedJob, claim_next, complete, fail, requeue_stale
+from effortlens.worker.queue import ClaimedJob, claim_next, complete, db_now, fail, requeue_stale
 
 # A handler owns its transactions and returns a short status for the log.
 # It raises RetryableError to retry, anything else to fail the job.
@@ -62,11 +62,9 @@ def run_once(
     database instead of `deps.config`.
     """
 
-    def clock() -> datetime:
-        return now or datetime.now(UTC)
-
     with session_scope(session_factory) as session:
-        claimed = claim_next(session, clock())
+        started_at = now or db_now(session)
+        claimed = claim_next(session, started_at)
         if claimed is None:
             return False
         job = ClaimedJob.of(claimed)
@@ -87,7 +85,7 @@ def run_once(
             handler = HANDLERS.get(job.kind)
             if handler is None:
                 raise ConfigurationError(f"Unknown job kind {job.kind!r}")
-            decision_status = handler(session_factory, deps, job, clock())
+            decision_status = handler(session_factory, deps, job, started_at)
     except RetryableError as exc:
         # Class name only: exception messages may quote ticket content.
         error, retryable = type(exc).__name__, True
@@ -106,7 +104,7 @@ def run_once(
             complete(session, current)
             outcome = JobStatus.DONE
         else:
-            fail(session, current, error, retryable=retryable, now=clock())
+            fail(session, current, error, retryable=retryable, now=now or db_now(session))
             outcome = "retry" if current.status == JobStatus.PENDING else JobStatus.FAILED
 
     logger.info(
@@ -145,7 +143,7 @@ def run_worker(
         try:
             if last_requeue is None or time.monotonic() - last_requeue >= requeue_interval:
                 with session_scope(session_factory) as session:
-                    recovered = requeue_stale(session, datetime.now(UTC), stale_timeout)
+                    recovered = requeue_stale(session, db_now(session), stale_timeout)
                 last_requeue = time.monotonic()
                 if recovered:
                     logger.warning(json.dumps({"event": "requeue_stale", "count": recovered}))

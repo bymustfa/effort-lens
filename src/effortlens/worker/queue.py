@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any
 
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -32,6 +32,16 @@ class ClaimedJob:
     @classmethod
     def of(cls, job: Job) -> ClaimedJob:
         return cls(job.id, job.kind, job.ticket_id, job.payload, job.attempts)
+
+
+def db_now(session: Session) -> datetime:
+    """The database clock, which also stamps `run_after` on enqueue.
+
+    The worker compares due times against this clock, never its own host
+    clock: a host running a few milliseconds behind the database would
+    otherwise see freshly queued jobs as not yet due.
+    """
+    return session.execute(select(func.now())).scalar_one()
 
 
 def enqueue(

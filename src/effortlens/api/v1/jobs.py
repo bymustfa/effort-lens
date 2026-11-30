@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -102,9 +102,10 @@ def _locked(session: Session, job_id: int) -> Job:
     return job
 
 
-def _requeue(job: Job, now: datetime) -> None:
+def _requeue(job: Job) -> None:
     job.status = JobStatus.PENDING
-    job.run_after = now
+    # The database clock, the one the worker checks due times against.
+    job.run_after = func.now()
     job.attempts = 0
     job.locked_at = None
 
@@ -115,12 +116,11 @@ def retry_failed(
     session: Annotated[Session, Depends(get_session)],
 ) -> RetryAll:
     """Put every failed job back on the queue."""
-    now = datetime.now(UTC)
     ids = list(
         session.scalars(
             update(Job)
             .where(Job.status == JobStatus.FAILED)
-            .values(status=JobStatus.PENDING, run_after=now, attempts=0, locked_at=None)
+            .values(status=JobStatus.PENDING, run_after=func.now(), attempts=0, locked_at=None)
             .returning(Job.id)
         )
     )
@@ -151,7 +151,7 @@ def retry_job(
     job = _locked(session, job_id)
     if job.status != JobStatus.FAILED:
         raise HTTPException(409, f"Only failed jobs can be retried, this one is {job.status}")
-    _requeue(job, datetime.now(UTC))
+    _requeue(job)
     session.add(
         AuditLog(
             actor=user.slack_user_id,

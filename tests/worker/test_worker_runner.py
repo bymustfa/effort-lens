@@ -264,3 +264,37 @@ def test_unimplemented_kinds_fail_readably(session_factory: Any, make_deps: Any,
         job = s.scalars(select(Job)).one()
         assert job.status == JobStatus.FAILED
         assert job.last_error is not None and "ConfigurationError" in job.last_error
+
+
+class _LaggingClock(datetime):
+    """A host clock an hour behind the database."""
+
+    @classmethod
+    def now(cls, tz: Any = None) -> datetime:  # type: ignore[override]
+        return datetime.now(tz) - timedelta(hours=1)
+
+
+def test_due_times_follow_the_database_clock(
+    session_factory: Any,
+    make_deps: Any,
+    make_history: Any,
+    source: Any,
+    llm: Any,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # enqueue stamps run_after with the database clock. A worker host whose
+    # clock lags it must still see the job as due, and back off from it too.
+    monkeypatch.setattr("effortlens.worker.runner.datetime", _LaggingClock)
+    from effortlens.worker.queue import db_now, enqueue
+
+    source.add(make_history())
+    llm.errors = [LLMUnavailable("timeout")]
+    with session_factory() as s:
+        assert enqueue(s, "1001", "evt-1")
+        s.commit()
+
+    assert run_once(session_factory, make_deps()) is True
+    with session_factory() as s:
+        job = s.scalars(select(Job)).one()
+        assert job.status == JobStatus.PENDING
+        assert job.run_after - db_now(s) > timedelta(seconds=25)

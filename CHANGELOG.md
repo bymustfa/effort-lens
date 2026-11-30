@@ -23,6 +23,7 @@ Web UI. The Docker image now builds and serves it (see docs/web-ui.md).
 - Security: stored error text (decisions, eval runs, jobs) is shown to admins only, since it can quote internal exceptions.
 - Security: refused requests for unmasked ticket history are audited.
 - Labeling `exclude` ids are at most 64 characters; Zendesk ticket ids must be ASCII digits.
+- Worker: due times, backoff and stale-job recovery use the database clock, the one that stamps jobs on enqueue. A worker host whose clock ran slightly behind the database could leave fresh jobs waiting a poll; in tests this showed up as intermittent acceptance failures. Job retry in the UI uses the database clock too.
 - Upgrade note: on a host other than this machine the UI must be served over HTTPS, or the browser drops the session cookie and sign-in fails.
 - Upgrade note: the Slack "Score looks right" and "Correct score" buttons now require the clicking user to have the `lead` role in EffortLens. Grant it with `effortlens users grant <slack id> lead`; other users get a private message explaining this and nothing is saved.
 
