@@ -35,7 +35,7 @@ export function Layout() {
                   end={page.path === "/"}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) =>
-                    `block rounded-lg px-3 py-2 text-sm transition-colors ${isActive ? "bg-surface-2 font-medium text-fg" : "text-muted hover:bg-surface-2 hover:text-fg"}`
+                    `block rounded-lg px-3 py-2 text-sm ${isActive ? "bg-surface-2 font-medium text-fg" : "text-muted hover-row hover:text-fg"}`
                   }
                 >
                   {t(`nav.${page.key}`)}

@@ -168,7 +168,7 @@ export default function Page() {
               <XAxis dataKey="day" tick={AXIS} axisLine={false} tickLine={false} />
               <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} />
               <Tooltip />
-              <Bar dataKey="scored" name={t("trend.scored")} fill="var(--color-border)" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="scored" name={t("trend.scored")} fill="var(--color-border)" radius={[4, 4, 0, 0]} isAnimationActive={false} />
               <Line
                 dataKey="high_effort"
                 name={t("trend.highEffort")}
@@ -176,6 +176,7 @@ export default function Page() {
                 strokeWidth={2}
                 type="monotone"
                 dot={false}
+                isAnimationActive={false}
               />
             </ComposedChart>
           </ResponsiveContainer>
@@ -197,7 +198,7 @@ export default function Page() {
                   <XAxis dataKey="from" tick={AXIS} axisLine={false} tickLine={false} />
                   <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} />
                   <Tooltip />
-                  <Bar dataKey="count" name={t("distribution.tickets")}>
+                  <Bar dataKey="count" name={t("distribution.tickets")} isAnimationActive={false}>
                     {bins.map((bin) => (
                       <Cell
                         key={bin.from}
@@ -239,7 +240,7 @@ export default function Page() {
                 {data.top_open.map((row) => (
                   <tr
                     key={row.id}
-                    className="cursor-pointer border-t border-border hover:bg-surface-2"
+                    className="hover-row cursor-pointer border-t border-border"
                     onClick={() => void navigate(`/decisions/${row.id}`)}
                   >
                     <td className="py-2 pr-3">

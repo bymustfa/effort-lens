@@ -75,7 +75,7 @@ export function DataTable<T>({
           {table.getRowModel().rows.map((row) => (
             <tr
               key={row.id}
-              className={`border-b border-border last:border-0 ${onRowClick ? "cursor-pointer hover:bg-surface-2" : ""}`}
+              className={`border-b border-border last:border-0 ${onRowClick ? "cursor-pointer hover-row" : ""}`}
               onClick={onRowClick ? () => onRowClick(row.original) : undefined}
             >
               {row.getVisibleCells().map((cell) => (
